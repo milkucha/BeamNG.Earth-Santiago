@@ -9,35 +9,7 @@ This is a showcase of what can be done with a tool I'm working on to streamline 
 The only official downloads are the [GitHub releases](https://github.com/milkucha/BeamNG.Earth-Santiago/releases) of
 this repo. Copies on other sites (mod re-upload sites included) are not mine, so I can't vouch for what's in them.
 
-[video: a drive from Pajaritos to Los Dominicos]
-
-[screenshot: La Moneda]
-[screenshot: Alameda]
-[screenshot: Costanera Center]
-[screenshot: a Metro viaduct]
-
-Same spot, same camera: BeamNG.Earth on its own on the left, with the Santiago City Pack on the right.
-
-<p align="center"><img src="docs/media/sweep_centro.webp" alt="Centro: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Centro</sub></p>
-
-<p align="center"><img src="docs/media/sweep_providencia.webp" alt="Providencia: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Providencia</sub></p>
-
-<p align="center"><img src="docs/media/sweep_sanhattan.webp" alt="Sanhattan: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Sanhattan</sub></p>
-
-<p align="center"><img src="docs/media/sweep_las_condes.webp" alt="Las Condes: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Las Condes</sub></p>
-
-<p align="center"><img src="docs/media/sweep_nunoa.webp" alt="Ñuñoa: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Ñuñoa</sub></p>
-
-<p align="center"><img src="docs/media/sweep_estacion_central.webp" alt="Estación Central: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Estación Central</sub></p>
-
-<p align="center"><img src="docs/media/sweep_la_florida.webp" alt="La Florida: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>La Florida</sub></p>
-
 ## Install
-
-Windows only for now, and from source: BeamNG.Earth's standalone `.exe` doesn't bundle `shapely` and `pyyaml`, so it
-can't run the engine. You need an internet connection and BeamNG.drive closed while you install. The downloads are on
-the [release page](https://github.com/milkucha/BeamNG.Earth-Santiago/releases/latest).
-
 ### Quick install
 
 1. Unzip `BeamNG.Earth-Santiago-0.1.zip` (13 MB, the code and data) anywhere.
@@ -125,25 +97,44 @@ Two more setups are there for comparing, and they only change what the server dr
 To put back the BeamNG.Earth mod copy you had before, close the game and run `.\play.bat --restore`. BeamNG.Earth's
 own launcher also reinstalls its copy when you start it.
 
-## Getting around
+## Showcase
+<p align="center"><img src="docs/media/sweep_centro.webp" alt="Centro: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Centro</sub></p>
+<p align="center"><img src="docs/media/sweep_providencia.webp" alt="Providencia: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Providencia</sub></p>
+<p align="center"><img src="docs/media/sweep_sanhattan.webp" alt="Sanhattan: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Sanhattan</sub></p>
+<p align="center"><img src="docs/media/sweep_las_condes.webp" alt="Las Condes: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Las Condes</sub></p>
+<p align="center"><img src="docs/media/sweep_nunoa.webp" alt="Ñuñoa: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Ñuñoa</sub></p>
+<p align="center"><img src="docs/media/sweep_estacion_central.webp" alt="Estación Central: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Estación Central</sub></p>
+<p align="center"><img src="docs/media/sweep_la_florida.webp" alt="La Florida: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>La Florida</sub></p>
 
-[`docs/TEST_DRIVE.md`](docs/TEST_DRIVE.md) has the coordinates of places worth a visit (La Moneda, Plaza de Armas,
-the Gran Torre Costanera, Torre Entel, Estación Central, Cerro San Cristóbal and more) and what should be there. A
-screenshot plus the coordinates (they're in the BeamNG.Earth status bar) is the most useful bug report, in
-[issues](../../issues) or on Discord: [Discord: link]
+## Landmarks
+| Place | Paste this | What should be there |
+|---|---|---|
+| La Moneda | -33.4437, -70.6537 | The palace (landmark), neoclassical and modernist blocks around it |
+| Calle Nueva York / Club de la Unión | -33.4420, -70.6510 | Dense neoclassical and 1930-60 blocks, Club de la Unión, Universidad de Chile |
+| Iglesia San Francisco | -33.4437, -70.6480 | Red church with its clock tower, Biblioteca Nacional one block east |
+| San Borja / GAM | -33.4395, -70.6400 | Concrete towers, the GAM, Universidad Católica |
+| Plaza Baquedano | -33.4372, -70.6345 | Torre Telefónica |
+| Barrio Meiggs / Estación Central | -33.4515, -70.6790 | The station shed, street commerce, row houses |
+| Las Rejas | -33.4575, -70.7060 | Low houses, workshops, new apartment towers |
+| Providencia (Los Leones) | -33.4215, -70.6080 | Apartment blocks with balconies, shops on the avenue |
+| Costanera Center | -33.4180, -70.6065 | Gran Torre Costanera and the mall, Titanium to the north-east |
+| El Golf | -33.4165, -70.5980 | Glass office towers, houses behind |
+| Escuela Militar | -33.4135, -70.5830 | The academy building, apartment blocks |
+| Los Dominicos | -33.4083, -70.5445 | Houses with tiled roofs, the church with two towers |
+
+| Torre Entel | -33.4452, -70.6561 | The concrete telecom tower with its antenna platforms (its outline is ours, not the map's) |
+| Plaza de Armas | -33.4381, -70.6510 | The Catedral and the buildings round the square |
+| Cerro San Cristóbal | -33.4262, -70.6335 | The Virgin on her pedestal and the summit masts; also look for them from Baquedano |
 
 ## Known limits
 
-- Windows only, and only tested on Windows. Linux later, maybe.
 - BeamNG.Earth is heavy by itself, and this adds to it. On my machine the game and the world server take about 19 GB
   together, so close other big programs.
-- The patch is written against one BeamNG.Earth build (the tag in step 1). BeamNG.Earth is moving fast, so a newer
+- The patch is written against one BeamNG.Earth build (v1.10.1-beta.dev.670). BeamNG.Earth is moving fast, so a newer
   one may not take it.
 - The edge of the area is expected: past the 15 comunas you see BeamNG.Earth's stock buildings.
 - I haven't seen every corner in the game. The heights and fronts of some landmarks are estimates, and a few were placed
-  by judgement. Pudahuel and the airport, the newest part, have only been checked with tests and renders so far. Night
-  windows and the river colour haven't had much play-testing either.
-- Small things I know about: a generic school building, and some stadium collisions.
+  by judgement.
 
 ## Credits and licences
 
@@ -192,7 +183,7 @@ The run-time engine is Python today. Upstream is moving its new server logic to 
 Rust to match, starting with the building classifier and the mesh and façade builder. The playbook itself (pipeline,
 texture scripts, tests) stays Python. Until then, this is why the install is from source.
 
-Currently finishing polish in playbook, when that is done and acceptable, will sure so others can test i.
+Currently finishing polish in playbook, when that is done and acceptable, will sure so others can test it.
 
 ## Status
 
