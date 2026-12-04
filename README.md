@@ -2,14 +2,12 @@
 
 Santiago de Chile in BeamNG.drive, on top of [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth). It draws
 Santiago's own building types, façades, landmarks and public space (trees, paving, benches, lamps, the Metro viaducts)
-on the real footprints of 15 comunas, about 680 km². Outside them BeamNG.Earth is
-untouched. You can play it now.
+at more accurate heights on the real footprints of 15 comunas (about 680 km²). Outside this area BeamNG.Earth stays untouched.
 
-Nothing here is sold. It's a personal project, built with Urbiquitous, the engine and playbook I'm putting together so
-that someone else can build their own city the same way (more at the end).
+This is a showcase of what can be done with a tool I'm working on to streamline the building process of localized additions and modifications to city scapes in BeamNG.Earth. 
 
 The only official downloads are the [GitHub releases](https://github.com/milkucha/BeamNG.Earth-Santiago/releases) of
-this repo. Copies on other sites (mod re-upload sites included) are not ours, so I can't vouch for what's in them.
+this repo. Copies on other sites (mod re-upload sites included) are not mine, so I can't vouch for what's in them.
 
 [video: a drive from Pajaritos to Los Dominicos]
 
@@ -143,11 +141,17 @@ Open data only: no restricted source is used (`docs/decisions/028-no-restricted-
 invented names. Small local shops keep their real ones, as the map has them. This isn't affiliated with BeamNG or the
 BeamNG.Earth authors.
 
-## The engine and the playbook
+## The tool: Urbiquituous
 
-This part is for the curious, and it is an early draft. The point of the repo is the pipeline as much as the city. A new
-city should be data, not code, worked on with AI agents in a way that is repeatable and tested. Santiago is the first
-pack and so far the only one, so I can't tell you yet how well it carries to other cities.
+For those curious about the broader project, the point of this repo is to showcase what Urbiquitious is being designed to do: streamlining the process of creating and correctly placing localized additions and modifications to cities. The tool is composed of three parts: an engine, a playbook and a city pack.
+
+- **The engine** plugs into BeamNG.Earth. It decides what each building on the map should be and draws it, along with
+  the landmarks, street furniture and signs.
+- **A city pack** is one city's data: its building types, the rules for where each one goes, its landmarks and its
+  textures. Santiago is the first one.
+- **The playbook** is the agentic pipeline that builds a city pack from open data. It researches the city, fills in and
+  corrects what the map data gets wrong, draws the textures by script, models the landmarks, packs it all up and
+  tests it.
 
 - `urbiq/`: the engine. Pure Python, no imports from BeamNG.Earth, and it adds nothing without a pack.
 - `packs/scl/`: the Santiago pack, the example to read. Archetypes, rules, zones, landmarks, sheets and public space as
@@ -168,13 +172,12 @@ What is tested:
 - The release zip carries no restricted-source files (`tests/test_release.py`).
 - Over 2,300 tests pass, the engine's `tests/` and the pack's `packs/scl/tests/`.
 
-How it feels in the game is the part I can only check by eye.
-
 The run-time engine is Python today. Upstream is moving its new server logic to Rust, so I plan to move the engine to
 Rust to match, starting with the building classifier and the mesh and façade builder. The playbook itself (pipeline,
 texture scripts, tests) stays Python. Until then, this is why the install is from source.
 
+Currently finishing polish in playbook, when that is done and acceptable, will sure so others can test i.
+
 ## Status
 
-A personal project, shared as it is. I'd like it to end up as add-on hooks in BeamNG.Earth rather than a fork. If that
-doesn't happen, this repo is where I'll keep maintaining it.
+Hobby project, work in progress.
