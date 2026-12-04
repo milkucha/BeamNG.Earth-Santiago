@@ -6,7 +6,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .claude/settings.local.json
-# files made from restricted sources are not used any more (docs/decisions/028); these names are kept out of the
+# files made from restricted sources are not used any more; these names are kept out of the
 # tree in case a stray copy lands there
 packs/scl/local/
 packs/scl/known.json
@@ -16,4 +16,3 @@ scl/assets/known.json
 scl/assets/zones.json
 scl/assets/heritage.json
 .claude/worktrees/
-!native/urbiq/tests/data/

@@ -63,7 +63,7 @@ Foundation:
 - the footprint ids, areas and match points in `packs/scl/landmarks/*.yaml`
 
 Each one ships whole, in the machine-readable form the game reads, so the derived database itself is what is offered.
-The scripts that make them are in `pipeline/` of this repository. `packs/scl/open_heights.json` is keyed by footprint and
+The scripts that make them are not part of this player showcase; they will be published with the engine. `packs/scl/open_heights.json` is keyed by footprint and
 carries Google Open Buildings values (CC BY 4.0, above).
 
 ## Tree generator
@@ -88,7 +88,7 @@ These were read, and nothing of them is copied:
 
 ## Not included
 
-No restricted data is used or shipped (`docs/decisions/028-no-restricted-sources.md`). Photographs used as references are looked at, never copied into a texture.
+No restricted data is used or shipped: every source is open and listed above. Photographs used as references are looked at, never copied into a texture.
 Textures are drawn by script (on the player's machine at install; the tree textures and street kit in the repository
 are script-drawn too). The sign lettering is a stroke font drawn by script, not a font file. Shop names of small
 businesses are real map names; chains and big brands are invented.
