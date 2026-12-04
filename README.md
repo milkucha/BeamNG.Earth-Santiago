@@ -9,6 +9,8 @@ This is a showcase of what can be done with a tool I'm working on to streamline 
 The only official downloads are the [GitHub releases](https://github.com/milkucha/BeamNG.Earth-Santiago/releases) of
 this repo. Copies on other sites (mod re-upload sites included) are not mine, so I can't vouch for what's in them.
 
+<p align="center"><img src="docs/media/main_pic.png" alt="Centro: BeamNG.Earth on its own and with the Santiago City Pack" width="50%"><br></p>
+
 ## Install
 ### Quick install
 
