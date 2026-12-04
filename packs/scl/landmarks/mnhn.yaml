@@ -1,0 +1,21 @@
+name: Museo Nacional de Historia Natural (Quinta Normal)
+overture_id: afcc58c1-b4e6-4ee6-8ff7-c4d7a6923e5a
+area_m2: 6823
+match: [-33.4419928, -70.6817979]
+bearing: 355            # the park's walk, the portico
+floors: 2
+simplify: 0.6
+max_verts: 20
+# The Palacio de la Exposicion (Paul Lathoud, 1873-75; front reworked by Josue Smith Solar, 1928-31) in the Quinta
+# Normal (data/landmark_refs/d35_mnhn: the 2010s aerial and front photos on Commons): a ~94 x 88 m ring of two-storey
+# wings in white-cream render round courtyards, round-arched windows, pilasters, cornice and balustrade, grey zinc
+# roofs; on the north front a portico of four giant columns between piers, its attic higher than the wings. Wings
+# ~13 m, roofs ~15.5 m, portico attic ~20 m: estimates against the doors and people in the front photo. The
+# courtyards are mapped as their own outlines (mnhn_patio_*), drawn under this model's roof so nothing else shows.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.60, 0.61, 0.62], cream: [0.92, 0.90, 0.84]}
+parts:
+  - {type: shell, skins: {all: {band: ld_mnhn_wing, fit: repeat}}, z1: 13.0, lid: false}
+  - {type: prism, z0: 13.0, z1: 15.5, top_inset: 6.0, mat: roof_zinc, color: roof, roof_mat: roof_zinc}
+  - {type: stage, anchor: facade, s: 0.0, d: 3.0, w: 19.0, dep: 10.0, z0: 0, z1: 19.5,
+     skins: {front: {band: ld_mnhn_portico}, all: {band: ld_mnhn_wing, fit: repeat, vrep: true}},
+     cap: {h: 0.6, o: 0.3, mat: plaster, color: cream}}

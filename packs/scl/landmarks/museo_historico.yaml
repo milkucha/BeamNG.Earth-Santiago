@@ -1,0 +1,33 @@
+name: Museo Historico Nacional (Palacio de la Real Audiencia)
+overture_id: 429f263d-1bf7-46ff-929c-55108cebc6a1     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 1563
+match: [-33.4370882, -70.6506342]
+bearing: 171            # its front on the Plaza de Armas (north side, between the Correo and the Municipalidad)
+floors: 2
+simplify: 0.6
+max_verts: 18
+# Goycolea's Real Audiencia (1804-08), its clock tower of 1909: ochre-yellow render with cream trim; two storeys of
+# 5-6 m, arched grilled windows below (ra_ground), French windows on iron balconettes above (ra_upper), the plain
+# entablature at 11.5 m and a balustrade; the frontispiece at the middle (ra_front: arched portal, long balcony)
+# carries the tower: a base with a pediment and an oculus, the clock stage (ra_tower), a small dome and lantern
+# (top about 29 m). Heights from the plaza photos (refs n06), scaled on passers-by: +-15 %; tower top +-3 m.
+colors: {wall: [0.94, 0.80, 0.52], trim: [0.96, 0.92, 0.80], roof: [0.62, 0.40, 0.30], cupola: [0.36, 0.42, 0.40]}
+parts:
+  - {type: w_walls, storeys: [6.0, 5.5], faces: {front: [ra_ground, ra_upper], sides: [ra_ground, ra_upper]},
+     plain: plaster, min_edge: 4.0, roof_mat: roof_tile, roof_color: roof}
+  - {type: w_balustrade, z: 11.5, h: 1.0, t: 0.35, band: mo_balustrade, color: trim, min_edge: 5.0, edges: [front]}
+  # the frontispiece and the tower
+  - {type: w_walls, "on": rect, s: 2.5, w: 9, d: -0.6, dep: 8, storeys: [11.5], faces: {front: [ra_front],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, "on": rect, s: 2.5, w: 7.6, d: 0.0, dep: 7, z0: 11.5, storeys: [4.0], faces: {all: ["@plaster"]},
+     plain: plaster, cornice: {h: 0.5, o: 0.3, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_pediment, s: 2.5, w: 9.4, d: -0.7, t: 1.4, z: 13.2, h: 2.4, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: roof}
+  - {type: w_walls, "on": rect, s: 2.5, w: 6.5, d: 0.25, dep: 6.5, z0: 15.5, storeys: [8.5], faces: {all: [ra_tower]},
+     plain: plaster, cornice: {h: 0.5, o: 0.3, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_drum, s: 2.5, d: 3.5, r: 2.3, z0: 24.0, z1: 25.6, segments: 8, mat: plaster, color: trim, lid: false,
+     collide_solid: false}
+  - {type: revolve, s: 2.5, d: 3.5, clamp: false, segments: 8, mat: lm_patina, color: cupola,
+     dome: {r: 2.5, z0: 25.6, rise: 2.2, rings: 3}}
+  - {type: revolve, s: 2.5, d: 3.5, clamp: false, segments: 4, mat: metal, color: cupola, lite: false,
+     profile: [[0.4, 27.7], [0.4, 28.4], [0.0, 29.3]]}

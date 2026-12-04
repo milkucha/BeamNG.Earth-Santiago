@@ -1,0 +1,31 @@
+# Espigon A 'Costa' (2024): a new pier of T2, wavy roof.
+# Footprint: Overture 2026-10-21.0 (ODbL). Massing from the OSM tags and general knowledge; no photo pixels.
+# Boarding bridges: OSM aeroway=jet_bridge (ODbL). Written by tools/scel_landmarks.py.
+name: Espigón A "Costa"
+overture_id: f9951f8a-f534-49d0-9beb-2eb9cf34e5cf
+area_m2: 8515
+match: [-33.3967112, -70.7976749]
+bearing: 0
+floors: 1
+simplify: 0.5
+max_verts: 48
+colors:
+  wall: [1.0, 1.0, 1.0]
+  roof: [0.96, 0.96, 0.97]
+  conc: [0.78, 0.78, 0.76]
+  dark: [0.3, 0.34, 0.38]
+parts:
+- {type: prism, z1: 8.5, mat: lm_mirror, color: wall}
+- {type: scel_roof, z: 8.5, amp: 5.0, axis: s, lanes: 2, period: 36.0, n: 6, mat: lm_patina, color: roof, glass: lm_mirror,
+  glass_color: wall}
+- type: scel_jets
+  lite: false
+  items:
+  - [25.2, 0.0, 21.5, -32.3]
+  - [27.9, 0.0, 39.3, -32.9]
+  - [98.6, 82.9, 99.0, 113.9]
+  - [103.2, 82.7, 110.6, 117.8]
+  - [112.1, 1.7, 116.1, -33.6]
+  - [115.4, 1.6, 125.1, -31.1]
+  - [185.5, 83.1, 165.0, 100.5]
+  - [190.6, 83.0, 196.0, 119.3]

@@ -1,0 +1,39 @@
+# Apartment building 1970-2000. Fields and families: README.md in this folder. Families drawn from street photos:
+# out/tex_apt/observations.md (Providencia, Las Condes, Santiago Centro south).
+
+label: "Apartment building 1970-2000"
+floors: [6, 18]
+floor_h: 2.7
+ground_h: 4.0
+families:
+  # 1970s: continuous balcony fronts (solid parapets) over ribbon glazing, many balconies glazed in
+  - name: ribbon70
+    weight: 0.40
+    ground: [apt_shop, lobby, apt_garden]
+    upper: [midrise_balcony, apt_ribbon_b]
+    top: null
+    side: [midrise_plain]
+  # 1980s: red brick cladding between painted slab edges, windows and recessed balconies alternating
+  - name: brick80
+    weight: 0.30
+    ground: [apt_garden, apt_shop]
+    upper: [apt_brick_a, apt_brick_b]
+    top: null
+    side: [midrise_plain]
+  # 1990s: smooth render with three-sided bow windows and shallow railed balconies
+  - name: bow90
+    weight: 0.30
+    ground: [apt_garden, lobby, apt_shop]
+    upper: [apt_bow_a, apt_bow_b]
+    top: null
+    side: [apt_side_a, apt_side_b]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.94, 0.93, 0.89], [0.91, 0.87, 0.78], [0.86, 0.70, 0.58], [0.88, 0.84, 0.74], [0.80, 0.80, 0.78], [0.93, 0.89, 0.81]]
+cornice: 0.0
+parapet: 1.1
+balcony: 1.2
+setback_top: 0.4
+continuous: false

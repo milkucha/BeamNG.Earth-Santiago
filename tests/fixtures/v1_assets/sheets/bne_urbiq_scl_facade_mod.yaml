@@ -1,0 +1,10 @@
+# The bne_urbiq_scl_facade_mod bands sheet: bands in slot order (slot 0 at the top). Layout rules and how to add a band:
+# README.md in this folder. Band names are the contract: archetypes name them.
+
+kind: bands
+bands:
+  mod_shop:         {h_m: 4.5, w_m: 12.0, bays: 3, draw: "1930-60 modernist ground floor: shopfronts with metal roller shutters or glazing, a continuous fascia band for signs (coloured blank sign panels, no text), thin marquee"}
+  mod_arcade:       {h_m: 5.0, w_m: 12.0, bays: 3, draw: "ground floor arcade / galeria entrance: square columns clad in dark stone, deep shadow behind, shop glazing at the back"}
+  mod_punched:      {h_m: 3.2, w_m: 12.0, bays: 4, draw: "modernist upper floor, punched windows: plain smooth stucco, square steel-framed window with horizontal glazing bars"}
+  mod_ribbon:       {h_m: 3.2, w_m: 12.0, bays: 3, draw: "modernist upper floor, ribbon windows: a continuous horizontal band of windows with thin mullions between solid spandrels"}
+  brutal_grid:      {h_m: 2.9, w_m: 12.0, bays: 4, draw: "1960-80 exposed-concrete tower floor (Remodelacion San Borja): board-marked concrete frame as a grid, recessed window and solid coloured panel under it"}

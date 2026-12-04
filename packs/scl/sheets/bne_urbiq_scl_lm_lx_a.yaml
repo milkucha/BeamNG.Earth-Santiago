@@ -1,0 +1,12 @@
+# The bne_urbiq_scl_lm_lx_a bands sheet (task landmarks_e): the Edificios Turri at Plaza Italia, the Facultad de Derecho of
+# the Universidad de Chile, the Puente Pio Nono's fascia. Wall bands are drawn near-white (the part's band_color tints
+# them); glass, iron, boards keep their own colours. Drawn by packs/scl/code/bands/lx_e.py; layout rules: README.md.
+
+kind: bands
+bands:
+  lx_turri_upper:  {h_m: 3.0, w_m: 12.0, bays: 4, draw: "one upper storey of the Turri blocks: cream render, tall aluminium windows with French balconies and iron rails, a few closed blinds, AC units, streaks under the sills"}
+  lx_turri_shops:  {h_m: 4.5, w_m: 12.0, bays: 3, draw: "the Turri blocks' ground storey: lit shopfronts in aluminium, blank sign boards, roller-shutter boxes, a render pier per bay, dirt at the foot"}
+  lx_board:        {h_m: 6.0, w_m: 18.0, bays: 3, draw: "a rooftop billboard face: an invented poster in flat colour fields (no brands, no text), a steel frame and lamp arms"}
+  lx_der_lo:       {h_m: 5.5, w_m: 12.0, bays: 2, draw: "the Facultad de Derecho's base: dusty-red render, a tall round-arched window of steel glazing per bay, a cast lantern"}
+  lx_der_hi:       {h_m: 4.0, w_m: 12.0, bays: 2, draw: "its upper storeys: beige render, deep-set steel windows in pairs, a recessed spandrel strip, rain streaks"}
+  lx_pio_fascia:   {h_m: 1.6, w_m: 12.0, bays: 1, draw: "the Puente Pio Nono's edge girder: dark green painted steel with diagonal stiffener panels, rivet lines, a white soffit line under it"}

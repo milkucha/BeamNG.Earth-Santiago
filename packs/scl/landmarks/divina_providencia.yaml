@@ -1,0 +1,46 @@
+name: Iglesia de la Divina Providencia
+overture_id: 500fb273-afa2-47b2-9dc1-93d673a1aba7
+area_m2: 2535
+match: [-33.427622, -70.6163165]
+bearing: 328            # Av. Providencia
+floors: 1
+simplify: 0.5
+# 1853-1890 (Eusebio Chelli, then Josué Smith Solar's tower): ochre render, white columns, pilasters and
+# mouldings, grey granite corners. A 19 m portico of three open arches with paired Tuscan columns and a small
+# pediment; low arcaded galleries to both sides on the street; the nave behind; ONE tower centred over the
+# portico (the previous model's guess was right on that): a white base, a stage of three small arches, the
+# belfry with its tall arched opening, a curved cornice, a slate dome and lantern (~38 m). A dark dome at the
+# back. out/lm_mid/observations_divina_providencia.md
+colors: {wall: [0.86, 0.60, 0.26], white: [0.93, 0.92, 0.88], roof: [0.62, 0.38, 0.30],
+         slate: [0.34, 0.36, 0.40], bands: [1.0, 1.0, 1.0], iron: [0.12, 0.12, 0.12]}
+parts:
+  # the galleries and side wings on the whole footprint
+  - {type: shell, z1: 9.0, skins: {all: {band: dp_arcade, fit: each}}, roof_mat: roof_tile, roof_color: roof}
+  # the nave: two storeys, a tiled gable roof from the portico back
+  - {type: stage, s: 0, d: 32.0, w: 18.0, dep: 48.0, z1: 14.5, skins: {all: {band: dp_nave, fit: each}}, lid: false}
+  - {type: gable, s: 0, w: 18.0, d: 8.0, dep: 48.0, z: 14.5, rise: 4.0, ridge: depth, overhang: 0.5,
+     roof_mat: roof_tile, color: wall, ends: {lo: "@plaster", hi: "@plaster"}}
+  # the portico, its attic band and pediment
+  - {type: stage, s: 0, d: 3.45, w: 19.0, dep: 7.2, z1: 10.5, skins: {front: dp_portico, all: "@plaster"},
+     color: wall}
+  - {type: stage, s: 0, d: 3.45, w: 19.0, dep: 7.2, z0: 10.5, z1: 12.0, skin: "@plaster", color: white}
+  - {type: pediment, s: 0, w: 11.0, d: -0.3, z: 10.5, h: 3.0, t: 1.6, color: white, roof_mat: plaster,
+     roof_color: white}
+  # the tower over the portico
+  - {type: stage, s: 0, d: 5.5, w: 10.0, z0: 12.0, z1: 14.9, skin: "@plaster", color: white}
+  - {type: stage, s: 0, d: 5.5, w: 8.6, z0: 14.9, z1: 20.3, skin: {band: dp_tower, v: [0.0, 0.36]},
+     cap: {h: 0.35, o: 0.35, mat: plaster, color: white}}
+  - {type: stage, s: 0, d: 5.5, w: 7.4, z0: 20.65, z1: 29.6, skin: {band: dp_tower, v: [0.38, 1.0]},
+     cap: {h: 0.7, o: 0.5, mat: plaster, color: white}}
+  - {type: revolve, s: 0, d: 5.5, segments: 8, rot: 22.5, mat: lm_slate, color: slate, clamp: false,
+     dome: {r: 3.5, z0: 30.3, rise: 3.4, rings: 3}}
+  - {type: stage, s: 0, d: 5.5, ngon: 8, w: 1.9, z0: 33.4, z1: 35.9, skin: "@plaster", color: wall,
+     cap: {h: 0.25, o: 0.15, mat: plaster, color: white}}
+  - {type: revolve, s: 0, d: 5.5, segments: 8, rot: 22.5, mat: lm_slate, color: slate, clamp: false, lite: false,
+     dome: {r: 1.1, z0: 36.15, rise: 0.9, rings: 2}}
+  - {type: stage, s: 0, d: 5.5, w: 0.12, z0: 37.0, z1: 38.6, skin: "@metal", color: iron, lite: false}
+  - {type: stage, s: 0, d: 5.5, w: 0.8, dep: 0.1, z0: 37.9, z1: 38.02, skin: "@metal", color: iron, lite: false,
+     collide: false}
+  # the dark dome at the back
+  - {type: revolve, s: 0, d: 50.0, segments: 12, mat: lm_slate, color: slate, clamp: false,
+     profile: [[5.0, 14.5], [5.0, 15.5], [4.6, 17.0], [3.6, 18.6], [2.0, 19.6], [0.0, 19.9]]}

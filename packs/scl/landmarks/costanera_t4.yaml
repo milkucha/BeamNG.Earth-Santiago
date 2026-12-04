@@ -1,0 +1,19 @@
+name: Costanera Center Torre 4 (AC Hotel)
+overture_id: eaa34de8-5ce3-4650-9749-cd214ed37461
+area_m2: 2067
+match: [-33.4183662, -70.6058307]
+bearing: 211
+floors: 25
+simplify: 1.0
+max_verts: 16
+colors: {wall: [0.86, 0.87, 0.88], facade: [1.0, 1.0, 1.0], roof: [0.50, 0.50, 0.51]}
+note: >-
+  Torre 4 (offices and the AC Hotel): 25 storeys, 109 m (OSM). A podium in the mall's cladding, then a wide block of
+  grey metal frames and blue glass bands, its upper half narrowed to a slab on one side (references:
+  Torre_4_Costanera_Center.jpg, the AC Hotel photos). Which side the upper slab keeps is from one photo: check in game.
+parts:
+  - {type: body, floors: 2, ground_h: 8.5, floor_h: 8.5, facades: all, cornice: 0.0, parapet: 0.0,
+     bands: {ground: mall_ground, upper: mall_blank}}
+  - {type: prism, z0: 17.0, z1: 62.0, mat: lm_t4_facade, color: facade}
+  - {type: prism, on: rect, clip: true, anchor: box, s: "-28%", w: "44%", d: 0, dep: box, z0: 62.0, z1: 109.0,
+     mat: lm_t4_facade, color: facade}

@@ -1,0 +1,35 @@
+# Espigon E 'Lagos' (2019): a T2 pier, wavy roof.
+# Footprint: Overture 2026-10-21.0 (ODbL). Massing from the OSM tags and general knowledge; no photo pixels.
+# Boarding bridges: OSM aeroway=jet_bridge (ODbL). Written by tools/scel_landmarks.py.
+name: Espigón E "Lagos"
+overture_id: c9616789-0f5c-450e-8984-b86b3d05ee5f
+area_m2: 18451
+match: [-33.4031332, -70.7966929]
+bearing: 0
+floors: 1
+simplify: 0.5
+max_verts: 48
+colors:
+  wall: [1.0, 1.0, 1.0]
+  roof: [0.96, 0.96, 0.97]
+  conc: [0.78, 0.78, 0.76]
+  dark: [0.3, 0.34, 0.38]
+parts:
+- {type: prism, z1: 8.5, mat: lm_mirror, color: wall}
+- {type: scel_roof, z: 8.5, amp: 5.0, axis: s, lanes: 2, period: 36.0, n: 6, mat: lm_patina, color: roof, glass: lm_mirror,
+  glass_color: wall}
+- type: scel_jets
+  lite: false
+  items:
+  - [64.2, 0.1, 59.7, -26.5]
+  - [67.8, 8.3, 87.2, -7.1]
+  - [101.6, 92.5, 62.7, 111.8]
+  - [106.5, 100.9, 110.4, 127.2]
+  - [146.6, -0.0, 171.7, -21.1]
+  - [150.8, 8.6, 166.0, -5.6]
+  - [185.1, 92.5, 166.3, 108.7]
+  - [190.1, 101.3, 164.3, 120.7]
+  - [230.8, 1.4, 222.2, -25.5]
+  - [235.4, 8.9, 249.4, -4.8]
+  - [269.8, 91.7, 253.1, 106.5]
+  - [273.4, 100.8, 282.6, 127.2]

@@ -1,0 +1,25 @@
+name: Puente del Arzobispo (east deck, northbound)
+overture_id: null       # a road bridge: OSM way 25888197 (ODbL)
+area_m2: 405
+match: [-33.4316101, -70.626103]
+bearing: 220            # downstream (the river runs west)
+floors: 1
+simplify: 0.0
+max_verts: 4
+standalone: true
+bridge: true            # laid onto upstream's road decks through the outline (adapter/santiago.py on_bridge)
+outline: [[-33.4317597, -70.6259677], [-33.4315302, -70.626306], [-33.4314604, -70.6262382], [-33.4316899, -70.6258999]]
+# Twin decks (one a way each, ~12 m apart), each spanned by a pair of white concrete tied arches with square posts
+# down to the deck and two portal beams near the crown (Commons: data/landmark_refs/lx_e arz1, arz2; 1929). Crown
+# ~6.5 m over the road, ribs 1.6 m wide: estimates from the photos. A concrete fascia under the slab edges. Nothing
+# collides but the ribs' footings at the ends: the ribs and posts stand on the slab edges, over upstream's parapets.
+colors: {wall: [0.92, 0.91, 0.88], roof: [0.55, 0.55, 0.55]}
+parts:
+  - {type: lx_arch, at: [0.5, -0.5], z0: 0.0, rise: 6.5, w: 1.6, t: 0.9, posts: 7, c: 0.55, beams: [6.4, 5.2], mat: concrete, color: wall, ends: 0.5}
+  - {type: lx_line, d: 0.0, z0: -1.3, z1: 0.1, skin: "@concrete", color: wall}
+  - {type: lx_line, d: "box", z0: -1.3, z1: 0.1, skin: "@concrete", color: wall}
+  # the ribs' footings at the ends (the only collision: on the slab edges, over the parapets)
+  - {type: stage, anchor: left, s: 0.8, d: 0.6, w: 1.6, dep: 1.2, z1: 1.2, skins: {all: "@concrete"}, color: wall}
+  - {type: stage, anchor: right, s: -0.8, d: 0.6, w: 1.6, dep: 1.2, z1: 1.2, skins: {all: "@concrete"}, color: wall}
+  - {type: stage, anchor: left, s: 0.8, d: "93%", w: 1.6, dep: 1.2, z1: 1.2, skins: {all: "@concrete"}, color: wall}
+  - {type: stage, anchor: right, s: -0.8, d: "93%", w: 1.6, dep: 1.2, z1: 1.2, skins: {all: "@concrete"}, color: wall}

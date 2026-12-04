@@ -1,0 +1,38 @@
+# Self-built poblacion house, 1-2 storeys (Puente Alto, La Florida, Lo Prado, Penalolen, Recoleta). Sheet
+# bne_urbiq_scl_poblacion. Looks: block, brick, and the wooden 'mediagua'. Fields: README.md in this folder.
+
+label: "Poblacion house: block, brick or wood, self-built additions"
+floors: [1, 2]
+floor_h: 2.6
+ground_h: 2.6
+families:
+  - name: block
+    weight: 0.40
+    ground: [pob_block, pob_paint]
+    upper: [pob_up_a, pob_up_b]
+    top: null
+    side: [pob_side]
+    continuous: true
+  - name: brick
+    weight: 0.30
+    ground: [pob_brick]
+    upper: [pob_up_a, pob_up_b]
+    top: null
+    side: [pob_side]
+    continuous: true
+  - name: mediagua
+    weight: 0.30
+    ground: [pob_wood]
+    upper: [pob_up_b]
+    top: null
+    side: [pob_side]
+roof: [[gabled, 0.65], [flat, 0.35]]
+pitch: 10
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.48, 0.50, 0.52], [0.55, 0.34, 0.28], [0.72, 0.71, 0.68]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.96, 0.84, 0.46], [0.90, 0.70, 0.44], [0.72, 0.38, 0.33], [0.66, 0.76, 0.88], [0.96, 0.79, 0.66], [0.93, 0.74, 0.76], [0.80, 0.88, 0.74], [0.74, 0.67, 0.59], [0.93, 0.88, 0.76]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

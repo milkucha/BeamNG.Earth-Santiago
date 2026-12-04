@@ -1,0 +1,25 @@
+name: Cementerio General, Puerta La Paz (entrance)
+overture_id: c05a073c-7467-47cd-9b98-9dd6b6ed2b91
+area_m2: 1099
+match: [-33.4177226, -70.6501442]
+bearing: 191            # Plaza La Paz and Av. La Paz
+floors: 1
+simplify: 0.5
+max_verts: 16
+# The cemetery's main entrance on Av. Profesor Zanartu at the end of Av. La Paz (data/landmark_refs/d30_cementerio:
+# Mapillary frames from the plaza): an 83 x 18 m range of low ochre wings with open round arches either side of a
+# square entrance pavilion under a ribbed ochre-gold dome with a lantern and cross. Wings ~6.5 m, pavilion ~10 m, dome
+# to ~16 m and the cross ~19 m: estimates against the cars and the hemicycles' arches in the frames.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.56, 0.52, 0.46], ochre: [0.86, 0.68, 0.38], gold: [0.84, 0.66, 0.30],
+         trim: [0.90, 0.84, 0.66]}
+parts:
+  - {type: shell, skins: {all: {band: ld_cem_wing, fit: repeat}}, z1: 6.5}
+  - {type: stage, anchor: box, s: 0.0, d: 9.0, w: 13.0, dep: 13.0, z0: 0, z1: 10.0,
+     skins: {all: {band: ld_cem_pavilion}}, cap: {h: 0.6, o: 0.4, mat: plaster, color: trim}}
+  - {type: revolve, anchor: box, s: 0.0, d: 9.0, segments: 12, clamp: false, mat: plaster, color: ochre,
+     profile: [[5.2, 10.5], [5.2, 11.5]]}
+  - {type: revolve, anchor: box, s: 0.0, d: 9.0, segments: 10, clamp: false, mat: lm_patina, color: gold,
+     dome: {r: 5.2, z0: 11.5, rise: 4.6, rings: 3}}
+  - {type: revolve, anchor: box, s: 0.0, d: 9.0, segments: 8, clamp: false, mat: plaster, color: trim,
+     profile: [[1.1, 16.0], [1.1, 17.4], [1.4, 17.5], [0.0, 18.3]]}
+  - {type: box, anchor: box, s: 0.0, d: 9.0, w: 0.25, dep: 0.25, z0: 18.2, z1: 19.6, mat: metal, color: [0.2, 0.2, 0.2]}

@@ -1,0 +1,29 @@
+name: Club Hipico de Santiago, tribuna principal
+overture_id: 68327502-4366-4ad5-b96e-b23460558041
+area_m2: 2385
+match: [-33.4593086, -70.6704850]
+bearing: 107            # the track
+floors: 4
+simplify: 0.3
+max_verts: 8
+# The Club Hipico's main stand (Josue Smith Solar, opened 1923; data/landmark_refs/29_club_hipico): a 106 x 23 m
+# cream palace on the paddock's garden with four Italianate towers, three tiers of arched loggias (the 1923
+# photograph of its garden front), and on the track side open terraces of steps under a flat roof on slim columns
+# with the boxes behind (photo from the track, 2017). Walls ~17 m, towers ~25 m: the tower stages against the
+# loggia tiers in both photos. Stands and roof shapes only.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.58, 0.56, 0.52], cream: [0.86, 0.82, 0.72], col: [0.88, 0.88, 0.86]}
+parts:
+  - {type: c_rake, anchor: box, s: 0, w: 98%, d: 0, dep: 9.0, z0: 0.8, z1: 7.5, side_mat: plaster, color: cream}
+  - {type: shell, "on": rect, anchor: box, s: 0, w: box, d: 9.0, dep: 13.7, z1: 17.0,
+     skins: {front: {band: hp_front, fit: repeat, vrep: true}, all: {band: hp_palace, fit: repeat}}}
+  - {type: slab, anchor: box, s: 0, w: 98%, d: 0, dep: 10.0, z0: 13.0, z1: 13.5, mat: concrete, color: cream,
+     roof_mat: roof_flat}
+  - {type: columns, anchor: box, s: 0, d: 0.6, w: 94%, n: 14, c: 0.35, z0: 7.5, z1: 13.0, mat: metal, color: col}
+  - {type: stage, anchor: box, s: -44.0, d: 16.0, w: 6.0, z0: 17.0, z1: 24.5, skin: hp_tower,
+     cap: {h: 0.6, o: 0.4, mat: plaster, color: cream}}
+  - {type: stage, anchor: box, s: -16.0, d: 16.0, w: 6.0, z0: 17.0, z1: 24.5, skin: hp_tower,
+     cap: {h: 0.6, o: 0.4, mat: plaster, color: cream}}
+  - {type: stage, anchor: box, s: 16.0, d: 16.0, w: 6.0, z0: 17.0, z1: 24.5, skin: hp_tower,
+     cap: {h: 0.6, o: 0.4, mat: plaster, color: cream}}
+  - {type: stage, anchor: box, s: 44.0, d: 16.0, w: 6.0, z0: 17.0, z1: 24.5, skin: hp_tower,
+     cap: {h: 0.6, o: 0.4, mat: plaster, color: cream}}

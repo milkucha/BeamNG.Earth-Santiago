@@ -1,0 +1,180 @@
+# Santiago for BeamNG.Earth
+
+Santiago de Chile in BeamNG.drive, on top of [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth). It draws
+Santiago's own building types, façades, landmarks and public space (trees, paving, benches, lamps, the Metro viaducts)
+on the real footprints of 15 comunas, about 680 km². Outside them BeamNG.Earth is
+untouched. You can play it now.
+
+Nothing here is sold. It's a personal project, built with Urbiquitous, the engine and playbook I'm putting together so
+that someone else can build their own city the same way (more at the end).
+
+The only official downloads are the [GitHub releases](https://github.com/milkucha/BeamNG.Earth-Santiago/releases) of
+this repo. Copies on other sites (mod re-upload sites included) are not ours, so I can't vouch for what's in them.
+
+[video: a drive from Pajaritos to Los Dominicos]
+
+[screenshot: La Moneda]
+[screenshot: Alameda]
+[screenshot: Costanera Center]
+[screenshot: a Metro viaduct]
+
+## Install
+
+Windows only for now, and from source: BeamNG.Earth's standalone `.exe` doesn't bundle `shapely` and `pyyaml`, so it
+can't run the engine. You need an internet connection and BeamNG.drive closed while you install. The downloads are on
+the [release page](https://github.com/milkucha/BeamNG.Earth-Santiago/releases/latest).
+
+### Quick install
+
+1. Unzip `BeamNG.Earth-Santiago-0.1.zip` (13 MB, the code and data) anywhere.
+2. Double-click `install.bat` in the unzipped folder `BeamNG.Earth-Santiago`. It asks before it downloads
+   or installs anything, and you can run it again if it stops, because it skips what is already done. It will:
+   - install [uv](https://docs.astral.sh/uv/) if you don't have it (with Astral's own installer, after you say yes),
+   - download BeamNG.Earth at the exact build the patch is written for, and make the Python environment,
+   - ask whether to download the ready textures (356 MB, the default) or draw them yourself (slow),
+   - patch BeamNG.Earth and install it into your BeamNG.drive user folder. Your current BeamNG.Earth mod is copied to
+     `data/backup/` first. It won't touch the game while it is running: close it when it asks.
+3. Double-click `play.bat`, wait for "Now start BeamNG.drive", then start the game. Go to Freeroam, BeamNG.Earth,
+   press M and paste a "latitude, longitude" from [`docs/TEST_DRIVE.md`](docs/TEST_DRIVE.md), then Go and Teleport.
+
+You don't need git, and it doesn't matter if you already have BeamNG.Earth: the installer brings its own copy, at the
+right version, in the `upstream` folder. If one is already there at another version, it tells you which, and asks
+before replacing it. Starting BeamNG.Earth's own launcher later puts its copy of the mod back over ours, so run
+`play.bat` again afterwards.
+
+If you downloaded the textures zip by hand, run `install.bat path\to\BeamNG.Earth-Santiago-0.1-textures.zip` and it
+uses that instead.
+
+### Manual install
+
+The same steps by hand, if you'd rather see what happens. This route needs [git](https://git-scm.com/) and
+[uv](https://docs.astral.sh/uv/) on your PATH.
+
+1. Unzip `BeamNG.Earth-Santiago-0.1.zip` (13 MB, the code and data). Inside its `BeamNG.Earth-Santiago` folder, clone
+   BeamNG.Earth at the build the patch is written against. It fails loudly on a different one.
+
+   ```powershell
+   cd BeamNG.Earth-Santiago
+   git clone --branch v1.10.1-beta.dev.670 https://github.com/TecnaGamer/BeamNG.Earth.git upstream
+   ```
+
+2. Make a Python 3.12 environment in that folder and install what the patch needs. BeamNG.Earth's own packages go into
+   its own environment in step 4, you don't do that by hand.
+
+   ```powershell
+   uv venv --python 3.12
+   uv pip install numpy pillow pyyaml shapely
+   ```
+
+3. Get the textures, one of two ways. You end up with the same files either way, because the drawing is deterministic.
+
+   - **Ready textures** (the easy one): download `BeamNG.Earth-Santiago-0.1-textures.zip` (356 MB) from the release page
+     and unzip it where you unzipped the first zip, so its `BeamNG.Earth-Santiago` folder merges into yours. Do it
+     after step 1, because it adds a folder inside `upstream/`.
+   - **Draw them yourself**: it takes a while, depending on the machine, so go and make a coffee. I haven't run this
+     route end to end on a clean machine yet, so tell me if it trips.
+
+     ```powershell
+     .venv\Scripts\python.exe -m urbiq.textures --out out/textures
+     .venv\Scripts\python.exe -m urbiq.textures.night --out out/textures
+     ```
+
+4. Install into the game. This patches BeamNG.Earth, runs its own `install.py` (which makes its environment and
+   installs its packages) and copies the mod into your BeamNG.drive user folder. It also encodes the textures, which
+   takes a while too. Your current BeamNG.Earth mod is copied to `data/backup/` first.
+
+   ```powershell
+   .\play.bat --install
+   ```
+
+5. Start the server, and leave that window open while you play. A bare `.\play.bat` does the same.
+
+   ```powershell
+   .\play.bat --setup complex
+   ```
+
+   Wait for "Now start BeamNG.drive".
+
+6. Start BeamNG.drive, go to Freeroam, BeamNG.Earth, press M and paste a "latitude, longitude" from
+   [`docs/TEST_DRIVE.md`](docs/TEST_DRIVE.md), then Go and Teleport.
+
+### Next time, and the setups
+
+Next time you only need `play.bat` (step 5 above, and step 6 in the game). The first visit to a place builds its tiles, which is slow. Coming back is
+fast, because they are cached in `data/bne-cache` (capped at 8 GB, `BNE_CACHE_GB` changes it).
+
+`--setup complex` is the full Santiago: photo-referenced façades, Santiago's own models, every landmark and the Metro.
+Two more setups are there for comparing, and they only change what the server draws, so no reinstall:
+`.\play.bat --setup simple` is a lighter cut (fewer landmarks, no Metro, stock models in the public space) and
+`.\play.bat --setup stock` is BeamNG.Earth's own buildings.
+
+To put back the BeamNG.Earth mod copy you had before, close the game and run `.\play.bat --restore`. BeamNG.Earth's
+own launcher also reinstalls its copy when you start it.
+
+## Getting around
+
+[`docs/TEST_DRIVE.md`](docs/TEST_DRIVE.md) has the coordinates of places worth a visit (La Moneda, Plaza de Armas,
+the Gran Torre Costanera, Torre Entel, Estación Central, Cerro San Cristóbal and more) and what should be there. A
+screenshot plus the coordinates (they're in the BeamNG.Earth status bar) is the most useful bug report, in
+[issues](../../issues) or on Discord: [Discord: link]
+
+## Known limits
+
+- Windows only, and only tested on Windows. Linux later, maybe.
+- BeamNG.Earth is heavy by itself, and this adds to it. On my machine the game and the world server take about 19 GB
+  together, so close other big programs.
+- The patch is written against one BeamNG.Earth build (the tag in step 1). BeamNG.Earth is moving fast, so a newer
+  one may not take it.
+- The edge of the area is expected: past the 15 comunas you see BeamNG.Earth's stock buildings.
+- I haven't seen every corner in the game. The heights and fronts of some landmarks are estimates, and a few were placed
+  by judgement. Pudahuel and the airport, the newest part, have only been checked with tests and renders so far. Night
+  windows and the river colour haven't had much play-testing either.
+- Small things I know about: a generic school building, and some stadium collisions.
+
+## Credits and licences
+
+The code in this repository is MIT (`LICENSE`). BeamNG.Earth is by TecnaGamer, also MIT. The data comes from
+OpenStreetMap contributors and Overture Maps (both ODbL), heights from Google Open Buildings (CC BY 4.0), and how green
+each park is from EOX's Sentinel-2 cloudless 2023 (CC BY-NC-SA 4.0, so those values are non-commercial and
+share-alike). The tree shapes were grown with EZ-Tree by Daniel Greenheck (MIT). Photos are only ever references I look
+at, never pixels in a texture. `NOTICE.md` has the full credits and says which file carries what.
+
+Open data only: no restricted source is used (`docs/decisions/028-no-restricted-sources.md`). Big brands and chains have
+invented names. Small local shops keep their real ones, as the map has them. This isn't affiliated with BeamNG or the
+BeamNG.Earth authors.
+
+## The engine and the playbook
+
+This part is for the curious, and it is an early draft. The point of the repo is the pipeline as much as the city. A new
+city should be data, not code, worked on with AI agents in a way that is repeatable and tested. Santiago is the first
+pack and so far the only one, so I can't tell you yet how well it carries to other cities.
+
+- `urbiq/`: the engine. Pure Python, no imports from BeamNG.Earth, and it adds nothing without a pack.
+- `packs/scl/`: the Santiago pack, the example to read. Archetypes, rules, zones, landmarks, sheets and public space as
+  data, plus a bit of code for landmark pieces and façade bands.
+- `playbook/` (early draft): how to build a pack with AI agents. Fifteen skills (research, pack format and validator,
+  data, zones and rules, archetypes, façades, landmarks, public space, trees, commerce, infrastructure, render review,
+  install and more) and the agent roles that use them, in plain Markdown for any harness. `AGENTS.md` is the entry
+  point. Parts are still wired to Santiago, and `playbook/REVIEW.md` says which.
+- `pipeline/`: scripts that fetch the open data and write the run-time files. `urbiq/textures/`: every texture is drawn
+  by script (numpy and Pillow), deterministic, no photo pixels.
+- `docs/AGENT_BRIEF.md` and `docs/decisions/`: the rules the agents work under, and why each decision was made.
+
+What is tested:
+
+- With the module off, or outside the 15 comunas, the output is byte-identical to stock BeamNG.Earth (`tools/check.py`).
+- Every random choice is a hash of the building's seed, so a building looks the same each time.
+- Every rule and data key has to change the output, or a test fails (`tests/test_dead_config.py`).
+- The release zip carries no restricted-source files (`tests/test_release.py`).
+- Over 2,300 tests pass, the engine's `tests/` and the pack's `packs/scl/tests/`.
+
+How it feels in the game is the part I can only check by eye.
+
+The run-time engine is Python today. Upstream is moving its new server logic to Rust, so I plan to move the engine to
+Rust to match, starting with the building classifier and the mesh and façade builder. The playbook itself (pipeline,
+texture scripts, tests) stays Python. Until then, this is why the install is from source.
+
+## Status
+
+A personal project, shared as it is. I'd like it to end up as add-on hooks in BeamNG.Earth rather than a fork. If that
+doesn't happen, this repo is where I'll keep maintaining it.

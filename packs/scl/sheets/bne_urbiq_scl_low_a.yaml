@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_low_a bands sheet: houses of the west (Lo Prado / Estacion Central) and the ground floors of old
+# Providencia. Slot order = list order. Layout rules: README.md. References: out/tex_low/observations.md.
+
+kind: bands
+bands:
+  hw_fachada:           {h_m: 2.8, w_m: 12.0, bays: 4, draw: "west continuous one-storey front on the walk: painted render, darker dado, parapet cap, small windows with plain or lattice rejas, a steel or boarded door, a double gate (porton), sagging cables, flaking paint, tags"}
+  hw_corner_shop:       {h_m: 2.8, w_m: 12.0, bays: 3, draw: "west house with a corner shop (almacen): a roller shutter under a blank sign panel (fascia 2.2-2.7 m), a barred door, a barred window, posters"}
+  hw_addition:          {h_m: 2.8, w_m: 12.0, bays: 3, draw: "west upper floor added on a house: timber or fibre-cement weatherboarding, aluminium windows, a fascia board under a zinc eave, some bays rendered"}
+  hw_block:             {h_m: 2.8, w_m: 12.0, bays: 3, draw: "west upper floor in exposed concrete block with a concrete ring beam, aluminium windows with rejas, a small balcony in some bays"}
+  hw_side:              {h_m: 2.8, w_m: 12.0, bays: 3, draw: "west side or rear wall: render with exposed-brick patches, a small high window, a downpipe, a gas meter, damp at the foot"}
+  hp_ground_revival:    {h_m: 2.8, w_m: 12.0, bays: 3, draw: "1930-40s Spanish-revival house ground floor (Providencia): round-arched window with a wrought grille, arched timber door with a lamp, a rectangular window with surround, painted dado"}
+  hp_ground_streamline: {h_m: 2.8, w_m: 12.0, bays: 3, draw: "1940s streamline house ground floor: three horizontal grooves, steel-framed horizontal window, porthole, glazed door, garage door"}
+  hp_ground_office:     {h_m: 2.8, w_m: 12.0, bays: 3, draw: "old Providencia house turned office or shop: a shop window cut into the front under a blank sign panel (fascia 2.2-2.65 m), glass door, a house window with grille, dark dado"}

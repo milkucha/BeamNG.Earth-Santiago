@@ -1,0 +1,30 @@
+name: Centro Cultural Gabriela Mistral (GAM)
+overture_id: 8be42068-3fbf-4ad9-8efa-eb0573cbfe9f
+area_m2: 7632
+match: [-33.4389231, -70.6393909]
+bearing: 140            # the Alameda
+floors: 4
+simplify: 1.0
+# The footprint is the big roof (the 1972 UNCTAD roof, re-clad 2010): a deep perforated-corten fascia with the
+# trusses showing through, ~17.5-22.5 m, over lower corten volumes set back ~4 m from its edge. Under it two open
+# covered plazas cross from the Alameda to the back: the central one (photos at Alameda 227: the opening, its two
+# columns, the palms behind) and the west one at the west end, under the cantilever (plaza poniente). Their
+# widths and exact places along the front are estimated from the photos (+-5 m): see observations_gam.md. The
+# tower behind is its own landmark (gam_villavicencio). s is from the facade anchor (front's middle), + is east.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.30, 0.20, 0.15], soffit: [0.16, 0.15, 0.14], concrete: [0.62, 0.60, 0.57],
+         corten: [0.52, 0.30, 0.18]}
+parts:
+  # the volumes: west hall, the middle and east blocks
+  - {type: extrude, outline: [[-62.0, 4.0], [-24.0, 4.0], [-24.0, 48.0], [-62.0, 48.0]], z1: 15.5,
+     skins: {all: {band: gam_front, bay: 0, fit: each}}, roof_color: soffit}
+  - {type: extrude, outline: [[-9.0, 4.0], [72.0, 4.0], [74.0, 48.0], [-9.0, 48.0]], z1: 14.0,
+     skins: {all: {band: gam_front, bay: 0, fit: each}}, roof_color: soffit}
+  # the big glass boxes in white frames on the Alameda: by the central plaza, and on the east block
+  - {type: decal, side: front, at: 4.0, c: -30.5, w: 12.0, z1: 15.5, skin: {band: gam_front, bay: 1}}
+  - {type: decal, side: front, at: 4.0, c: 30.0, w: 12.0, z1: 14.0, skin: {band: gam_front, bay: 1}}
+  # the plazas' columns (the roof's concrete piers at the Alameda)
+  - {type: columns, s: -16.5, d: 6.0, w: 14.0, n: 2, c: 1.4, z1: 17.5, mat: concrete, color: concrete}
+  - {type: columns, s: -70.0, d: 6.0, w: 8.0, n: 2, c: 1.4, z1: 17.5, mat: concrete, color: concrete}
+  # the big roof: its fascia, its underside over the plazas, its top
+  - {type: shell, z0: 17.5, z1: 22.5, skins: {all: {band: gam_fascia, fit: repeat}}, roof_mat: lm_corten,
+     roof_color: [0.62, 0.62, 0.62], under: true, under_mat: concrete, under_color: soffit, float: true}

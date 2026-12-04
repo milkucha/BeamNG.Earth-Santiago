@@ -1,0 +1,36 @@
+# Where the Santiago module draws: read by urbiq/area.py (run time) and pipeline/ (data). Docs: docs/scope/area_interface.md
+#
+#   area: comunas   the union of the comunas below (OSM admin_level 8 boundaries, ODbL): area.json
+#   area: corridor  the old pilot: 600 m round the Alameda - Providencia - Apoquindo axis (axis.json), as before
+#
+# Outside the area upstream's output is byte-identical (tools/check.py).
+area: comunas
+
+# Patches outside the area where only landmark models are drawn: OSM polygons in area_landmark_only.json (made by
+# tools/landmark_area.py). No archetypes, trees, paving or zones spread into them (docs/decisions/025). None is listed
+# now: the airport's patch (id scel) lay wholly inside Pudahuel, which joined the area on 2026-12-03, so it was removed
+# (its polygon stays in area_landmark_only.json as the example). Format: [{id: scel, name: "..."}].
+landmark_only: []
+
+# Landmarks whose match point lies outside the area and the patches but which were drawn before the patches existed
+# (Hipódromo Chile in Independencia, the Templo Votivo in Maipú, the Cementerio General's west hemicycle). Kept as they
+# were; urbiq.area.landmark_allowed.
+outside_landmarks: [hipodromo_tribuna, hipodromo_tribuna_2, votivo, cementerio_hemiciclo_o]
+
+# The comunas of the area, as OSM names them (admin_level 8). Pudahuel was added on 2026-12-03.
+comunas:
+  - Santiago
+  - Recoleta
+  - Quinta Normal
+  - Lo Prado
+  - Estación Central
+  - Providencia
+  - Ñuñoa
+  - Las Condes
+  - La Florida
+  - La Reina
+  - Macul
+  - Peñalolén
+  - Vitacura
+  - Puente Alto
+  - Pudahuel

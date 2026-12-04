@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_b_c bands sheet: Basílica del Salvador and Iglesia de la Gratitud Nacional, each band one face (or a
+# few bays) of the real building, drawn in its own colours (tint white). Drawn by packs/scl/code/bands/lm_b_salvador.py
+# and lm_b_gratitud.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  sv_front: {h_m: 28.0, w_m: 18.0, bays: 1, draw: "El Salvador's front between the towers: grey-beige cement stone, the pointed portal under a gablet, niches, the great traceried window, buttresses with pinnacles, crenels"}
+  sv_tower: {h_m: 32.0, w_m: 7.0, bays: 1, draw: "a Salvador front tower face: a side portal, corner buttresses, grouped tall louvred lancets with gablets, crenellated parapet"}
+  sv_side:  {h_m: 24.0, w_m: 10.0, bays: 2, draw: "El Salvador's brick flanks: whitewashed tagged plinth, chapel arches, tall lancets (one broken), brick buttresses, corbel table"}
+  gn_front: {h_m: 26.0, w_m: 12.0, bays: 1, draw: "Gratitud Nacional's unfinished tower base: ivory render, olive piers, the great pointed portal with a gabled archivolt, a pointed frame with a round window and lancets, cornice"}
+  gn_tower: {h_m: 26.0, w_m: 10.0, bays: 1, draw: "the tower base's sides: ivory, olive corner piers, string course, a pointed window high up, cornice"}
+  gn_side:  {h_m: 10.0, w_m: 9.0, bays: 2, draw: "Gratitud Nacional's aisles: olive buttresses, pointed windows, a side door, pierced parapet"}
+  gn_clere: {h_m: 7.0, w_m: 9.0, bays: 2, draw: "its clerestory: paired lancets between olive pilaster strips, cornice"}

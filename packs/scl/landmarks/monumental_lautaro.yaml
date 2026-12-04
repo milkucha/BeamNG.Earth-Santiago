@@ -1,0 +1,16 @@
+name: Estadio Monumental David Arellano, stand Lautaro (north-east corner)
+overture_id: 75571da0-6027-4f4c-a58a-02caa49c4346
+area_m2: 1758
+match: [-33.5060132, -70.605367]
+bearing: 225            # the pitch
+floors: 2
+simplify: 0.8
+max_verts: 10
+# One of the Monumental's stands, each mapped as its own outline (see monumental.yaml): concrete tiers of
+# black and white seats rising from the pitch's edge to the stadium's outer bank, open to the sky. The pitch
+# lies in a great excavation; here it is at the ground and the tiers rise to ~9.5 m (the bank's top), the
+# back wall in concrete. Stands as shapes, no seats.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.54], conc: [0.74, 0.73, 0.70], grass: [0.46, 0.52, 0.34]}
+parts:
+  - {type: d_rake, z0: 0.6, z1: 9.5, mat: ld_steps_bw, side_mat: concrete, color: conc,
+     skins: {back: {band: ld_monu_back, fit: repeat}, all: {tile: concrete, color: conc}}}

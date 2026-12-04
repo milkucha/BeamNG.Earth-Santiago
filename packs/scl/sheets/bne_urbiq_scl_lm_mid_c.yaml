@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_mid_c bands sheet: Biblioteca Nacional and Divina Providencia, in their own colours (tint
+# white). Drawn by packs/scl/code/bands/lm_mid_classic.py and lm_mid_dp.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  bn_wing:     {h_m: 18.8, w_m: 4.6, bays: 1, draw: "a bay of the Biblioteca's wings: granite plinth, windows, giant Corinthian column, entablature, balustrade"}
+  bn_center:   {h_m: 21.5, w_m: 22.0, bays: 1, draw: "the central pavilion: piers with niches, paired columns, three doorways, attic of relief panels"}
+  bn_attic:    {h_m: 3.2, w_m: 4.6, bays: 1, draw: "the set-back attic storey of the wings"}
+  bn_side:     {h_m: 18.8, w_m: 4.6, bays: 1, draw: "the side and back walls: plain stone, two tiers of windows"}
+  dp_portico:  {h_m: 10.5, w_m: 19.0, bays: 1, draw: "Divina Providencia's portico: three arches, paired white columns, granite corners, white entablature"}
+  dp_arcade:   {h_m: 8.0, w_m: 9.0, bays: 2, draw: "its low side galleries: ochre round arches between white pilasters, parapet with pinnacles"}
+  dp_nave:     {h_m: 14.5, w_m: 9.0, bays: 2, draw: "its nave and transept walls: two storeys of round-arched windows, white strips"}
+  dp_tower:    {h_m: 15.0, w_m: 8.6, bays: 1, draw: "its tower's two upper stages stacked: three small arches; the belfry"}

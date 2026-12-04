@@ -1,0 +1,18 @@
+name: Mall Paseo Quilín (Peñalolén)
+overture_id: 5e127585-e67a-46fc-89e8-d234eec1452d
+area_m2: 23319
+match: [-33.4875016, -70.5775975]
+bearing: 3
+floors: 3
+simplify: 1.0
+max_verts: 28
+# Mall Paseo Quilín (2012, Av. Quilín / Américo Vespucio, by metro Quilín): a light grey box with a glazed entrance to
+# Av. Quilín; the outline is unnamed on the map, next to its Lider (its own outline). ~15 m (estimate). Comuna inside
+# the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.88, 0.89, 0.89]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 15.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat}}}
+  - {type: stage, anchor: facade, s: 0.0, d: 8.0, w: 26.0, dep: 18.0, z1: 19.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 0.0, d: -4.0, dep: 3.0, w: 30.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 0.0, w: 20.0, z0: 15.85, z1: 18.35, skin: {band: ml_name_e, bay: 0, n: 1}}

@@ -1,0 +1,33 @@
+# Early 1900s two-three storey continuous-facade house. Fields and families: README.md in this folder.
+# Families and palette from street photos of Barrio Republica, Dieciocho, Brasil, Concha y Toro and Bellavista
+# (MAIN/out/tex_old/observations.md): the modest terrace (plain render, balconets, shops and garages below) and
+# the eclectic mansion / palacete (ashlar, granite plinth, eared surrounds, balconies, a balustraded top).
+
+label: "Early 1900s two-three storey continuous-facade house"
+floors: [2, 3]
+floor_h: 3.8
+ground_h: 4.0
+families:
+  - name: terrace
+    weight: 0.6
+    ground: [rowhouse_ground, row_t_shop, row_t_garage]
+    upper: [rowhouse_1900, row_t_upper_b, row_t_upper_c]
+    top: null
+    side: null
+  - name: mansion
+    weight: 0.4
+    ground: [row_m_ground, row_m_ground, row_t_shop]
+    upper: [row_m_upper_a, row_m_upper_b, row_m_upper_c]
+    top: [row_m_top]
+    side: null
+roof: [[flat, 0.5], [gabled, 0.5]]
+pitch: 20
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.60, 0.60, 0.58], [0.52, 0.44, 0.38]]], [bne_urbiq_scl_roof_tile, [[0.68, 0.40, 0.30]]]]
+wall: bne_urbiq_scl_plaster
+# white, cream, ochre, sandstone, oxblood, turquoise, green, pink, grey, salmon
+palette: [[0.94, 0.93, 0.89], [0.92, 0.87, 0.74], [0.92, 0.78, 0.52], [0.82, 0.74, 0.62], [0.74, 0.40, 0.34], [0.56, 0.80, 0.76], [0.66, 0.78, 0.58], [0.91, 0.72, 0.70], [0.76, 0.76, 0.74], [0.91, 0.70, 0.56]]
+cornice: 0.35
+parapet: 0.8
+balcony: 0.0
+setback_top: 0.0
+continuous: true

@@ -1,0 +1,14 @@
+name: Paseo Arauco Estación
+overture_id: 52b4458c-9033-438f-b1d2-61cdd9bad613
+area_m2: 7515
+match: [-33.4519312, -70.6782642]
+bearing: 3
+floors: 2
+simplify: 1.0
+max_verts: 13
+# The low shopping arcade east of Arauco Estación: shops at street level, a blank storey above. ~10 m (estimate).
+# Comuna inside the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.84, 0.85, 0.86]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_mall_shops, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 10.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat}}}

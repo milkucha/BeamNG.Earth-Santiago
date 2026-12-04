@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_c_a bands sheet (task landmarks_c): the Terraza Neptuno, the Torres de Tajamar, Edificio Consorcio,
+# in their own colours (tint white). Drawn by packs/scl/code/bands/lm_c.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  nep_pavilion: {h_m: 12.0, w_m: 16.0, bays: 1, draw: "the Neptuno pavilion's front: ochre fields in cream, paired fluted columns, the central arched niche, arched side windows, balustraded attic with urns and a cartouche"}
+  nep_side:     {h_m: 12.0, w_m: 4.0, bays: 1, draw: "the pavilion's sides: an ochre field framed in cream, one arched window, cornice and balustrade"}
+  nep_grotto:   {h_m: 5.0, w_m: 8.0, bays: 2, draw: "the terrace's front wall: ochre render banded in cream, rusticated piers, an arched grotto with an iron grille"}
+  nep_balus:    {h_m: 1.2, w_m: 3.0, bays: 1, draw: "a cream balustrade on an ochre plinth"}
+  tj_front:     {h_m: 5.6, w_m: 7.2, bays: 2, draw: "Torres de Tajamar's long faces, two storeys: concrete balcony parapets, recessed flats with sliding windows, plants, AC units"}
+  tj_end:       {h_m: 5.6, w_m: 7.2, bays: 2, draw: "their end walls: board-marked concrete with rain streaks, a column of small windows"}
+  co_green:     {h_m: 14.4, w_m: 9.0, bays: 2, draw: "Edificio Consorcio's curved front, four storeys: three behind a steel mesh grown over with creepers, one white storey with square windows"}
+  co_side:      {h_m: 3.6, w_m: 7.2, bays: 2, draw: "its flat back and ends: white aluminium panels and strip windows"}

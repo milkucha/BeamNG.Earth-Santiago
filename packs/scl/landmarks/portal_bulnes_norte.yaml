@@ -1,0 +1,14 @@
+name: Portal Bulnes (north of Paseo Phillips)
+overture_id: d2fa6c12-8f4a-49c3-8579-4a197c5cd376     # Overture 2026-10-21.0 (OSM relation 15543892, ODbL): the live map's outline
+area_m2: 1429
+match: [-33.4374406, -70.6495961]     # the mean of its outer ring's vertices
+bearing: 262            # its 51 m front on the east side of Plaza de Armas, facing west
+floors: 6
+simplify: 0.8
+max_verts: 20
+# The north half of the same east side as portal_bulnes.yaml (OSM: 6 levels, 16.8 m; model 18.9 m, +-3 m): the same
+# arcade and storeys. The Edificio Presidente Phillips at its south-east corner is left to the zone rules.
+colors: {wall: [0.84, 0.78, 0.66], trim: [0.90, 0.85, 0.75], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [5.8, 3.2, 3.2, 3.2, 3.5], faces: {all: [bu_arcade, bu_upper, bu_upper, bu_upper,
+     bu_top]}, plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}

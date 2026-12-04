@@ -1,0 +1,16 @@
+# Tile materials of task landmarks_d: 1024 x 1024 px, repeating both ways; `m` is the metres one repeat covers (u, v).
+# Drawn by packs/scl/code/bands/lm_d_tiles.py; see README.md in this folder.
+
+tiles:
+  bne_urbiq_scl_ld_steps_bw:
+    m: [3.0, 0.8]
+    draw: "a stand's tiers: grey concrete risers and treads with rows of black and white seats (the Monumental)"
+  bne_urbiq_scl_ld_vega_fascia:
+    m: [6.0, 3.2]
+    draw: "La Vega's canopy fascia: green-painted sheet with a white top line and joints every 3 m, dirt streaks"
+  bne_urbiq_scl_ld_bahai_petal:
+    m: [3.0, 3.0]
+    draw: "the Bahai temple's petals: translucent white cast-glass panels in a fine steel grid, a faint marble veining"
+  bne_urbiq_scl_ld_track:
+    m: [8.0, 8.0]
+    draw: "an athletics track: brick-red rubber with white lane lines every 1.22 m"

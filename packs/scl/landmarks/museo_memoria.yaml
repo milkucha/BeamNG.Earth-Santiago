@@ -1,0 +1,18 @@
+name: Museo de la Memoria y los Derechos Humanos
+overture_id: 7eb6d5a6-fdf8-46bf-b21c-10e9e2c90f8e
+area_m2: 1467
+match: [-33.4397444, -70.6794047]
+bearing: 176            # the sunken plaza
+floors: 4
+simplify: 0.3
+max_verts: 6
+# The museum by Estudio America (2010) on Matucana (data/landmark_refs/d36_memoria: Commons photos): a 77 x 19 m box
+# clad in green oxidised-copper mesh behind glass, crossed by pale diagonal struts, raised over a recessed glazed
+# base on a plaza sunk below the street. Base ~4.5 m, the box ~4.5-20 m above the street: estimates against the
+# plaza's stairs and people (the plaza itself, a metre or more down, is not modelled).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.50, 0.52, 0.50], white: [0.92, 0.92, 0.90], under: [0.70, 0.70, 0.68]}
+parts:
+  - {type: shell, inset: 2.0, z1: 4.5, lid: false, skins: {all: {band: ld_mem_base, fit: repeat}}}
+  - {type: shell, z0: 4.5, z1: 20.0, under: true, under_mat: concrete, under_color: under,
+     skins: {front: {band: ld_mem_mesh, fit: repeat}, back: {band: ld_mem_mesh, fit: repeat},
+             all: {tile: plaster, color: white}}}

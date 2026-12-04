@@ -1,0 +1,40 @@
+# Office tower with curtain wall after 1990. Fields and families: README.md in this folder. Families drawn from
+# street photos: out/tex_apt/observations.md (El Golf, Nueva Las Condes, Providencia). The curtain walls are bands
+# drawn in their own colours (sheet bne_urbiq_scl_apt_d): the palette is near neutral and only shifts them.
+
+label: "Office tower with curtain wall after 1990"
+floors: [12, 40]
+floor_h: 3.6
+ground_h: 5.0
+families:
+  # 2000s El Golf: teal-blue mirror glass all round, shadow-box spandrels, a louvred plant floor on top
+  - name: blue_mirror
+    weight: 0.40
+    ground: [apt_glass_lobby, lobby]
+    upper: [apt_cw_blue_a, apt_cw_blue_b]
+    top: [apt_glass_crown]
+    side: [apt_cw_blue_a, apt_cw_blue_b]
+  # dark glass ribbons between white aluminium spandrels and fins; the service core clad on the sides
+  - name: banded
+    weight: 0.30
+    ground: [apt_glass_lobby, lobby]
+    upper: [apt_cw_band_a, apt_cw_band_b]
+    top: [apt_glass_crown]
+    side: [apt_glass_core]
+  # 1990s Providencia / Centro: bronze reflective strip windows in stone cladding
+  - name: stone90
+    weight: 0.30
+    ground: [lobby, apt_glass_lobby]
+    upper: [apt_cw_stone_a, apt_cw_stone_b]
+    top: null
+    side: [apt_cw_stone_a, apt_cw_stone_b]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.45, 0.46, 0.48]]]]
+wall: bne_urbiq_scl_metal
+palette: [[0.97, 0.98, 1.0], [0.92, 0.97, 0.97], [1.0, 0.97, 0.93], [0.90, 0.92, 0.95], [0.96, 0.94, 0.90], [0.88, 0.95, 0.92]]
+cornice: 0.0
+parapet: 2.0
+balcony: 0.0
+setback_top: 0.3
+continuous: false

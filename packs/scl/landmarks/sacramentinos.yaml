@@ -1,0 +1,50 @@
+name: Basílica de los Sacramentinos
+overture_id: 14d47e89-43a5-4b17-91af-001a4fe0b9f7     # Overture 2026-10-21.0 (the live map's release), ODbL
+area_m2: 1772
+match: [-33.4513431, -70.6493102]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 350            # its front on Santa Isabel (north), up the axis of Parque Almagro
+floors: 6
+simplify: 0.8           # (the mapped ring has 178 vertices: the towers' and portals' every step)
+# References: MAIN data/landmark_refs/14_sacramentinos (refs.md: Commons photos 2009-2021, Mapillary; Wikipedia /
+# the national monuments council: the main cupola 69 m "structural", a 2017 press piece 80 m). Ricardo Larraín Bravo, 1912-31, after the
+# Sacré-Coeur: khaki cement stone; two square towers with open belfries under ogival caps, the front's great arch
+# and rose window, the main dome on an arcaded drum over the crossing; the mapped outline (65 x 35 m) is the front,
+# the crossing and the transepts (the choir is mapped apart). Heights read off the frontal photos against the
+# mapped 38 m front and cars: the towers' shafts 34 m, belfries to 42 m, caps to ~52.5 m (crosses ~54 m); the dome's
+# lantern top about level with them (~53 m). The quoted 69 / 80 m do not fit the photos: left at what they show.
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.66, 0.60, 0.47], stone_lt: [0.76, 0.71, 0.58], roof: [0.62, 0.36, 0.27],
+         iron: [0.12, 0.12, 0.12]}
+parts:
+  - {type: shell, z1: 20.0, roof_mat: roof_flat, skins: {all: {band: sa_side, fit: repeat}}}
+  - {type: gable, s: 0, w: 20, d: 5, dep: 30, z: 20.0, rise: 6.0, ridge: depth, overhang: 0.3, roof_mat: roof_tile,
+     ends: {lo: "@lm_ashlar", hi: "@lm_ashlar"}, color: stone}
+  - {type: gable, s: 1.5, w: 64, d: 12, dep: 14, z: 20.0, rise: 6.0, ridge: width, overhang: 0.3, roof_mat: roof_tile,
+     ends: {lo: "@lm_ashlar", hi: "@lm_ashlar"}, color: stone}
+  # the front between the towers and its gable
+  - {type: stage, s: 0, d: 2.3, w: 20.0, dep: 5.0, z1: 26.0, skins: {front: sa_front, all: "@lm_ashlar"}, color: stone}
+  - {type: pediment, s: 0, d: 0.0, w: 20.4, t: 1.4, z: 26.0, h: 5.5, mat: lm_ashlar, color: stone_lt, roof_mat: lm_ashlar,
+     roof_color: stone}
+  - {type: stage, s: 0, d: 0.7, w: 0.35, z0: 31.0, z1: 34.5, skin: "@lm_ashlar", color: stone_lt, lite: false}
+  # the towers: shafts, open belfries, ogival caps, crosses
+  - {type: stage, s: -14.5, d: 4.0, w: 8.5, z1: 34.0, skins: {back: "@lm_ashlar", all: sa_tower}, color: stone}
+  - {type: stage, s: 14.5, d: 4.0, w: 8.5, z1: 34.0, skins: {back: "@lm_ashlar", all: sa_tower}, color: stone}
+  - {type: stage, s: -14.5, d: 4.0, w: 7.5, z0: 34.0, z1: 42.0, skin: sa_belfry,
+     cap: {h: 0.5, o: 0.3, mat: lm_ashlar, color: stone_lt}}
+  - {type: stage, s: 14.5, d: 4.0, w: 7.5, z0: 34.0, z1: 42.0, skin: sa_belfry,
+     cap: {h: 0.5, o: 0.3, mat: lm_ashlar, color: stone_lt}}
+  - {type: revolve, s: -14.5, d: 4.0, segments: 8, rot: 22.5, clamp: false, mat: lm_ashlar, color: stone_lt,
+     profile: [[3.7, 42.5], [3.3, 45.6], [2.0, 49.2], [0.6, 51.7], [0.0, 52.5]]}
+  - {type: revolve, s: 14.5, d: 4.0, segments: 8, rot: 22.5, clamp: false, mat: lm_ashlar, color: stone_lt,
+     profile: [[3.7, 42.5], [3.3, 45.6], [2.0, 49.2], [0.6, 51.7], [0.0, 52.5]]}
+  - {type: stage, s: -14.5, d: 4.0, w: 0.15, z0: 52.2, z1: 54.0, skin: "@metal", color: iron, lite: false}
+  - {type: stage, s: 14.5, d: 4.0, w: 0.15, z0: 52.2, z1: 54.0, skin: "@metal", color: iron, lite: false}
+  # the main dome over the crossing: drum, dome, lantern
+  - {type: stage, s: 1.5, d: 19.0, ngon: 10, w: 17.0, z0: 21.0, z1: 31.0, skin: {band: sa_drum, fit: repeat},
+     cap: {h: 0.5, o: 0.3, mat: lm_ashlar, color: stone_lt}}
+  - {type: revolve, s: 1.5, d: 19.0, segments: 16, clamp: false, mat: lm_ashlar, color: stone_lt,
+     profile: [[8.8, 31.5], [8.4, 34.8], [6.8, 39.0], [4.0, 41.8], [1.8, 43.2]]}
+  - {type: stage, s: 1.5, d: 19.0, ngon: 8, w: 3.4, z0: 43.0, z1: 47.6, skin: "@lm_ashlar", color: stone, lite: false,
+     cap: {h: 0.3, o: 0.25, mat: lm_ashlar, color: stone_lt}}
+  - {type: revolve, s: 1.5, d: 19.0, segments: 8, rot: 22.5, clamp: false, mat: lm_ashlar, color: stone_lt, lite: false,
+     profile: [[2.0, 47.9], [1.5, 49.3], [0.6, 50.6], [0.0, 51.6]]}
+  - {type: stage, s: 1.5, d: 19.0, w: 0.15, z0: 51.3, z1: 53.0, skin: "@metal", color: iron, lite: false}

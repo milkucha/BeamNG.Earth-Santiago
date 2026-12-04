@@ -1,0 +1,21 @@
+name: Mall Plaza Los Dominicos (Las Condes)
+overture_id: f6817993-610e-418e-b7ca-73e2ec8cb771
+area_m2: 33370
+match: [-33.4152525, -70.5406114]
+bearing: 255
+floors: 4
+simplify: 1.0
+max_verts: 28
+# Mall Plaza Los Dominicos (2015, Padre Hurtado / Apoquindo): a white modern block, a wide glazed atrium to Padre
+# Hurtado, two department-store blocks, a skylight over the main street. ~18 m (estimate). Comuna inside the area;
+# outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.95, 0.95, 0.94]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 18.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat, vrep: true}}}
+  - {type: stage, anchor: facade, s: 0.0, d: 8.0, w: 34.0, dep: 18.0, z1: 22.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 0.0, d: -4.0, dep: 3.0, w: 38.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 0.0, w: 20.0, z0: 18.55, z1: 21.05, skin: {band: ml_name_b, bay: 1, n: 1}}
+  - {type: stage, anchor: facade, s: -70.0, d: 14.0, w: 30.0, dep: 30.0, z1: 20.0, band_color: anchor, skins: {front: {band: ml_anchor, fit: repeat, color: anchor}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.4, o: 0.2, mat: metal, color: trim}}
+  - {type: stage, anchor: facade, s: 70.0, d: 14.0, w: 30.0, dep: 30.0, z1: 20.0, band_color: anchor, skins: {front: {band: ml_anchor, fit: repeat, color: anchor}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.4, o: 0.2, mat: metal, color: trim}}
+  - {type: roof, shape: vault, anchor: facade, s: 0.0, d: 60.0, w: 150.0, dep: 12.0, z: 18.0, rise: 2.5, overhang: 0.3, roof_mat: glass, roof_color: glass, ends: {mat: metal, color: trim}, segments: 6, collide: false}

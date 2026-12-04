@@ -1,0 +1,23 @@
+# Industrial shed, warehouse or big box. Fields and families: README.md in this folder.
+
+label: "Industrial shed, warehouse or big box"
+floors: [1, 1]
+floor_h: 6.0
+ground_h: 6.0
+families:
+  - name: default
+    weight: 1.0
+    ground: [galpon]
+    upper: [galpon]
+    top: null
+    side: [galpon]
+roof: [[gabled, 0.7], [flat, 0.3]]
+pitch: 8
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.66, 0.66, 0.64], [0.56, 0.58, 0.60], [0.60, 0.44, 0.36]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.78, 0.78, 0.76], [0.70, 0.74, 0.78], [0.84, 0.80, 0.70], [0.62, 0.66, 0.62]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

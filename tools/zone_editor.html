@@ -1,0 +1,530 @@
+<title>Zone Mix Editor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: map and zone list on the left, the selected zone's rows in the middle, the archetype catalogue on the right (stacked on a phone). */
+:root {
+  --bg: #f1f4f7; --panel: #ffffff; --ink: #1a2430; --muted: #5a6877; --line: #d3dbe3; --soft: #e8edf2;
+  --accent: #1d5f8a; --accent-ink: #ffffff; --warn: #a65d00; --warn-bg: #fdf0da; --zl: 76%; --al: 60%;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10151b; --panel: #19202a; --ink: #e5eaef; --muted: #98a6b4; --line: #2c3743; --soft: #222b36;
+  --accent: #6db4e2; --accent-ink: #0c1218; --warn: #e3a64d; --warn-bg: #3a2c12; --zl: 36%; --al: 46%; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10151b; --panel: #19202a; --ink: #e5eaef; --muted: #98a6b4; --line: #2c3743; --soft: #222b36;
+  --accent: #6db4e2; --accent-ink: #0c1218; --warn: #e3a64d; --warn-bg: #3a2c12; --zl: 36%; --al: 46%; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); padding-block: 12px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--head); margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; } h2 { font-size: 16px; } h3 { font-size: 14px; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.muted { color: var(--muted); } .small { font-size: 12px; }
+button, select, input, textarea { font: inherit; color: var(--ink); }
+button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.link { border: 0; background: none; color: var(--accent); padding: 0 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type=text], input[type=number], select, textarea { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; }
+textarea { width: 100%; resize: vertical; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+header p { margin: 2px 0 0; max-width: 70ch; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.badge { display: inline-block; border-radius: 99px; padding: 1px 8px; font-size: 12px; background: var(--soft); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+main { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) minmax(260px, 320px); gap: 12px; align-items: start; }
+@media (max-width: 1180px) { main { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); } #cat { grid-column: 1 / -1; } }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+.col { display: grid; gap: 12px; min-width: 0; }
+.stick { position: sticky; top: 8px; }
+#map { width: 100%; height: auto; display: block; background: var(--soft); border-radius: 6px; }
+#map path.z { stroke: var(--panel); stroke-width: 0.6; cursor: pointer; fill-rule: evenodd; }
+#map path.z.nb { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2; }
+#map path.z.dim { opacity: 0.25; }
+#map path.z.chg { stroke: var(--warn); stroke-width: 2.2; stroke-dasharray: none; }
+#map path.z.sel { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+#map path.c { fill: none; stroke: var(--ink); stroke-width: 1.4; pointer-events: none; opacity: 0.7; }
+#map text { font: 600 9px var(--font); fill: var(--ink); pointer-events: none; text-anchor: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 2.5px; }
+.modes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+.modes button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; }
+.legend button { border: 0; padding: 0; background: none; display: inline-flex; gap: 5px; align-items: center; font-size: 12px; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; flex: none; }
+#zlist { max-height: 200px; overflow: auto; display: grid; gap: 2px; margin-top: 6px; }
+#zlist button { text-align: left; border: 0; padding: 3px 6px; border-radius: 4px; background: none; display: flex; justify-content: space-between; gap: 8px; }
+#zlist button[aria-current=true] { background: var(--accent); color: var(--accent-ink); }
+.bar { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: var(--soft); min-width: 0; }
+.bar i { display: block; font-style: normal; font-size: 10px; line-height: 18px; overflow: hidden; white-space: nowrap; padding-left: 3px; color: #fff; min-width: 0; border-right: 1px solid rgba(255,255,255,.35); }
+.bar.none { align-items: center; padding-left: 6px; font-size: 11px; color: var(--muted); }
+.cmp { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 8px; align-items: center; }
+.cmp label { font-size: 12px; color: var(--muted); }
+.rowcard { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px 14px; }
+@media (max-width: 900px) { .rowcard { grid-template-columns: minmax(0, 1fr); } }
+.rowcard.over { border-color: var(--accent); background: var(--soft); }
+.rowcard.chg { border-left: 4px solid var(--warn); }
+.rowhead { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.chip { display: grid; grid-template-columns: 12px minmax(70px, 1.2fr) minmax(60px, 1fr) 38px 22px; gap: 6px; align-items: center; padding: 2px 0; }
+.chip input[type=range] { width: 100%; min-width: 0; accent-color: var(--accent); }
+.chip button { padding: 0; width: 22px; height: 22px; line-height: 1; }
+.chip .pct { text-align: right; font-variant-numeric: tabular-nums; }
+.addrow { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+.addrow select { min-width: 0; flex: 1; }
+.drop { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); cursor: grab; }
+.card:active { cursor: grabbing; }
+.card header { margin: 0; gap: 6px 10px; flex-wrap: nowrap; align-items: baseline; }
+.meter { display: inline-block; width: 60px; height: 7px; border-radius: 4px; background: var(--soft); vertical-align: middle; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--warn); }
+.meter.g i { background: var(--accent); }
+#catlist { display: grid; gap: 8px; max-height: 78vh; overflow: auto; margin-top: 8px; padding-right: 2px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: baseline; }
+.warnbox { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 5px 9px; font-size: 12px; }
+details > summary { cursor: pointer; }
+#exportbox { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; z-index: 20; }
+#exportbox > div { background: var(--panel); border-radius: 10px; padding: 14px; width: min(760px, 100%); max-height: 90vh; display: grid; gap: 8px; grid-template-rows: auto auto 1fr auto; }
+#exporttext { font: 12px/1.4 var(--mono); height: 50vh; white-space: pre; overflow: auto; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px 10px; align-items: end; }
+.grid2 label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+.grid2 input, .grid2 select { width: 100%; min-width: 0; }
+</style>
+
+<header>
+  <div>
+    <h1>Zone Mix Editor</h1>
+    <p class="muted small">How the open setups (<span class="mono">simple</span>, <span class="mono">complex</span>) give a building its archetype, district by district. Drag archetypes from the catalogue into a row, change the shares, then export. Nothing is applied to the game or the files.</p>
+  </div>
+  <div class="actions">
+    <span id="count" class="badge">no changes</span>
+    <button id="reset" type="button">Reset all</button>
+    <button id="export" type="button" class="primary">Export changes</button>
+  </div>
+</header>
+
+<main>
+  <div class="col stick" id="left">
+    <section class="panel">
+      <div class="modes" role="group" aria-label="Map colour">
+        <span class="small muted">Colour by</span>
+        <button type="button" data-mode="type" aria-pressed="true">zone type</button>
+        <button type="button" data-mode="graf" aria-pressed="false">graffiti</button>
+        <button type="button" data-mode="dom" aria-pressed="false">main archetype</button>
+      </div>
+      <svg id="map" role="img" aria-label="Map of the 14 comunas and their zones"></svg>
+      <div class="legend" id="legend"></div>
+      <p class="small muted" style="margin:8px 0 0">Dashed outline: hand-drawn neighbourhood (wins over the cell below it). Plain: 250 m cells merged by type. Amber outline: edited.</p>
+    </section>
+    <section class="panel">
+      <div class="grid2">
+        <label>Find a zone <input id="zfind" type="text" placeholder="Yungay, Vitacura, tract..."></label>
+        <label>Comuna <select id="zcom"><option value="">all</option></select></label>
+      </div>
+      <div id="zlist"></div>
+    </section>
+  </div>
+
+  <section class="col" id="detail" aria-live="polite"></section>
+
+  <aside class="panel" id="cat">
+    <h2>Archetypes</h2>
+    <p class="small muted" style="margin:2px 0 8px">Drag a card onto a row. Wear is read from the texture code: graffiti is the share of ground-floor bands that draw it, grime the share of bands that draw dirt, streaks or flaking. There is no wealth or upkeep field anywhere in the data.</p>
+    <div class="grid2">
+      <label>Search <input id="cfind" type="text" placeholder="name or word"></label>
+      <label>Show <select id="cfilter">
+        <option value="">all</option><option value="clean">no graffiti</option><option value="graf">with graffiti</option><option value="unused">in no rule row</option></select></label>
+    </div>
+    <div id="catlist"></div>
+  </aside>
+</main>
+
+<div id="exportbox" hidden>
+  <div role="dialog" aria-label="Export changes">
+    <h2>Patch for rules.yaml and neighbourhoods.yaml</h2>
+    <p class="small muted" style="margin:0">Merge by hand. Each block names its file, the entry (id and comuna) and the row. Only changed rows are listed.</p>
+    <textarea id="exporttext" readonly></textarea>
+    <div class="actions"><button id="copy" type="button" class="primary">Copy</button><button id="closeexp" type="button">Close</button><span id="copied" class="small muted"></span></div>
+  </div>
+</div>
+
+<script>
+// LOGIC-BEGIN
+// pure functions; tests/test_zone_editor.py runs this block with node
+const MATERIALS = ["adobe", "brick", "concrete", "light"];
+function norm(mix) { const s = Object.values(mix).reduce((a, b) => a + b, 0); const o = {}; for (const k in mix) o[k] = mix[k] / s; return o; }
+function overlap(a, b) { const lo = Math.max(a[0], b[0]), hi = Math.min(a[1], b[1]); return Math.max(0, (hi - lo + 1) / (a[1] - a[0] + 1)); }
+// mirrors urbiq/neighbourhood.py weight(): era, materials and floors of a neighbourhood weigh each archetype of a mix
+function weight(data, name, nb) {
+  const t = data.traits[name], a = data.archetypes.find(x => x.name === name);
+  let w = 1;
+  if (t && nb.era) w *= 0.1 + 0.9 * overlap(t.era, nb.era);
+  if (t && nb.materials && nb.materials.length) {
+    const ranks = nb.materials.map((_, i) => Math.pow(0.5, i));
+    const fit = nb.materials.reduce((s, m, i) => s + ranks[i] * (t.materials[m] || 0), 0) / ranks.reduce((s, r) => s + r, 0);
+    w *= 0.2 + 0.8 * fit;
+  }
+  if (nb.floors && a) w *= 0.2 + 0.8 * overlap(a.floors, nb.floors);
+  return w;
+}
+function weigh(data, mix, nb) {
+  if (!nb || Object.keys(mix).length < 2) return mix;
+  const o = {}; for (const k in mix) o[k] = mix[k] * weight(data, k, nb);
+  return norm(o);
+}
+function entryFor(data, type, comuna) {
+  return data.entries.find(e => e.id === type && e.comuna && e.comuna.includes(comuna)) || data.entries.find(e => e.id === type && !e.comuna);
+}
+function nbOf(zone, state) {            // a neighbourhood's era / floors / materials / type after the edits
+  const e = (state.nb && state.nb[zone.id]) || {};
+  return { type: e.type ?? zone.type, era: e.era ?? zone.era, floors: e.floors ?? zone.floors, materials: e.materials ?? zone.materials };
+}
+function rowMix(data, state, ei, rk) {
+  const k = ei + "|" + rk;
+  if (state.rows && state.rows[k]) return state.rows[k];
+  return data.entries[ei].rows.find(r => r.key === rk).mix;
+}
+function setWeight(mix, name, v) {       // v in 0..1; the others keep their proportions and take the rest
+  const o = { ...mix }, others = Object.keys(o).filter(k => k !== name);
+  if (!others.length) return { [name]: 1 };
+  v = Math.min(0.99, Math.max(0.01, v));
+  const rest = others.reduce((s, k) => s + o[k], 0);
+  for (const k of others) o[k] = rest > 0 ? o[k] / rest * (1 - v) : (1 - v) / others.length;
+  o[name] = v; return o;
+}
+function addArch(mix, name) { if (name in mix) return mix; const o = {}; for (const k in mix) o[k] = mix[k] * 0.9; o[name] = 0.1; return o; }
+function removeArch(mix, name) { const o = { ...mix }; delete o[name]; return Object.keys(o).length ? norm(o) : mix; }
+function round2(mix) {                   // 2 decimals summing to exactly 1 (the largest takes the rounding)
+  const o = {}; for (const k in mix) { const v = Math.round(mix[k] * 100) / 100; if (v > 0) o[k] = v; }
+  const keys = Object.keys(o); if (!keys.length) return o;
+  const big = keys.reduce((a, b) => (o[b] > o[a] ? b : a));
+  o[big] = Math.round((o[big] + 1 - keys.reduce((s, k) => s + o[k], 0)) * 100) / 100; return o;
+}
+function sameMix(a, b) {
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every(k => k in b && Math.abs(a[k] - b[k]) < 0.0051);
+}
+function fmtNum(v) { return v >= 0.9995 ? "1" : String(Number(v.toFixed(2))); }
+function fmtMix(mix) { const m = round2(mix); return "{" + Object.keys(m).map(k => k + ": " + fmtNum(m[k])).join(", ") + "}"; }
+function same(a, b) { return JSON.stringify(a ?? null) === JSON.stringify(b ?? null); }
+function exportPatch(data, state) {
+  const rules = [], nbs = [], notes = [];
+  data.entries.forEach((e, ei) => {
+    const ch = e.rows.filter(r => { const k = ei + "|" + r.key; return state.rows && state.rows[k] && !sameMix(round2(state.rows[k]), round2(r.mix)); });
+    if (!ch.length) return;
+    const out = ["  - id: " + e.id];
+    out.push(e.comuna ? "    comuna: [" + e.comuna.join(", ") + "]" : "    # (the entry of this id that has no `comuna:` key)");
+    for (const sect of ["known", "avenue"]) {
+      const rs = ch.filter(r => r.key.startsWith(sect + "."));
+      if (!rs.length) continue;
+      out.push("    " + sect + ":");
+      for (const r of rs) out.push("      " + r.key.split(".")[1] + ": " + fmtMix(state.rows[ei + "|" + r.key]) + "      # " + r.label);
+    }
+    const us = ch.filter(r => r.key.startsWith("unknown."));
+    if (us.length) {
+      out.push("    unknown:");
+      for (const r of us) out.push("      - {" + (r.max_area ? "max_area: " + r.max_area + ", " : "") + "pick: " + fmtMix(state.rows[ei + "|" + r.key]) + "}      # row " + (+r.key.split(".")[1] + 1) + ": " + r.label);
+    }
+    rules.push(out.join("\n"));
+  });
+  for (const z of data.zones) {
+    const s = state.nb && state.nb[z.id]; if (!s || z.kind !== "nb") continue;
+    const lines = [];
+    for (const f of ["type", "era", "floors", "materials"]) {
+      if (s[f] !== undefined && !same(s[f], z[f])) lines.push("    " + f + ": " + (Array.isArray(s[f]) ? "[" + s[f].join(", ") + "]" : s[f]));
+    }
+    if (lines.length) nbs.push("  - id: " + z.id + "      # " + z.name + "\n" + lines.join("\n"));
+  }
+  for (const z of data.zones) { const t = state.notes && state.notes[z.id]; if (t && t.trim()) notes.push("#   " + z.id + ": " + t.trim().replace(/\n+/g, " ")); }
+  const parts = [];
+  if (rules.length) parts.push("# ---- packs/scl/rules.yaml : under `zones:` (match each entry by id and comuna) ----\nzones:\n" + rules.join("\n"));
+  if (nbs.length) parts.push("# ---- packs/scl/neighbourhoods.yaml : under `areas:` (match by id) ----\nareas:\n" + nbs.join("\n"));
+  if (notes.length) parts.push("# ---- notes (not read by any code) ----\n" + notes.join("\n"));
+  return parts.join("\n\n");
+}
+// LOGIC-END
+</script>
+<script>
+(function () {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KEY = "scl-zone-editor-v1";
+let data, state = { rows: {}, nb: {}, notes: {} }, sel = null, mode = "type", dimType = null;
+const zid = {}, hue = {};
+
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.rows) state = { rows: s.rows, nb: s.nb || {}, notes: s.notes || {} }; } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+// ---- colours
+const archCol = n => { const i = data.archetypes.findIndex(a => a.name === n); return `hsl(${(i * 137.5) % 360} 55% var(--al))`; };
+const typeCol = t => `hsl(${hue[t]} 48% var(--zl))`;
+const pctS = v => Math.round(v * 100) + "%";
+
+// ---- model helpers
+const entryOf = z => { const t = nbOf(z, state); return entryFor(data, t.type, z.comuna) || data.entries[z.entry]; };
+const nbFor = z => z.kind === "nb" ? nbOf(z, state) : null;
+const arch = n => data.archetypes.find(a => a.name === n);
+function wearOf(z, name, k) {
+  const typeKept = z.kind !== "nb" || nbOf(z, state).type === z.type;
+  const f = typeKept && z.fam_wear && z.fam_wear[name];
+  return f ? f[k] : arch(name).wear[k];
+}
+function mixIn(mix, z, k) { return Object.keys(mix).reduce((s, n) => s + mix[n] * wearOf(z, n, k), 0); }
+function drawnMix(z) {
+  const act = data.actual && data.actual[z.id]; if (!act) return null;
+  const t = {}; let n = 0;
+  for (const r of Object.values(act.rows)) for (const [a, c] of Object.entries(r.mix)) { t[a] = (t[a] || 0) + c; n += c; }
+  return n ? norm(t) : null;
+}
+function overallMix(z) {   // the rows' mixes weighted by how many buildings the rows picked; global rules as drawn
+  const act = data.actual && data.actual[z.id]; if (!act) return null;
+  const e = entryOf(z), nb = nbFor(z), t = {}; let n = 0;
+  for (const [rk, r] of Object.entries(act.rows)) {
+    const k = Object.values(r.mix).reduce((a, b) => a + b, 0); if (!k) continue;
+    const row = e.rows.find(x => x.key === rk);
+    const m = row ? weigh(data, rowMix(data, state, e.i, rk), nb) : norm(r.mix);
+    for (const a in m) t[a] = (t[a] || 0) + m[a] * k;
+    n += k;
+  }
+  return n ? norm(t) : null;
+}
+function sharing(z) { const e = entryOf(z); return data.zones.filter(o => entryOf(o) === e); }
+function zoneChanged(z) {
+  const e = entryOf(z);
+  const rc = e.rows.some(r => state.rows[e.i + "|" + r.key] && !sameMix(round2(state.rows[e.i + "|" + r.key]), round2(r.mix)));
+  const nbc = z.kind === "nb" && state.nb[z.id] && ["type", "era", "floors", "materials"].some(f => state.nb[z.id][f] !== undefined && !same(state.nb[z.id][f], z[f]));
+  return rc || nbc;
+}
+const nChanges = () => (exportPatch(data, state).match(/^(  - id:|#   )/gm) || []).length;
+
+// ---- bars
+function bar(mix, label) {
+  if (!mix) return `<div class="bar none">${label || "no footprints"}</div>`;
+  const ks = Object.keys(mix).sort((a, b) => mix[b] - mix[a]);
+  return `<div class="bar" role="img" aria-label="${esc(ks.map(k => k + " " + pctS(mix[k])).join(", "))}">` +
+    ks.map(k => `<i style="flex:${mix[k]} 1 0;background:${archCol(k)}" title="${esc(k)} ${pctS(mix[k])}">${mix[k] >= 0.14 ? esc(k.replace(/_/g, " ")) : ""}</i>`).join("") + "</div>";
+}
+const listS = mix => mix ? Object.keys(mix).sort((a, b) => mix[b] - mix[a]).filter(k => mix[k] >= 0.03).map(k => `${k} ${pctS(mix[k])}`).join(" · ") : "";
+
+// ---- map
+let proj, paths = {};
+function buildMap() {
+  const pts = data.zones.flatMap(z => z.geom.flat(2).length ? z.geom.flatMap(p => p[0]) : []);
+  const lon = pts.map(p => p[0]), lat = pts.map(p => p[1]);
+  const x0 = Math.min(...lon), x1 = Math.max(...lon), y0 = Math.min(...lat), y1 = Math.max(...lat), k = 1000, cl = Math.cos(((y0 + y1) / 2) * Math.PI / 180);
+  proj = p => [((p[0] - x0) * cl * k).toFixed(1), ((y1 - p[1]) * k).toFixed(1)];
+  const W = (x1 - x0) * cl * k, H = (y1 - y0) * k;
+  const d = geom => geom.map(poly => poly.map(r => "M" + r.map(proj).map(p => p.join(",")).join("L") + "Z").join("")).join("");
+  const types = [...new Set(data.zones.map(z => z.type))].sort();
+  types.forEach((t, i) => hue[t] = (i * 137.5) % 360);
+  const cells = data.zones.filter(z => z.kind === "cell"), nbs = data.zones.filter(z => z.kind === "nb").reverse();
+  const path = z => `<path class="z ${z.kind}" data-id="${esc(z.id)}" d="${d(z.geom)}"><title>${esc(z.name)} (${esc(z.comuna)}, ${esc(z.type)})</title></path>`;
+  $("#map").setAttribute("viewBox", `-4 -4 ${W + 8} ${H + 8}`);
+  $("#map").innerHTML = cells.map(path).join("") + nbs.map(path).join("") +
+    data.comunas.map(c => `<path class="c" d="${d(c.geom)}"/>`).join("") +
+    data.comunas.map(c => { const [x, y] = proj(c.label); return `<text x="${x}" y="${y}">${esc(c.name)}</text>`; }).join("");
+  $("#map").addEventListener("click", e => { const p = e.target.closest("path.z"); if (p) select(p.dataset.id); });
+}
+function paintMap() {
+  const vals = {};
+  for (const z of data.zones) {
+    let fill;
+    if (mode === "type") fill = typeCol(z.type);
+    else {
+      const m = overallMix(z) || drawnMix(z) || (() => { const e = entryOf(z), ks = e.rows.filter(r => r.key.startsWith("known.")); return norm(ks.reduce((t, r) => { for (const a in r.mix) t[a] = (t[a] || 0) + r.mix[a]; return t; }, {})); })();
+      if (mode === "graf") { const g = mixIn(m, z, "graffiti"); fill = `hsl(${40 - 40 * Math.min(1, g * 2)} ${15 + 70 * Math.min(1, g * 2)}% var(--zl))`; }
+      else { const top = Object.keys(m).sort((a, b) => m[b] - m[a])[0]; fill = archCol(top); }
+    }
+    const el = paths[z.id] || (paths[z.id] = $(`#map path[data-id="${CSS.escape(z.id)}"]`));
+    el.style.fill = fill;
+    el.classList.toggle("sel", z.id === sel);
+    el.classList.toggle("chg", zoneChanged(z));
+    el.classList.toggle("dim", mode === "type" && dimType && z.type !== dimType);
+  }
+  let lg = "";
+  if (mode === "type") lg = [...new Set(data.zones.map(z => z.type))].sort().map(t => `<button type="button" data-t="${t}" aria-pressed="${dimType === t}"><span class="sw" style="background:${typeCol(t)}"></span>${t}</button>`).join("");
+  else if (mode === "graf") lg = `<span class="small muted">Share of ground-floor bands with graffiti in the drawn mix (the intended mix where nothing was drawn): </span><span class="sw" style="background:hsl(40 15% var(--zl))"></span> none <span class="sw" style="background:hsl(0 85% var(--zl))"></span> half or more`;
+  else lg = data.archetypes.map(a => `<span class="small"><span class="sw" style="background:${archCol(a.name)}"></span> ${a.name}</span>`).join(" ");
+  $("#legend").innerHTML = lg;
+}
+
+// ---- zone list
+function paintList() {
+  const q = $("#zfind").value.toLowerCase(), c = $("#zcom").value;
+  const zs = data.zones.filter(z => (!c || z.comuna === c) && (!q || (z.name + " " + z.comuna + " " + z.type).toLowerCase().includes(q)));
+  $("#zlist").innerHTML = zs.map(z => `<button type="button" data-id="${esc(z.id)}" aria-current="${z.id === sel}"><span>${esc(z.kind === "nb" ? z.name : z.id)}</span><span class="small">${zoneChanged(z) ? "edited · " : ""}${esc(z.kind === "nb" ? z.comuna : z.type)}</span></button>`).join("") || `<span class="small muted">No zone matches.</span>`;
+}
+
+// ---- detail
+function select(id) { sel = id; location.hash = ""; paintDetail(); paintMap(); paintList(); }
+function summary(z) {
+  const e = entryOf(z), ov = overallMix(z), dr = drawnMix(z), m0 = ov || null;
+  const g = (m, k) => m ? pctS(mixIn(m, z, k)) : "n/a";
+  return `<div class="cmp">
+      <label>Intended</label>${bar(ov, "run the generator with --parquet to see drawn counts")}
+      <label>Drawn</label>${bar(dr, "not computed")}
+    </div>
+    <p class="small muted" style="margin:6px 0 0">Intended: each row's mix (after neighbourhood weights) weighted by how many footprints fall in that row; global rules as drawn. ${data.actual && data.actual[z.id] ? "" : "No footprint falls in this zone."}</p>
+    <p class="small" style="margin:4px 0 0"><b>Ground-floor graffiti</b> intended ${g(ov, "graffiti")}, drawn ${g(dr, "graffiti")} &nbsp; <b>Grime</b> intended ${g(ov, "grime")}, drawn ${g(dr, "grime")}</p>`;
+}
+function rowCard(z, e, r) {
+  const k = e.i + "|" + r.key, mix = rowMix(data, state, e.i, r.key), nb = nbFor(z), act = data.actual && data.actual[z.id] && data.actual[z.id].rows[r.key];
+  const chg = state.rows[k] && !sameMix(round2(state.rows[k]), round2(r.mix));
+  const ks = Object.keys(mix).sort((a, b) => mix[b] - mix[a]);
+  const eff = nb && ks.length > 1 ? weigh(data, mix, nb) : null;
+  const left = ks.map(n => `<div class="chip" data-a="${n}"><span class="sw" style="background:${archCol(n)}"></span><span class="mono" title="${esc(arch(n).label)}">${n}</span>
+      <input type="range" min="1" max="99" value="${Math.round(mix[n] * 100)}" ${ks.length < 2 ? "disabled" : ""} aria-label="${n} share"><span class="pct small">${pctS(mix[n])}</span>
+      <button type="button" class="rm" aria-label="Remove ${n}" ${ks.length < 2 ? "disabled" : ""}>×</button></div>`).join("") +
+    `<div class="addrow"><select aria-label="Add an archetype"><option value="">+ add archetype…</option>${data.archetypes.filter(a => !(a.name in mix)).map(a => `<option>${a.name}</option>`).join("")}</select>
+     ${chg ? `<button type="button" class="link undo">Undo row</button>` : ""}</div><div class="drop">or drop a card here</div>`;
+  return `<div class="rowcard ${chg ? "chg" : ""}" data-ei="${e.i}" data-rk="${r.key}">
+    <div class="rowhead"><h3>${esc(r.label)}</h3><span class="small muted mono">${r.key}</span>${chg ? `<span class="badge warn">edited</span>` : ""}
+      <span class="small muted">${act ? act.n + " footprints" : "0 footprints"}</span></div>
+    <div class="chips">${left}</div>
+    <div class="bars">${barsFor(mix, eff, act)}</div></div>`;
+}
+function barsFor(mix, eff, act) {
+  const cnt = act && Object.values(act.mix).reduce((a, b) => a + b, 0);
+  return `<div class="cmp"><label>Rule</label>${bar(mix)}${eff ? `<label>With neighbourhood</label>${bar(eff)}` : ""}<label>Drawn</label>${bar(cnt ? norm(act.mix) : null, "none drawn here")}</div>
+    <p class="small muted mono" style="margin:4px 0 0">${esc(cnt ? "drawn: " + listS(norm(act.mix)) : "")}</p>`;
+}
+function nbForm(z) {
+  const n = nbOf(z, state), types = [...new Set(data.entries.map(e => e.id))];
+  const pair = (f, v) => `<label>${f} from<input type="number" data-nb="${f}0" value="${v ? v[0] : ""}"></label><label>to<input type="number" data-nb="${f}1" value="${v ? v[1] : ""}"></label>`;
+  return `<section class="panel"><h3>Neighbourhood settings</h3>
+    <p class="small muted" style="margin:2px 0 8px">Era, floors and materials weigh the mix of every row below (weights never reach zero). ${esc(z.use || "")} <span class="mono">source: ${esc(z.source || "")}</span></p>
+    <div class="grid2"><label>Zone type<select data-nb="type">${types.map(t => `<option ${t === n.type ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+    ${pair("era", n.era)}${pair("floors", n.floors)}
+    <label>Materials (most common first)<input type="text" data-nb="materials" value="${esc((n.materials || []).join(", "))}" placeholder="brick, concrete"></label></div></section>`;
+}
+function paintDetail() {
+  const z = data.zones.find(x => x.id === sel); if (!z) return;
+  const e = entryOf(z), sh = sharing(z), income = data.comunas.find(c => c.name === z.comuna);
+  const others = sh.filter(o => o.id !== z.id).length;
+  $("#detail").innerHTML = `
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>${esc(z.kind === "nb" ? z.name : z.id)}</h2>
+      <span><span class="badge">${z.kind === "nb" ? "hand-drawn neighbourhood" : "250 m cells, merged"}</span> <span class="badge">${esc(z.comuna)}${income ? ", income " + income.income + " of 5 (1 = richest), era " + income.era : ""}</span></span></div>
+    <p class="small muted" style="margin:4px 0 8px">Uses the rules entry <b class="mono">${e.id}</b>${e.comuna ? " for " + e.comuna.join(", ") : " (no comuna key)"}. ${others ? `The ${others} other zone${others > 1 ? "s" : ""} on this entry change with it: ${esc(sh.filter(o => o.id !== z.id).slice(0, 6).map(o => o.kind === "nb" ? o.name : o.id).join(", "))}${others > 6 ? "…" : ""}.` : "No other zone uses it."}</p>
+    <div id="sum">${summary(z)}</div>
+    <label class="small muted" for="note" style="display:block;margin-top:10px">Note on this zone (goes in the export as a comment)</label>
+    <textarea id="note" rows="2" placeholder="e.g. Vitacura should have clean, well kept façades; no graffiti.">${esc(state.notes[z.id] || "")}</textarea>
+  </section>
+  ${z.kind === "nb" ? nbForm(z) : ""}
+  <section class="panel" style="display:grid;gap:10px"><h3>Archetype mix by row</h3>
+    <p class="small muted" style="margin:0">A building takes the first row that fits: floors mapped (or the Open Buildings band) pick the floors rows; with none mapped, its footprint picks the footprint rows. Then the share is drawn by hash of the building's seed.</p>
+    ${e.rows.map(r => rowCard(z, e, r)).join("")}
+    <details><summary class="small">Rules that act before the zone (read-only)</summary>${globalRules()}</details></section>`;
+}
+function globalRules() {
+  const w = o => Object.entries(o).map(([k, v]) => `${k} ${fmtNum(v)}`).join(", ");
+  const h = data.heritage;
+  return `<p class="small muted">Skipped building classes stay with the stock generator. Footprints under ${data.min_area} m2 are skipped.</p><ul class="small">` +
+    data.global.map(g => `<li class="${g.open ? "" : "muted"}">${g.open ? "" : "(needs use or material facts, which no open source gives: never fires in the open setups) "}when ${esc(JSON.stringify(g.when))} → ${esc(w(g.pick))}</li>`).join("") +
+    `<li>heritage polygon (OSM), up to ${h.max_floors} floors, in the ten corridor zone types → ${esc(w(h.pick))}</li></ul>`;
+}
+
+// ---- editing
+function rowEdit(card, fn, live) {
+  const ei = +card.dataset.ei, rk = card.dataset.rk, k = ei + "|" + rk;
+  state.rows[k] = fn(rowMix(data, state, ei, rk));
+  const z = data.zones.find(x => x.id === sel);
+  if (live) {
+    const mix = state.rows[k], act = data.actual && data.actual[z.id] && data.actual[z.id].rows[rk];
+    card.querySelectorAll(".chip").forEach(c => { const v = mix[c.dataset.a]; c.querySelector(".pct").textContent = pctS(v); if (c !== live) c.querySelector("input").value = Math.round(v * 100); });
+    const nb = nbFor(z);
+    card.querySelector(".bars").innerHTML = barsFor(mix, nb && Object.keys(mix).length > 1 ? weigh(data, mix, nb) : null, act);
+    $("#sum").innerHTML = summary(z); afterEdit(); return;
+  }
+  afterEdit(); paintDetail();
+}
+function afterEdit() { save(); const n = nChanges(); $("#count").textContent = n ? n + " change" + (n > 1 ? "s" : "") : "no changes"; $("#count").classList.toggle("warn", !!n); paintMap(); paintList(); }
+function nbSet(f, v) { const z = data.zones.find(x => x.id === sel); (state.nb[z.id] = state.nb[z.id] || {})[f] = v; }
+
+$("#detail").addEventListener("input", e => {
+  const t = e.target, card = t.closest(".rowcard");
+  if (t.type === "range") { const a = t.closest(".chip").dataset.a; rowEdit(card, m => setWeight(m, a, t.value / 100), t.closest(".chip")); }
+  else if (t.id === "note") { state.notes[sel] = t.value; afterEdit(); }
+});
+$("#detail").addEventListener("change", e => {
+  const t = e.target, card = t.closest(".rowcard");
+  if (t.type === "range") paintDetail();
+  else if (t.matches(".addrow select") && t.value) { const v = t.value; rowEdit(card, m => addArch(m, v)); }
+  else if (t.dataset.nb) {
+    const z = data.zones.find(x => x.id === sel), n = nbOf(z, state), f = t.dataset.nb;
+    if (f === "type") nbSet("type", t.value);
+    else if (f === "materials") nbSet("materials", t.value.split(",").map(s => s.trim().toLowerCase()).filter(s => MATERIALS.includes(s)));
+    else { const g = f.slice(0, -1), i = +f.slice(-1), cur = [...(n[g] || [0, 0])]; cur[i] = +t.value; if (cur[0] <= cur[1]) nbSet(g, cur); }
+    afterEdit(); paintDetail();
+  }
+});
+$("#detail").addEventListener("click", e => {
+  const t = e.target, card = t.closest(".rowcard"); if (!card) return;
+  if (t.classList.contains("rm")) { const a = t.closest(".chip").dataset.a; rowEdit(card, m => removeArch(m, a)); }
+  else if (t.classList.contains("undo")) { delete state.rows[card.dataset.ei + "|" + card.dataset.rk]; afterEdit(); paintDetail(); }
+});
+$("#detail").addEventListener("dragover", e => { const c = e.target.closest(".rowcard"); if (c) { e.preventDefault(); c.classList.add("over"); } });
+$("#detail").addEventListener("dragleave", e => { const c = e.target.closest(".rowcard"); if (c) c.classList.remove("over"); });
+$("#detail").addEventListener("drop", e => {
+  const c = e.target.closest(".rowcard"); if (!c) return; e.preventDefault();
+  const a = e.dataTransfer.getData("text/plain"); if (arch(a)) rowEdit(c, m => addArch(m, a));
+});
+
+// ---- catalogue
+function wearBar(v, cls) { return `<span class="meter ${cls}"><i style="width:${Math.round(v * 100)}%"></i></span> ${pctS(v)}`; }
+function paintCat() {
+  const q = $("#cfind").value.toLowerCase(), f = $("#cfilter").value;
+  const used = n => data.entries.reduce((s, e) => s + e.rows.filter(r => n in r.mix).length, 0);
+  const list = data.archetypes.filter(a => (!q || (a.name + " " + a.label + " " + a.note).toLowerCase().includes(q)) &&
+    (!f || (f === "clean" ? a.wear.graffiti === 0 : f === "graf" ? a.wear.graffiti > 0 : used(a.name) === 0)));
+  $("#catlist").innerHTML = list.map(a => `<div class="card" draggable="true" data-a="${a.name}">
+    <header><span class="sw" style="background:${archCol(a.name)}"></span><b class="mono">${a.name}</b></header>
+    <div class="small">${esc(a.label)}</div>
+    <div class="kv small muted" style="margin-top:4px">
+      <span>Floors</span><span>${a.floors[0]}-${a.floors[1]}${a.era ? ` · built ${a.era[0]}-${a.era[1]}` : ""}</span>
+      ${a.materials ? `<span>Materials</span><span>${Object.entries(a.materials).map(([k, v]) => k + " " + pctS(v)).join(", ")}</span>` : ""}
+      <span>Graffiti</span><span>${wearBar(a.wear.graffiti, "g")}${a.wear_v1 ? ` <span title="simple setup, pre-photo façades">· simple ${pctS(a.wear_v1.graffiti)}</span>` : ""}</span>
+      <span>Grime</span><span>${wearBar(a.wear.grime, "")}${a.wear_v1 ? ` · simple ${pctS(a.wear_v1.grime)}` : ""}</span>
+      <span>In rules</span><span>${used(a.name)} row${used(a.name) === 1 ? "" : "s"}</span></div>
+    <details class="small"><summary>Families and notes</summary>
+      ${a.families.map(fa => `<div class="mono">${fa.name} (weight ${fa.weight}): graffiti ${pctS(fa.graffiti)}, grime ${pctS(fa.grime)}</div>`).join("")}
+      <p class="muted" style="margin:4px 0 0">${esc(a.note)}</p></details></div>`).join("") || `<span class="small muted">No archetype matches.</span>`;
+}
+$("#catlist").addEventListener("dragstart", e => { const c = e.target.closest(".card"); if (c) e.dataTransfer.setData("text/plain", c.dataset.a); });
+
+// ---- export, reset, chrome
+$("#export").addEventListener("click", () => {
+  $("#exporttext").value = exportPatch(data, state) || "# No changes: nothing to export.";
+  $("#exportbox").hidden = false; $("#copied").textContent = "";
+});
+$("#closeexp").addEventListener("click", () => $("#exportbox").hidden = true);
+$("#copy").addEventListener("click", () => {
+  const ta = $("#exporttext"), ok = () => $("#copied").textContent = "Copied.", no = () => { ta.select(); $("#copied").textContent = "Press Ctrl+C to copy the selection."; };
+  try { navigator.clipboard.writeText(ta.value).then(ok, no); } catch (e) { no(); }
+});
+let armed = false;
+$("#reset").addEventListener("click", () => {
+  if (!armed) { armed = true; $("#reset").textContent = "Click again to drop all edits"; setTimeout(() => { armed = false; $("#reset").textContent = "Reset all"; }, 3000); return; }
+  armed = false; $("#reset").textContent = "Reset all"; state = { rows: {}, nb: {}, notes: {} }; afterEdit(); paintDetail(); paintCat();
+});
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+  mode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); paintMap();
+}));
+$("#legend").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) { dimType = dimType === b.dataset.t ? null : b.dataset.t; paintMap(); } });
+$("#zlist").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) select(b.dataset.id); });
+["#zfind", "#zcom"].forEach(s => $(s).addEventListener("input", paintList));
+["#cfind", "#cfilter"].forEach(s => $(s).addEventListener("input", paintCat));
+
+fetch("zone_editor_data.json").then(r => r.json()).then(d => {
+  data = d; load();
+  $("#zcom").innerHTML += data.comunas.map(c => `<option>${esc(c.name)}</option>`).join("");
+  buildMap(); paintCat();
+  const first = data.zones.find(z => z.id === "vitacura.suburban") || data.zones[0];
+  sel = first.id; paintDetail(); paintMap(); paintList(); afterEdit();
+}).catch(err => { $("#detail").innerHTML = `<section class="panel"><b>The data file did not load.</b> <span class="muted">${esc(err)}. It is zone_editor_data.json, published beside this page.</span></section>`; });
+})();
+</script>

@@ -1,0 +1,22 @@
+# What a park's ground and trees get on top of upstream (adapter/space.py, urbiq/parkfill.py, urbiq/parks.py).
+# Why: docs/progress/NN-parks/README.md (the measurements).
+
+grass:            # ground: a dry-looking park is painted GRASS, not LAWN
+  # Upstream (surface.photo_lawns, detail mode) turns every LAWN sample whose satellite pixel is not green
+  # (2g - r - b <= 10) into bare DIRT. Santiago's Sentinel-2 composite is dry over many parks. GRASS is never turned
+  # back, and carries the long and short grass blades. `green` (assets/space/parks.json, pipeline/parks.py) is the
+  # share of a park's lawn pixels that stay green; a park below max_green is painted GRASS.
+  max_green: 0.6
+  min_m2: 5000      # smaller parks keep LAWN
+
+trees:            # trees planted on the open lawn of parks where neither the canopy model nor OSM has any
+  min_m2: 400       # smallest open lawn polygon planted
+  inset_m: 3.0      # trunks this far from a path, a building or the park's edge
+  spacing_m: 8      # the candidate lattice
+  grove_m: 48       # the groves' lattice
+  grove_share: 0.5  # share of its cells that hold a grove (a disc of 0.35-0.55 cell radii)
+  p_grove: 0.45     # share of a grove's sites planted
+  p_open: 0.02      # share of the open lawn's sites planted (a lone tree)
+  near_m: 25        # a site is dropped when more than max_near trees (canopy or OSM) stand within this: a
+  max_near: 4       # neighbourhood already holding about 20 trees a hectare is lush enough
+  height_m: [6, 14] # young to mature; trees.yaml's mix then picks the group, the catalog the variant by height

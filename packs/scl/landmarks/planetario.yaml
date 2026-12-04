@@ -1,0 +1,28 @@
+name: Planetario Chile (USACH)
+overture_id: 6ee1df30-c276-4492-8846-7f788b69ae91
+area_m2: 2237
+match: [-33.4503369, -70.6815624]
+bearing: 181
+floors: 1
+simplify: 0.5
+# The planetarium (1985): a truncated cone clad in brown copper standing seams, its top cut on a slope, rising
+# from a low building of red-orange glazed tile under a deep exposed-aggregate concrete fascia; a curved concrete
+# canopy on white columns over the entrance; tile-clad drums at the back. (Photos: MAIN/data/reference/landmarks/
+# planetario/.)
+colors: {wall: [1.0, 1.0, 1.0], fascia: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.55], white: [0.92, 0.92, 0.90],
+         conc: [0.80, 0.77, 0.72]}
+parts:
+  - {type: w_walls, storeys: [6.4], faces: {all: ["@lmw_red_tile"]}, plain: lmw_red_tile, min_edge: 1.0,
+     cornice: {h: 2.4, o: 0.7, mat: lmw_aggregate, color: fascia}, roof_mat: roof_flat,
+     roof_color: roof}
+  # the cone, cut on a slope
+  - {type: w_drum, at: centroid, r: 13.0, r_top: 7.2, z0: 6.0, z1: 21.5, tilt: 2.0, segments: 24,
+     lite_segments: 10, mat: lmw_copper, color: wall, lid_mat: lmw_copper}
+  # the entrance canopy and its columns
+  - {type: box, w: 30, d: -7.0, dep: 7.4, z0: 4.4, z1: 5.6, mat: lmw_aggregate, color: fascia, lite: false}
+  - {type: w_colonnade, w: 27, n: 6, r: 0.3, d: -6.4, z0: 0, z1: 4.4, color: white, sides: 6}
+  # tile-clad drums at the back corners
+  - {type: w_drum, anchor: left, s: 6.0, d: "85%", r: 4.2, z0: 0, z1: 11.0, segments: 12, lite_segments: 6,
+     mat: lmw_red_tile, color: wall, lid_mat: roof_flat, lid_color: conc}
+  - {type: w_drum, anchor: right, s: -6.0, d: "85%", r: 3.4, z0: 0, z1: 8.5, segments: 12, lite_segments: 6,
+     mat: lmw_red_tile, color: wall, lid_mat: roof_flat, lid_color: conc}

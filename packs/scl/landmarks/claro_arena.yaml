@@ -1,0 +1,19 @@
+name: Claro Arena (Estadio San Carlos de Apoquindo)
+overture_id: 7c5f9de9-8ba0-466f-958b-e5ac074571e2
+area_m2: 27517
+match: [-33.3959293, -70.5007312]
+bearing: 123            # its long side on the car parks and Camino Las Flores
+floors: 5
+simplify: 1.0
+max_verts: 16
+# Universidad Catolica's stadium, rebuilt 2023-25 as the Claro Arena (data/landmark_refs/28_san_carlos; the 2025
+# aerial): a closed box ~188 x 153 m (the live outline, its corners notched), the stands on all four sides round the
+# pitch under one flat black roof that covers them all and stops a few metres short of the touchlines; outside, a
+# skin of white vertical slats over dark stair halls. Wall ~24 m, the roof's inner edge ~27 m (estimates against the
+# five storeys of OSM and the photos' people and goals); the stands rise to ~18 m at the back. Stands and roof
+# shapes only: the seats are the tiers' tile.
+colors: {wall: [1.0, 1.0, 1.0], roof: [1.0, 1.0, 1.0]}
+parts:
+  - {type: c_bowl, wall_z: 24.0, roof_in_z: 27.0, roof_t: 1.5, open: [118.0, 84.0], fascia_h: 3.0,
+     fascia: {band: ca_fascia, fit: repeat}, skins: {all: {band: ca_facade, fit: repeat}},
+     stands: {pitch: [110.0, 74.0], z0: 0.6, z: 18.0, k: 0.93}}

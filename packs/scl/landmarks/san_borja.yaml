@@ -1,0 +1,42 @@
+name: Iglesia de San Francisco de Borja
+overture_id: facf4902-c5a1-40fb-8d47-dedc19fa7d63     # Overture 2026-10-21.0 (the live map's release), ODbL
+area_m2: 651
+match: [-33.4395751, -70.6372496]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 152            # its porch on calle Carabineros de Chile (south-east), towards the Alameda
+floors: 2
+simplify: 0.4
+# References: MAIN data/landmark_refs/20_san_francisco_borja (refs.md: Commons photos 2019, Mapillary; OSM way
+# 110166499 names it, Overture has the unnamed footprint). 1872-76, neo-Gothic after the Sainte-Chapelle, red brick
+# with white dressings: the gabled porch, the nave front with its rose window, the gable's clock, a slender dark
+# fleche on the ridge. Heights read off the frontal photo against the mapped 8.6 m nave front and 6 m porch: porch
+# 8 m (gable 10.2 m), nave eaves 13 m, ridge 18 m, the aisles 9 m, the fleche to ~32 m. Unsure: the fleche's
+# height (from one photo), the apse.
+colors: {wall: [1.0, 1.0, 1.0], brick: [0.56, 0.23, 0.19], white: [0.93, 0.92, 0.88], roof: [0.30, 0.31, 0.33],
+         spire: [0.32, 0.18, 0.14], iron: [0.12, 0.12, 0.12]}
+parts:
+  - {type: shell, z1: 9.0, roof_mat: roof_flat, skins: {all: {band: sb_side, fit: repeat}}}
+  # the nave above the aisles, its front, its slate roof with the gable
+  - {type: shell, "on": rect, s: 0, w: 8.6, d: 8.6, dep: 39.4, z0: 9.0, z1: 13.0, skins: {all: "@brick"}, color: white,
+     lid: false}
+  - {type: stage, s: 0, d: 8.4, w: 8.6, dep: 0.8, z1: 13.0, skins: {front: sb_front, all: "@brick"}, color: white,
+     lid: false}
+  - {type: gable, s: 0, w: 8.6, d: 8.2, dep: 39.8, z: 13.0, rise: 5.0, ridge: depth, overhang: 0.3, roof_mat: lm_slate,
+     ends: {lo: sb_gable, hi: "@brick"}, color: white}
+  # the porch and its gable
+  - {type: stage, s: 0, d: 4.0, w: 6.0, dep: 8.4, z1: 8.0, skins: {front: sb_porch, all: "@brick"}, color: white}
+  - {type: gable, s: 0, w: 6.0, d: 0, dep: 8.4, z: 8.0, rise: 2.2, ridge: depth, overhang: 0.2, roof_mat: lm_slate,
+     ends: {lo: "@plaster", hi: "@plaster"}, color: white}
+  # the fleche on the ridge
+  - {type: stage, s: 0, d: 15.0, ngon: 8, w: 2.0, z0: 16.4, z1: 21.5, skin: "@lm_slate", color: spire}
+  - {type: revolve, s: 0, d: 15.0, segments: 8, rot: 22.5, clamp: false, mat: lm_slate, color: spire,
+     profile: [[1.25, 21.5], [0.9, 23.5], [0.0, 31.5]]}
+  - {type: stage, s: 0, d: 15.0, w: 0.12, z0: 31.0, z1: 32.4, skin: "@metal", color: iron, lite: false}
+  # pinnacles at the nave's front corners and the aisles'
+  - {type: revolve, s: -4.5, d: 8.4, segments: 4, rot: 45, clamp: false, mat: plaster, color: white, lite: false,
+     profile: [[0.35, 13.0], [0.35, 14.2], [0.0, 16.6]]}
+  - {type: revolve, s: 4.5, d: 8.4, segments: 4, rot: 45, clamp: false, mat: plaster, color: white, lite: false,
+     profile: [[0.35, 13.0], [0.35, 14.2], [0.0, 16.6]]}
+  - {type: revolve, s: -7.0, d: 12.5, segments: 4, rot: 45, clamp: false, mat: plaster, color: white, lite: false,
+     profile: [[0.3, 9.0], [0.3, 9.8], [0.0, 11.6]]}
+  - {type: revolve, s: 7.0, d: 12.5, segments: 4, rot: 45, clamp: false, mat: plaster, color: white, lite: false,
+     profile: [[0.3, 9.0], [0.3, 9.8], [0.0, 11.6]]}

@@ -1,0 +1,35 @@
+# Colonial / adobe one-storey row house. Fields and families: README.md in this folder.
+# Families and palette from street photos of Yungay, Brasil, Bellavista and Dieciocho (MAIN/out/tex_old/
+# observations.md): the plain adobe house with tall grilled windows and a zaguan door (most of them, many with a
+# garage gate or a corner store cut in), and the later casa de fachada continua with pilasters, eared surrounds
+# and a parapet. One storey, so `upper` is only a fallback for a mapped second floor.
+
+label: "Colonial / adobe one-storey row house"
+floors: [1, 1]
+floor_h: 4.5
+ground_h: 4.5
+families:
+  - name: adobe
+    weight: 0.6
+    ground: [colonial_door, colonial_window, col_gate, col_almacen]
+    upper: [colonial_window]
+    top: null
+    side: null
+  - name: continua
+    weight: 0.4
+    ground: [col_cont_door, col_cont_win, col_cont_shop]
+    upper: [col_cont_win]
+    top: null
+    side: null
+roof: [[gabled, 0.8], [flat, 0.2]]
+pitch: 22
+roof_look: [[bne_urbiq_scl_roof_tile, [[0.72, 0.42, 0.30], [0.63, 0.36, 0.27], [0.58, 0.40, 0.32]]], [bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.55, 0.45, 0.38]]]]
+wall: bne_urbiq_scl_plaster
+# white, cream, ochre yellow, oxblood, cobalt blue, lime green, turquoise, pink, grey, salmon (photo tones, lifted
+# a little because the tint also darkens doors, signs and glass)
+palette: [[0.95, 0.94, 0.90], [0.93, 0.88, 0.74], [0.95, 0.80, 0.46], [0.76, 0.40, 0.34], [0.50, 0.62, 0.88], [0.74, 0.86, 0.50], [0.56, 0.82, 0.78], [0.93, 0.70, 0.70], [0.76, 0.76, 0.74], [0.93, 0.72, 0.58]]
+cornice: 0.25
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: true

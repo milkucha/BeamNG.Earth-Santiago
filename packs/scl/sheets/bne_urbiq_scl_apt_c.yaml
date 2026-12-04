@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_apt_c bands sheet (social housing floors and ground floors, the mural gable, the office tower's service
+# core): bands in slot order (slot 0 at the top). Drawn by packs/scl/code/bands/apt_*.py; what they are drawn from:
+# out/tex_apt/observations.md. Layout rules: README.md in this folder. Band names are the contract.
+
+kind: bands
+bands:
+  apt_social_b:      {h_m: 2.6, w_m: 12.0, bays: 4, draw: "social_block variant: barred windows, loggias closed with corrugated sheet, plastic or a second window, a dish"}
+  apt_social_c:      {h_m: 2.6, w_m: 12.0, bays: 4, draw: "social_block variant: most loggias closed, dishes, an AC unit"}
+  apt_portales_a:    {h_m: 2.6, w_m: 12.0, bays: 4, draw: "1960s block (Villa Portales, Villa Olimpica): painted concrete slab band, brick infill, a window per bay and a railed balcony with a glazed door every second bay"}
+  apt_portales_b:    {h_m: 2.6, w_m: 12.0, bays: 4, draw: "apt_portales_a variant: barred windows, balconies walled in, washing"}
+  apt_social_ground: {h_m: 2.6, w_m: 12.0, bays: 4, draw: "social block ground flats: barred windows, the stair's steel door every second bay, little fenced front yards, scuffed and patched"}
+  apt_social_shop:   {h_m: 2.6, w_m: 12.0, bays: 4, draw: "social block ground floor with an almacen: roller shutter or grille, blank sign panel 1.95-2.40 m, the stair door"}
+  apt_mural:         {h_m: 2.6, w_m: 12.0, bays: 4, draw: "blind gable of a walk-up block with a painted supergraphic of diagonal colour stripes (no text) that run on from floor to floor, faded, a downpipe"}
+  apt_glass_core:    {h_m: 3.6, w_m: 12.0, bays: 4, draw: "office tower side wall at the service core: stone or composite-panel cladding with narrow vertical windows, a louvre at the floor line"}

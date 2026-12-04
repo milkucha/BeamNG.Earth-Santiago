@@ -1,0 +1,17 @@
+name: Edificio Plaza de Armas (the mirrored tower)
+overture_id: b6fd3ff2-8b4e-41fb-8767-c41e32c3bca7     # Overture 2026-10-21.0 (OSM relation 10250108, ODbL): the live map's outline
+area_m2: 790
+match: [-33.4371107, -70.6514954]     # the mean of its outer ring's vertices
+bearing: 171            # its south face on the plaza's north side, at the west corner beside the Correo
+floors: 21
+simplify: 0.5
+max_verts: 12
+# Roberto Boisier's mirror-glass office slab (OSM: 21 levels, 58.8 m; The Clinic, 2024): a bronze-green reflecting
+# curtain wall that mirrors the plaza and the Catedral, over a glazed lobby set back behind pilotis, a plant room on
+# top. Glass tile (grid of reflective panes with dark spandrels). The colour of the glass is a guess (greenish
+# bronze); the open sources give only the height. No photo of it was looked at beyond the plaza views.
+colors: {wall: [1.0, 1.0, 1.0], glass: [0.60, 0.70, 0.62], top: [0.30, 0.31, 0.32]}
+parts:
+  - {type: prism, inset: 1.5, z1: 5.0, mat: glass, color: [0.80, 0.82, 0.82]}
+  - {type: prism, z0: 5.0, z1: 55.0, mat: glass, color: glass, under: true}
+  - {type: prism, inset: 1.2, z0: 55.0, z1: 58.8, mat: metal, color: top}

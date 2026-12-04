@@ -1,0 +1,13 @@
+name: Museo Nacional de Historia Natural, east hall
+overture_id: 14c578e4-6660-4800-8267-19b8d002002a
+area_m2: 691
+match: [-33.442022, -70.6814915]
+bearing: 355
+floors: 1
+simplify: 0.5
+max_verts: 16
+# The east covered hall, mapped as its own outline inside the museum's (see mnhn.yaml). Drawn as a block under the museum's roof
+# (12 m against its 13 m wings), so that nothing of its own pokes through: the museum's model shows it.
+colors: {wall: [0.92, 0.90, 0.84], roof: [0.60, 0.61, 0.62]}
+parts:
+  - {type: prism, z1: 12.0, mat: plaster, roof_mat: roof_zinc}

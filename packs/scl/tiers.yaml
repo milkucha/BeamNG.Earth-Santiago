@@ -1,0 +1,21 @@
+# What each release tier draws beyond the common core. Read by urbiq/tiers.py when BNE_URBIQ_TIER=simple.
+#
+# simple:
+#   landmarks   keys of the landmarks the simple tier draws: the file names in packs/scl/landmarks/ without .yaml
+#               (e.g. `moneda` for moneda.yaml). Every landmark not listed is drawn as an ordinary building of
+#               its zone, and the Metro viaducts and stations are not drawn at all in this tier. A landmark made of
+#               several files (Costanera Center, GAM) lists each part. A key that is not a file in
+#               packs/scl/landmarks/ fails packs/scl/tests/test_tiers.py.
+#               Picked by the user (2026-12-02): Torre Telefónica, GAM, La Moneda, Torre Entel, Costanera Center.
+simple:
+  landmarks:
+    - telefonica
+    - gam
+    - gam_villavicencio
+    - moneda
+    - entel
+    - costanera
+    - costanera_mall
+    - costanera_t1
+    - costanera_t3
+    - costanera_t4

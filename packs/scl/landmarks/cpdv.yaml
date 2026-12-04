@@ -1,0 +1,17 @@
+name: Colegio Pedro de Valdivia, Penalolen (main building)
+overture_id: ed77a3f6-50d9-4c24-876d-f8cc17e6c7b0
+area_m2: 6976
+match: [-33.4930249, -70.5759912]
+bearing: 19             # the playing fields, towards Av. Quilin
+floors: 2
+simplify: 0.8
+max_verts: 18
+# The school's Penalolen campus on Av. Quilin (its only one in the comuna): the main building is one outline of
+# several two-storey classroom wings round courts (the live map; OSM names it), its vertex mean outside it (the match
+# point is a point inside, nearest that mean). No reference photo was found (Commons none, Mapillary no frames
+# there): a modest model of what the map shows: two storeys in white render with brick-red strips and aluminium
+# windows, ~8 m, a low hipped roof of grey sheet. Kept generic on purpose.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.58, 0.58, 0.57]}
+parts:
+  - {type: shell, skins: {all: {band: ld_cpdv_wall, fit: repeat}}, z1: 8.0, lid: false}
+  - {type: prism, z0: 8.0, z1: 10.0, top_inset: 3.5, mat: roof_zinc, color: roof, roof_mat: roof_zinc}

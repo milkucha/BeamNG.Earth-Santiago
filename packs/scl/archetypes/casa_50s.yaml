@@ -1,0 +1,42 @@
+# 1950s-70s middle-income detached and paired house (Nunoa, La Reina, Macul, Providencia south): stucco, tiled roof,
+# front garden hedge, laja panel at the porch. Sheet bne_urbiq_scl_casa50. The brick70 family is the 1960s-80s exposed-brick
+# house (sheet bne_urbiq_scl_facade_brick70). Fields: README.md in this folder.
+
+label: "1950s-70s stucco house with tiled roof and front garden"
+floors: [1, 2]
+floor_h: 2.8
+ground_h: 2.8
+families:
+  - name: detached
+    weight: 0.6
+    ground: [c50_ground_a, c50_ground_b]
+    upper: [c50_up_a, c50_up_b]
+    top: null
+    side: [c50_side]
+  - name: paired
+    weight: 0.4
+    ground: [c50_garage]
+    upper: [c50_up_a, c50_up_b]
+    top: null
+    side: [c50_side]
+    continuous: true
+  - name: brick70                 # the 1960s-80s exposed-brick house (sheet bne_urbiq_scl_facade_brick70): flat or low roof
+    weight: 0.5
+    ground: [b70_ground_a, b70_ground_b]
+    upper: [b70_up_a, b70_up_b]
+    top: null
+    side: [b70_side]
+    palette: [[1.0, 1.0, 1.0], [0.97, 0.93, 0.88], [0.93, 0.88, 0.83], [1.0, 0.96, 0.92]]    # near white: the brick is drawn in colour
+    roof: [[gabled, 0.35], [hipped, 0.25], [flat, 0.4]]
+    pitch: 17
+    roof_look: [[bne_urbiq_scl_roof_tile, [[0.58, 0.34, 0.26], [0.66, 0.40, 0.30], [0.50, 0.46, 0.42]]], [bne_urbiq_scl_roof_zinc, [[0.56, 0.54, 0.50], [0.46, 0.47, 0.46]]]]
+roof: [[hipped, 0.5], [gabled, 0.45], [flat, 0.05]]
+pitch: 24
+roof_look: [[bne_urbiq_scl_roof_tile, [[0.66, 0.38, 0.27], [0.58, 0.33, 0.25], [0.70, 0.45, 0.33]]], [bne_urbiq_scl_roof_zinc, [[0.48, 0.50, 0.52]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.95, 0.94, 0.90], [0.94, 0.90, 0.78], [0.93, 0.86, 0.70], [0.92, 0.80, 0.74], [0.82, 0.88, 0.80], [0.88, 0.90, 0.92]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

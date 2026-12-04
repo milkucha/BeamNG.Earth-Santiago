@@ -1,0 +1,43 @@
+name: Iglesia de Santo Domingo
+overture_id: f8225c93-68f7-474e-b694-c934513a5a31     # Overture 2026-10-21.0 (the live map's release), ODbL
+area_m2: 2441
+match: [-33.4355248, -70.6503880]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 173            # its front on calle Santo Domingo (south); the long east side on 21 de Mayo
+floors: 3
+simplify: 0.5
+# References: MAIN data/landmark_refs/11_santo_domingo (refs.md: Commons photos, Wikipedia; Overture's height 14 m).
+# 1747-1808 (Toesca finished the towers): bare ashlar of Cerro Blanco stone in two orders of coupled pilasters,
+# three arched doors; two towers of stuccoed brick over the front's ends, bell stages under cupolas with lanterns.
+# Heights from the frontal photos against the mapped 33.6 m front (Overture says 14 m): the flanks 15 m, the
+# front's cornice 17 m, a stone attic to 18 m, the bell stages to 26 m, cupolas and lanterns to ~33.8 m. Unsure: the roof (a tiled
+# gable here), the cupolas' profile (from two photos at one angle).
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.72, 0.62, 0.48], stucco: [0.86, 0.77, 0.60], roof: [0.62, 0.38, 0.29],
+         dome: [0.80, 0.72, 0.58], iron: [0.12, 0.12, 0.12]}
+parts:
+  - {type: shell, z1: 15.0, roof_mat: roof_flat, skins: {all: {band: sd_side, fit: repeat}}}
+  - {type: gable, s: 0, w: 33.6, d: 2, dep: 62, z: 15.0, rise: 5.0, ridge: depth, overhang: 0.3, roof_mat: roof_tile,
+     ends: {lo: "@lm_ashlar", hi: "@lm_ashlar"}, color: stone}
+  - {type: gable, s: -2, w: 16, d: 64, dep: 19, z: 15.0, rise: 4.0, ridge: depth, overhang: 0.3, roof_mat: roof_tile,
+     ends: {lo: "@lm_ashlar", hi: "@lm_ashlar"}, color: stone}
+  - {type: stage, s: 0, d: 0.7, w: 33.6, dep: 2.0, z1: 17.0, skins: {front: sd_front, all: "@lm_ashlar"}, color: stone}
+  # the towers over the front's ends: stone attics, bell stages, cupolas, lanterns
+  - {type: stage, s: -13.3, d: 3.5, w: 7.0, z0: 15.0, z1: 18.0, skin: "@lm_ashlar", color: stone,
+     cap: {h: 0.3, o: 0.2, mat: lm_ashlar, color: stone}}
+  - {type: stage, s: 13.3, d: 3.5, w: 7.0, z0: 15.0, z1: 18.0, skin: "@lm_ashlar", color: stone,
+     cap: {h: 0.3, o: 0.2, mat: lm_ashlar, color: stone}}
+  - {type: stage, s: -13.3, d: 3.5, w: 7.0, z0: 18.3, z1: 26.3, skin: sd_tower,
+     cap: {h: 0.4, o: 0.3, mat: plaster, color: stucco}}
+  - {type: stage, s: 13.3, d: 3.5, w: 7.0, z0: 18.3, z1: 26.3, skin: sd_tower,
+     cap: {h: 0.4, o: 0.3, mat: plaster, color: stucco}}
+  - {type: revolve, s: -13.3, d: 3.5, segments: 8, rot: 22.5, clamp: false, mat: plaster, color: dome,
+     profile: [[3.5, 26.7], [3.2, 28.2], [2.3, 29.6], [0.9, 30.5]]}
+  - {type: revolve, s: 13.3, d: 3.5, segments: 8, rot: 22.5, clamp: false, mat: plaster, color: dome,
+     profile: [[3.5, 26.7], [3.2, 28.2], [2.3, 29.6], [0.9, 30.5]]}
+  - {type: stage, s: -13.3, d: 3.5, ngon: 8, w: 1.4, z0: 30.4, z1: 31.8, skin: "@plaster", color: stucco, lite: false}
+  - {type: stage, s: 13.3, d: 3.5, ngon: 8, w: 1.4, z0: 30.4, z1: 31.8, skin: "@plaster", color: stucco, lite: false}
+  - {type: revolve, s: -13.3, d: 3.5, segments: 6, clamp: false, mat: plaster, color: dome, lite: false,
+     profile: [[0.9, 31.8], [0.0, 33.0]]}
+  - {type: revolve, s: 13.3, d: 3.5, segments: 6, clamp: false, mat: plaster, color: dome, lite: false,
+     profile: [[0.9, 31.8], [0.0, 33.0]]}
+  - {type: stage, s: -13.3, d: 3.5, w: 0.12, z0: 32.8, z1: 33.8, skin: "@metal", color: iron, lite: false}
+  - {type: stage, s: 13.3, d: 3.5, w: 0.12, z0: 32.8, z1: 33.8, skin: "@metal", color: iron, lite: false}

@@ -1,0 +1,11 @@
+# The bne_urbiq_scl_v1_facade_mod bands sheet: bne_urbiq_scl_facade_mod as it was drawn before the photo-referenced passes of 2026-11-27
+# (layout v1, drawn by packs/scl/code/bands/v1_facades.py), for the BNE_URBIQ_TEX=v1 A/B setup (urbiq/switches.py).
+# Same slots, sizes and bays as bne_urbiq_scl_facade_mod.yaml; band names prefixed v1_.
+
+kind: bands
+bands:
+  v1_mod_shop:      {h_m: 4.5, w_m: 12.0, bays: 3, draw: "1930-60 modernist ground floor: shopfronts with metal roller shutters or glazing, a continuous fascia band for signs (coloured blank sign panels, no text), thin marquee"}
+  v1_mod_arcade:    {h_m: 5.0, w_m: 12.0, bays: 3, draw: "ground floor arcade / galeria entrance: square columns clad in dark stone, deep shadow behind, shop glazing at the back"}
+  v1_mod_punched:   {h_m: 3.2, w_m: 12.0, bays: 4, draw: "modernist upper floor, punched windows: plain smooth stucco, square steel-framed window with horizontal glazing bars"}
+  v1_mod_ribbon:    {h_m: 3.2, w_m: 12.0, bays: 3, draw: "modernist upper floor, ribbon windows: a continuous horizontal band of windows with thin mullions between solid spandrels"}
+  v1_brutal_grid:   {h_m: 2.9, w_m: 12.0, bays: 4, draw: "1960-80 exposed-concrete tower floor (Remodelacion San Borja): board-marked concrete frame as a grid, recessed window and solid coloured panel under it"}

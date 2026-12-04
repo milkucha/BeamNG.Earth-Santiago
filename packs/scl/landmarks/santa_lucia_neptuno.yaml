@@ -1,0 +1,30 @@
+name: Terraza Neptuno, Cerro Santa Lucia
+overture_id: c8f0ab42-f513-4678-8e8f-1aacd8282cb6
+area_m2: 85
+match: [-33.4415869, -70.6438727]
+bearing: 200            # the Alameda
+floors: 3
+simplify: 1.0           # (the outline's pilaster notches are drawn by the band)
+max_verts: 8
+# The Neptune pavilion over the hill's Alameda entrance (Vicuna Mackenna, 1874; references data/landmark_refs/
+# 21_santa_lucia_neptuno). Its outline (live map, 15.5 x 7.6 m) is the pavilion: a 5 m grotto storey (the terrace's
+# front wall) and over it two orders of cream columns on ochre fields round a big arched niche, a balustraded attic
+# with a cartouche, ~17 m in all (photos: the people on the terrace, ~1.7 m, against the columns). In front, on the
+# axis, the round basin with its striped drum and Neptune's bronze group, which the water falls from. The terrace
+# and its horseshoe stairs are santa_lucia_terraza.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.62, 0.58, 0.50], cream: [0.86, 0.81, 0.66], yellow: [0.88, 0.70, 0.30],
+         bronze: [0.30, 0.36, 0.30]}
+parts:
+  - {type: shell, z1: 5.0, skins: {all: {band: nep_grotto, fit: repeat}}, roof_mat: lm_ashlar,
+     roof_color: [0.80, 0.77, 0.70]}
+  - {type: shell, z0: 5.0, z1: 17.0, skins: {front: nep_pavilion, other: {band: nep_side, fit: repeat}},
+     roof_mat: roof_flat}
+  - {type: revolve, anchor: facade, s: 0.0, d: 3.0, clamp: false, segments: 10,
+     dome: {r: 2.2, z0: 17.0, rise: 1.6, rings: 3}, mat: plaster, color: cream}
+  # the basin, its drum in cream and yellow, Neptune on top (the water's curtain is the drum's own face)
+  - {type: c_basin, s: 0.0, d: -7.5, r: 6.0, h: 0.8, t: 0.5, segments: 16, mat: lm_ashlar, color: [0.85, 0.83, 0.78],
+     tiers: [[3.3, 0.5, 2.0, plaster, yellow], [3.3, 2.0, 2.4, plaster, cream], [3.0, 2.4, 3.6, plaster, yellow],
+             [2.2, 3.6, 4.2, plaster, cream]]}
+  - {type: figure, anchor: facade, s: 0.0, d: -7.5, segments: 8, mat: lm_patina, color: bronze,
+     profile: [[0.9, 4.2], [0.7, 5.0], [0.55, 6.2], [0.45, 6.9], [0.25, 7.1], [0.3, 7.4], [0.0, 7.7]],
+     arms: {z: 6.8, len: 1.6, drop: -0.8, t: 0.3, t_end: 0.2, shoulder: 0.45, spread: 20}}

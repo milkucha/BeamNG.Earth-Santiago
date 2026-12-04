@@ -1,0 +1,18 @@
+name: Estadio Monumental David Arellano (Macul)
+overture_id: 5441bbc9-aaae-44c7-ba7f-b53606aa88e0
+area_m2: 48061
+match: [-33.5064618, -70.6058667]
+bearing: 280            # the west side (Oceano)
+floors: 3
+simplify: 1.5
+max_verts: 24
+# Colo-Colo's stadium (1975-89; data/landmark_refs/d40_monumental: Commons photo of the bowl, 2009): a bowl dug
+# into the ground, the pitch at the bottom of the excavation, single tiers of black and white seats on all sides,
+# open to the sky; only a short upper tier (Rapa Nui) was built of the planned second ring. The map draws the
+# site's whole outline (this one), the bowl (monumental_cancha) and each stand on its own: this model is the outer
+# bank round the stands, a concrete wall ~3.5 m at the edge and a slope up to ~9.5 m at the stands' backs.
+# Heights are estimates (the photo, the stands' rows); the excavation is not modelled (the pitch is at the ground).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.54], conc: [0.74, 0.73, 0.70], grass: [0.46, 0.52, 0.34]}
+parts:
+  - {type: d_berm, z_out: 3.5, z_in: 9.5, inner: [208.0, 186.0], shift: [0.0, 0.0], mat: concrete,
+     top_color: conc, side_mat: concrete, color: conc, skins: {all: {band: ld_monu_back, fit: repeat}}}

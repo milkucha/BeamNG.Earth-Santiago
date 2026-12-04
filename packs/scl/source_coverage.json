@@ -1,0 +1,59 @@
+{
+ "footprints": 556731,
+ "upstream": [
+  "osm",
+  "overture"
+ ],
+ "sources": {
+  "open_buildings": {
+   "rows": 481815,
+   "licence": "CC BY 4.0",
+   "attribution": "Google Open Buildings 2.5D Temporal, CC BY 4.0 (https://sites.research.google/open-buildings/)"
+  },
+  "osm": {
+   "rows": 104540,
+   "licence": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  },
+  "overture": {
+   "rows": 103179,
+   "licence": "ODbL 1.0 (parts CC BY 4.0)",
+   "attribution": "© OpenStreetMap contributors, Overture Maps Foundation"
+  }
+ },
+ "coverage": {
+  "height_m": {
+   "osm": 1835,
+   "overture": 3,
+   "none": 554893
+  },
+  "height_max_m": {
+   "open_buildings": 481815,
+   "none": 74916
+  },
+  "floors": {
+   "open_buildings": 462634,
+   "osm": 19561,
+   "overture": 17,
+   "none": 74519
+  },
+  "year": {
+   "osm": 153,
+   "none": 556578
+  },
+  "use": {
+   "osm": 101618,
+   "overture": 53,
+   "none": 455060
+  },
+  "material": {
+   "osm": 141,
+   "none": 556590
+  },
+  "name": {
+   "osm": 7303,
+   "overture": 24,
+   "none": 549404
+  }
+ }
+}

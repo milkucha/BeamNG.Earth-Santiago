@@ -1,0 +1,45 @@
+name: Teatro Municipal de Santiago
+overture_id: 67f21564-0e85-40d0-8653-22ea2c7c2e3f     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 5906
+match: [-33.4409989, -70.647477]
+bearing: 353            # its front on Agustinas
+floors: 2
+simplify: 0.8
+max_verts: 24
+# Brunet de Baines' theatre (1857, rebuilt 1873 and after 1906): white render; the front block 30.6 m wide: a ground
+# arcade of five arches with timber doors (te_arcade), the loggia of six Ionic columns over a balustrade (te_loggia)
+# to the entablature at 16 m, a balustrade, two end pavilions with an arched window and a crest carrying the city's
+# arms (te_pav); lower wings either side and down the flanks, an arcade below and French windows above (ra_upper),
+# a balustrade at 12 m; behind, the auditorium's roof and the fly tower (guessed: not seen in any reference).
+# Heights from the frontal photo (refs n09, 26.5 px/m on the 30.6 m block): +-10 % for the front.
+colors: {wall: [0.94, 0.93, 0.89], trim: [0.96, 0.95, 0.91], roof: [0.48, 0.48, 0.48]}
+parts:
+  - {type: w_walls, storeys: [6.5, 5.5], faces: {front: [te_arcade, ra_upper], sides: [te_arcade, ra_upper]},
+     plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_balustrade, z: 12.0, h: 1.0, t: 0.35, band: mo_balustrade, color: trim, min_edge: 5.0,
+     edges: [front, left, right]}
+  # the front block: arcade and loggia, the end pavilions, columns, balustrade, crests
+  - {type: w_walls, "on": rect, w: 18.6, d: 0.0, dep: 14, storeys: [6.5, 9.5], faces: {front: [te_arcade, te_loggia],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, cornice: {h: 0.6, o: 0.4, mat: trim, color: trim},
+     roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, "on": rect, s: -12.4, w: 6.2, d: -0.3, dep: 14, storeys: [16.0], faces: {front: [te_pav],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, cornice: {h: 0.6, o: 0.4, mat: trim, color: trim},
+     roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, "on": rect, s: 12.4, w: 6.2, d: -0.3, dep: 14, storeys: [16.0], faces: {front: [te_pav],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, cornice: {h: 0.6, o: 0.4, mat: trim, color: trim},
+     roof_mat: roof_flat, roof_color: roof}
+  - {type: w_colonnade, w: 17.4, n: 6, r: 0.42, d: -1.0, z0: 6.6, z1: 15.0, base: 0.5, capital: 0.6, color: trim,
+     lite: false}
+  - {type: w_balustrade, "on": rect, w: 18.6, d: 0.0, dep: 14, z: 16.0, h: 1.4, t: 0.4, band: mo_balustrade,
+     color: trim, edges: [front]}
+  - {type: w_slab, s: -12.4, d: 0.0, t: 0.9, mat: plaster, color: trim,
+     outline: [[-3.0, 16.0], [3.0, 16.0], [3.0, 17.2], [2.2, 18.4], [1.0, 19.3], [0.0, 19.6], [-1.0, 19.3],
+               [-2.2, 18.4], [-3.0, 17.2]]}
+  - {type: w_slab, s: 12.4, d: 0.0, t: 0.9, mat: plaster, color: trim,
+     outline: [[-3.0, 16.0], [3.0, 16.0], [3.0, 17.2], [2.2, 18.4], [1.0, 19.3], [0.0, 19.6], [-1.0, 19.3],
+               [-2.2, 18.4], [-3.0, 17.2]]}
+  # behind: the auditorium's hipped roof and the fly tower (guessed)
+  - {type: roof, shape: hip, anchor: box, w: 34, d: "16%", dep: "40%", z: 12.0, rise: 7.0, overhang: 0.3,
+     roof_mat: roof_zinc, roof_color: roof}
+  - {type: w_walls, "on": rect, anchor: box, w: 30, d: "58%", dep: "22%", z0: 12.0, storeys: [12.0],
+     faces: {all: ["@plaster"]}, plain: plaster, roof_mat: roof_flat, roof_color: roof}

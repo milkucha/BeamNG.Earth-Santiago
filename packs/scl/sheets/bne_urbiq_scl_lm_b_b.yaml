@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_b_b bands sheet: Estación Mapocho, Palacio Cousiño and Palacio Pereira, each band one face (or a
+# few bays) of the real building, drawn in its own colours (tint white). Drawn by packs/scl/code/bands/lm_b_mapocho.py
+# and lm_b_palaces.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  mp_front: {h_m: 21.0, w_m: 36.0, bays: 1, draw: "Estación Mapocho's head between the pavilions: three great arched windows of iron glazing between rusticated cream piers, the iron marquee, cornice, balustrade"}
+  mp_pav:   {h_m: 24.0, w_m: 12.8, bays: 1, draw: "a Mapocho corner pavilion face: rusticated corners, a tall arched window over a balustrade, oculus, cornice, attic"}
+  mp_side:  {h_m: 14.0, w_m: 12.0, bays: 2, draw: "Mapocho's long sides: rusticated ground storey of arched windows / a door, arched upper windows with balconettes between cream pilasters, cornice"}
+  co_front:  {h_m: 14.0, w_m: 10.0, bays: 2, draw: "Palacio Cousiño's fronts: grey-beige render, channelled ground storey of arched windows with rejas, pedimented upper windows with balconettes, pilasters, cornice, balustrade with urns"}
+  co_center: {h_m: 14.0, w_m: 12.0, bays: 1, draw: "Cousiño's entrance bay: a porch of paired columns carrying a balustraded balcony, the arched door, pedimented windows, cornice, attic"}
+  pe_front:  {h_m: 13.0, w_m: 10.0, bays: 2, draw: "Palacio Pereira's fronts: warm yellow render, white Ionic pilasters, arched ground windows with rejas, upper windows under triangular / segmental pediments, cornice"}
+  pe_portal: {h_m: 13.0, w_m: 8.0, bays: 1, draw: "Pereira's main door bay: the carved door between paired columns, the balcony they carry, a French window, cornice"}

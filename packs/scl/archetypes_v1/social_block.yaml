@@ -1,0 +1,24 @@
+# Social housing walk-up block. Layout v1 (before the photo-referenced passes of 2026-11-27), worn with BNE_URBIQ_TEX=v1:
+# packs/scl/archetypes_v1/README.md. Fields and families: packs/scl/archetypes/README.md.
+
+label: "Social housing walk-up block"
+floors: [3, 5]
+floor_h: 2.6
+ground_h: 2.6
+families:
+  - name: default
+    weight: 1.0
+    ground: [v1_social_block]
+    upper: [v1_social_block]
+    top: null
+    side: [v1_social_block]
+roof: [[gabled, 0.7], [flat, 0.3]]
+pitch: 12
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.58, 0.40, 0.34]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.90, 0.80, 0.56], [0.84, 0.60, 0.48], [0.66, 0.78, 0.74], [0.90, 0.88, 0.82], [0.72, 0.76, 0.86], [0.86, 0.72, 0.60]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

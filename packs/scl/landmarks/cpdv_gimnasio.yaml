@@ -1,0 +1,15 @@
+name: Colegio Pedro de Valdivia, Penalolen (gymnasium)
+overture_id: 0ad46ca7-a2ad-49c0-831a-db6edf4eef93
+area_m2: 1476
+match: [-33.4920736, -70.5766681]
+bearing: 114            # the courts
+floors: 2
+simplify: 0.5
+max_verts: 6
+# The school's gymnasium (named Gimnasio on the map; see cpdv.yaml, no photo found): a 48 x 32 m hall, walls ~8 m
+# in the school's white and brick-red, a shallow vaulted roof of grey sheet to ~11 m. Generic.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.60, 0.60, 0.59]}
+parts:
+  - {type: shell, skins: {all: {band: ld_cpdv_wall, bay: 2, fit: each}}, z1: 8.0, lid: false}
+  - {type: box, anchor: box, s: 0, w: box, d: 0, dep: box, z0: 7.9, z1: 8.0, mat: plaster, roof: vault, ridge: depth,
+     rise: 3.0, overhang: 0.4, roof_mat: roof_zinc, segments: 4}

@@ -1,0 +1,37 @@
+# Strip commercial and light industry of the ring avenues (Vicuna Mackenna, Americo Vespucio): showrooms, shop strips,
+# tilt-up units. galpon stays the type for sheds and big boxes. Sheet bne_urbiq_scl_strip. Fields: README.md here.
+
+label: "Strip commercial: showroom, shops, tilt-up light industry"
+floors: [1, 2]
+floor_h: 4.0
+ground_h: 5.0
+families:
+  - name: showroom
+    weight: 0.30
+    ground: [sc_showroom]
+    upper: [sc_upper_a, sc_upper_b]
+    top: null
+    side: [sc_side_panel]
+  - name: shops
+    weight: 0.40
+    ground: [sc_retail]
+    upper: [sc_upper_a, sc_upper_b]
+    top: null
+    side: [sc_side_block]
+    continuous: true
+  - name: tiltup
+    weight: 0.30
+    ground: [sc_tiltup]
+    upper: [sc_side_block]
+    top: null
+    side: [sc_side_panel]
+roof: [[flat, 0.7], [gabled, 0.3]]
+pitch: 6
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52]]], [bne_urbiq_scl_roof_zinc, [[0.66, 0.66, 0.64], [0.56, 0.58, 0.60]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.92, 0.92, 0.90], [0.84, 0.84, 0.82], [0.88, 0.84, 0.74], [0.80, 0.84, 0.88], [0.94, 0.86, 0.52]]
+cornice: 0.0
+parapet: 0.3
+balcony: 0.0
+setback_top: 0.0
+continuous: false

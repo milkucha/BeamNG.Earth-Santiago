@@ -1,0 +1,24 @@
+# Office tower with curtain wall after 1990. Layout v1 (before the photo-referenced passes of 2026-11-27), worn with BNE_URBIQ_TEX=v1:
+# packs/scl/archetypes_v1/README.md. Fields and families: packs/scl/archetypes/README.md.
+
+label: "Office tower with curtain wall after 1990"
+floors: [12, 40]
+floor_h: 3.6
+ground_h: 5.0
+families:
+  - name: default
+    weight: 1.0
+    ground: [v1_lobby]
+    upper: ["@bne_urbiq_scl_glass"]
+    top: null
+    side: ["@bne_urbiq_scl_glass"]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.45, 0.46, 0.48]]]]
+wall: bne_urbiq_scl_metal
+palette: [[0.55, 0.68, 0.78], [0.50, 0.66, 0.62], [0.62, 0.66, 0.70], [0.44, 0.52, 0.60], [0.66, 0.60, 0.50], [0.36, 0.42, 0.46]]
+cornice: 0.0
+parapet: 2.0
+balcony: 0.0
+setback_top: 0.3
+continuous: false

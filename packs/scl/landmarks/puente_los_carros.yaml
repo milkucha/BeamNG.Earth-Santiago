@@ -1,0 +1,25 @@
+name: Puente Los Carros
+overture_id: null       # a road bridge: OSM way 112315475 (ODbL)
+area_m2: 296
+match: [-33.432518, -70.6503284]
+bearing: 284            # downstream (the river runs west)
+floors: 1
+simplify: 0.0
+max_verts: 4
+standalone: true
+bridge: true            # laid onto upstream's road decks through the outline (adapter/santiago.py on_bridge)
+outline: [[-33.432694, -70.6504213], [-33.4323265, -70.6503085], [-33.4323421, -70.6502355], [-33.4327096, -70.6503483]]
+# Puente Los Carros (1890, Lever, Murphy y Cia; first the urban railway's bridge, a footbridge closed since 2016;
+# Commons: data/landmark_refs/lx_e met07, met10): one riveted iron span over the channel, a pony truss on each side
+# (chords, verticals, diagonals; ~2.5 m high), curved lamp brackets on the posts, painted a pale grey-beige. A deck
+# slab of its own under the walk (it collides: if upstream lays no footway deck here, this is the floor).
+colors: {wall: [0.62, 0.60, 0.55], roof: [0.55, 0.55, 0.55], deck: [0.55, 0.53, 0.50]}
+parts:
+  - {type: lx_truss, at: [0.3, -0.3], z0: -0.3, z1: 2.4, panel: 3.5, chord: [0.35, 0.45], web: [0.2, 0.2], mat: trim, color: wall}
+  - {type: lx_deck, z0: -0.7, z1: -0.05, mat: concrete, color: deck, collide: true}
+  - {type: lx_lamps, at: [0.3, -0.3], every: 10.5, ends: 0.0, h: 3.3, r: 0.05, heads: 1, mat: trim, color: wall}
+  # the end posts (on the banks: the only collision besides the walk)
+  - {type: stage, anchor: left, s: 0.3, d: 0.3, w: 0.5, z1: 2.6, skins: {all: "@trim"}, color: wall}
+  - {type: stage, anchor: right, s: -0.3, d: 0.3, w: 0.5, z1: 2.6, skins: {all: "@trim"}, color: wall}
+  - {type: stage, anchor: left, s: 0.3, d: "95%", w: 0.5, z1: 2.6, skins: {all: "@trim"}, color: wall}
+  - {type: stage, anchor: right, s: -0.3, d: "95%", w: 0.5, z1: 2.6, skins: {all: "@trim"}, color: wall}

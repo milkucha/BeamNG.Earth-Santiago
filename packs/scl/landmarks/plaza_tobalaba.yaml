@@ -1,0 +1,19 @@
+name: Mall Plaza Tobalaba (Puente Alto)
+overture_id: 979820d7-9f40-4b14-8a79-609d1f90e00f
+area_m2: 57551
+match: [-33.5691451, -70.5575979]
+bearing: 0
+floors: 3
+simplify: 1.0
+max_verts: 24
+# Mall Plaza Tobalaba (2005, Camilo Henríquez, Puente Alto): a big light box, a glazed entrance, car-park decks on
+# part of the roof. ~16 m, decks to 22 m (estimates). Comuna inside the area; outline from the live map (OSM /
+# Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.92, 0.91, 0.88]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 16.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat}}}
+  - {type: stage, anchor: facade, s: 0.0, d: 8.0, w: 32.0, dep: 18.0, z1: 20.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 0.0, d: -4.0, dep: 3.0, w: 36.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 0.0, w: 20.0, z0: 16.75, z1: 19.25, skin: {band: ml_name_d, bay: 1, n: 1}}
+  - {type: shell, "on": rect, clip: true, anchor: facade, s: -40.0, d: 120.0, w: 90.0, dep: 120.0, z0: 16.0, z1: 22.0, roof_mat: concrete, roof_color: deck, skins: {all: {band: ml_parking, fit: repeat, vrep: true}}}

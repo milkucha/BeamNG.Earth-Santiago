@@ -1,0 +1,16 @@
+name: Cementerio General, Plaza La Paz west hemicycle
+overture_id: 847b6aec-3c1b-4902-8e24-67e5338454ae
+area_m2: 1353
+match: [-33.4182658, -70.650835]
+bearing: 75             # the plaza (its concave side)
+floors: 1
+simplify: 0.5
+max_verts: 18
+# One of the two curved brick arcades that frame Plaza La Paz in front of the cemetery's entrance (flower stalls
+# under the arches; data/landmark_refs/d30_cementerio, the Mapillary frames): exposed red-brown brick, round arches
+# on piers, ~7 m (the taller arched gate at its north end is left at that height). The outline is the live map's
+# (vertex mean outside the curve: the match point is a point inside it, nearest that mean). West of Av. La Paz:
+# comuna Independencia, outside today's area (the east hemicycle and the entrance are in Recoleta).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.50, 0.47, 0.43], brick: [0.62, 0.38, 0.28]}
+parts:
+  - {type: shell, skins: {all: {band: ld_cem_arcade, fit: repeat}}, z1: 7.0}

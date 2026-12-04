@@ -1,0 +1,32 @@
+name: Biblioteca Nacional de Chile
+overture_id: 11bb2da6-5709-4851-bc9e-90ee3ed95af7
+area_m2: 4702
+match: [-33.4420542, -70.6457129]
+bearing: 166            # the Alameda
+floors: 3
+simplify: 0.8
+# Beaux-Arts (Gustavo García del Postigo, 1913-1925). On the Alameda: a 22 m central pavilion (two plain piers
+# with niches, two pairs of free Corinthian columns in antis, three doorways up a flight of steps, an attic of
+# five relief panels) under a curved mansard dome of grey-green fish-scale slate; wings of five bays each, giant
+# engaged Corinthian columns on a granite plinth, arched piano-nobile windows, entablature at ~15.6 m and a
+# balustrade before a set-back attic storey. Grey-beige artificial stone. out/lm_mid/observations_biblioteca.md
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.84, 0.78, 0.66], granite: [0.55, 0.54, 0.53], roof: [0.55, 0.55, 0.55],
+         slate: [0.42, 0.50, 0.48]}
+parts:
+  - {type: shell, z1: 18.8, skins: {front: {band: bn_wing, fit: each}, all: {band: bn_side, fit: each}}}
+  - {type: shell, inset: 2.5, z0: 18.8, z1: 21.8, skins: {all: {band: bn_attic, fit: each}}}
+  # the central pavilion, its steps and free columns, the mansard dome and its crown
+  - {type: stage, s: 0, d: 8.0, w: 22.0, dep: 18.4, z1: 21.5, skins: {front: bn_center, all: {band: bn_side, fit: each}}}
+  - {type: stage, s: 0, d: -3.4, w: 25.0, dep: 4.8, z1: 1.6, skin: "@lm_ashlar", color: granite, lite: false}
+  - {type: revolve, s: -3.1, d: -1.8, segments: 8, mat: lm_ashlar, color: stone, clamp: false, lite: false,
+     profile: [[0.55, 1.6], [0.48, 14.9], [0.68, 15.6]]}
+  - {type: revolve, s: -2.1, d: -1.8, segments: 8, mat: lm_ashlar, color: stone, clamp: false, lite: false,
+     profile: [[0.55, 1.6], [0.48, 14.9], [0.68, 15.6]]}
+  - {type: revolve, s: 2.1, d: -1.8, segments: 8, mat: lm_ashlar, color: stone, clamp: false, lite: false,
+     profile: [[0.55, 1.6], [0.48, 14.9], [0.68, 15.6]]}
+  - {type: revolve, s: 3.1, d: -1.8, segments: 8, mat: lm_ashlar, color: stone, clamp: false, lite: false,
+     profile: [[0.55, 1.6], [0.48, 14.9], [0.68, 15.6]]}
+  - {type: revolve, s: 0, d: 9.0, segments: 4, rot: 45, mat: lm_slate, color: slate, clamp: false,
+     profile: [[12.4, 21.5], [12.0, 23.6], [10.6, 25.8], [8.4, 27.6], [5.6, 28.8], [4.6, 29.0]]}
+  - {type: revolve, s: 0, d: 9.0, segments: 4, rot: 45, mat: lm_ashlar, color: stone, clamp: false,
+     profile: [[4.6, 29.0], [4.6, 29.9], [0.0, 29.9]]}

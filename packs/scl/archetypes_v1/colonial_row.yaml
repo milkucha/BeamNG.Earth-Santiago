@@ -1,0 +1,24 @@
+# Colonial / adobe one-storey row house. Layout v1 (before the photo-referenced passes of 2026-11-27), worn with BNE_URBIQ_TEX=v1:
+# packs/scl/archetypes_v1/README.md. Fields and families: packs/scl/archetypes/README.md.
+
+label: "Colonial / adobe one-storey row house"
+floors: [1, 1]
+floor_h: 4.5
+ground_h: 4.5
+families:
+  - name: default
+    weight: 1.0
+    ground: [v1_colonial_window, v1_colonial_door]
+    upper: [v1_colonial_window]
+    top: null
+    side: null
+roof: [[gabled, 0.8], [flat, 0.2]]
+pitch: 22
+roof_look: [[bne_urbiq_scl_roof_tile, [[0.72, 0.42, 0.30], [0.63, 0.36, 0.27], [0.58, 0.40, 0.32]]], [bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.55, 0.45, 0.38]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.93, 0.86, 0.66], [0.86, 0.70, 0.62], [0.74, 0.82, 0.86], [0.90, 0.88, 0.80], [0.80, 0.86, 0.74], [0.85, 0.62, 0.50], [0.95, 0.93, 0.88], [0.70, 0.56, 0.66]]
+cornice: 0.25
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: true

@@ -1,0 +1,15 @@
+# The bne_urbiq_scl_lm_civic_a bands sheet: Museo Nacional de Bellas Artes and Correo Central
+# (packs/scl/landmarks/bellas_artes.yaml, correo_central.yaml), drawn by packs/scl/code/bands/lm_civic.py. Walls and
+# stone near-white (the landmark's tint gives the stone); glass, iron, timber, slate in their own colours. Bays-1
+# bands are single faces. Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  ba_lower:  {h_m: 8.0, w_m: 12.0, bays: 2, draw: "MNBA wings' lower 8 m: socle with basement grilles, rusticated piers, a tall arched window over a balustered sill per bay, pilasters"}
+  ba_upper:  {h_m: 8.0, w_m: 12.0, bays: 2, draw: "MNBA wings' upper 8 m: a sunk panel per bay with three mosaic medallions and blank tablets, a garland, capitals, frieze and dentilled cornice"}
+  ba_portal: {h_m: 16.5, w_m: 20.0, bays: 1, draw: "MNBA central pavilion: paired giant columns, the great carved arch with glazed fan and iron gate, blank frieze tablet, cornice"}
+  co_ground: {h_m: 6.5, w_m: 10.6, bays: 2, draw: "Correo Central ground storey: granite socle, banded rustication, round-arched grilled windows with keystones"}
+  co_upper:  {h_m: 5.2, w_m: 10.6, bays: 2, draw: "Correo Central principal storey: windows on balustered balconettes under hoods, cartouches, pilasters, dentilled cornice"}
+  co_portal: {h_m: 11.7, w_m: 12.0, bays: 1, draw: "Correo Central's recessed centre behind the giant columns: iron-gated entrance, arched lunette over a balcony, oval windows, blank tablet"}
+  co_attic:  {h_m: 3.6, w_m: 12.0, bays: 1, draw: "the crown over the Correo's central dome: a row of oculi between scrolled corner blocks, cornice"}
+  co_dormer: {h_m: 3.2, w_m: 3.0, bays: 1, draw: "a Correo dormer's front: a window in a carved stone frame with a scrolled crest on slate"}

@@ -1,0 +1,12 @@
+# The bne_urbiq_scl_poblacion bands sheet: self-built houses of the poblaciones. Layout rules: README.md in this folder. Drawn
+# by packs/scl/code/bands/nw_poblacion.py; references: data/reference/poblacion/ (look only). 2 bays of 6 m per band.
+
+kind: bands
+bands:
+  pob_block:  {h_m: 2.6, w_m: 12.0, bays: 2, draw: "ground floor in bare grey concrete block under a ring beam: steel door, barred windows, a garage-width gate in every second bay, cables, tags"}
+  pob_brick:  {h_m: 2.6, w_m: 12.0, bays: 2, draw: "pob_block in exposed red brick"}
+  pob_paint:  {h_m: 2.6, w_m: 12.0, bays: 2, draw: "painted render, a darker dado, a barred corner-shop hatch under a blank sign, patched and flaking"}
+  pob_wood:   {h_m: 2.6, w_m: 12.0, bays: 2, draw: "wooden mediagua of vertical boards in a faded paint, tin roof edge, barred windows, steel door"}
+  pob_up_a:   {h_m: 2.6, w_m: 12.0, bays: 2, draw: "added second floor in block: small barred windows, a railed balcony with washing, rebar sticking out of the slab edge"}
+  pob_up_b:   {h_m: 2.6, w_m: 12.0, bays: 2, draw: "pob_up_a clad in profiled sheet metal"}
+  pob_side:   {h_m: 2.6, w_m: 12.0, bays: 2, draw: "flank wall: grey block, one high window, ghost patches, rain streaks, tags"}

@@ -1,0 +1,19 @@
+name: Odeón de la Plaza de Armas
+overture_id: bcbfa2a8-1f6a-4be5-909b-06085d96a323     # Overture 2026-10-21.0 (OSM way 293606777, building=roof "Odeón", ODbL): the live map's outline
+area_m2: 171
+match: [-33.4377808, -70.6500467]     # the mean of its outer ring's vertices
+bearing: 0
+floors: 1
+simplify: 0.6
+max_verts: 12
+# The round pergola of the plaza's 2000 remodel (Pérez de Arce and Bianchi, for the municipal band; Wikipedia, OSM).
+# Upstream draws a class=roof footprint as a shed (buildings.py SHED_CLASSES); here: a low stone platform, a ring of
+# slim posts round the footprint (a lattice with one beam at 4.2 m) and a shallow cone of metal over it. The posts'
+# number, the roof's shape and its height (5 m) are guesses: no photo of it was looked at.
+colors: {wall: [0.80, 0.78, 0.74], post: [0.78, 0.78, 0.76], roof: [0.55, 0.57, 0.58]}
+parts:
+  - {type: prism, z0: 0.0, z1: 0.45, mat: plaster, color: wall}
+  - {type: lattice, inset: 0.4, z0: 0.45, z1: 4.4, step: 2.4, slat: [0.22, 0.22], beams: [4.4], beam_h: 0.4, lite: false,
+     mat: plaster, color: post}
+  - {type: revolve, at: centroid, clamp: false, segments: 16, mat: metal, color: roof,
+     profile: [[8.2, 4.4], [8.2, 4.7], [3.0, 5.4], [0.0, 5.9]]}

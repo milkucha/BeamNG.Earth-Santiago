@@ -1,0 +1,45 @@
+name: Palacio de La Moneda
+overture_id: 574b185f-4272-46be-b263-9c7f60d1cfff
+area_m2: 11334          # the live map's outline (OSM r394238): the whole block, courtyards included
+match: [-33.4427377, -70.6538683]
+bearing: 172            # the south front on the Alameda (Plaza de la Ciudadania); `back: true` parts are the north
+floors: 2
+simplify: 1.0
+max_verts: 24
+# Toesca's palace (1784-1805) and its 1930s south front: two storeys of 5 m bays in white render (mo_ground with
+# its grilled windows and mezzanine balconettes, mo_upper), the entablature at 15.5 m, a balustrade with urn
+# finials on the two main fronts; each main front's central block projects with paired columns, an attic and a
+# low pediment (north: the arched portal, mo_portal_n; south: three arches, mo_portal_s); two lesser pediments
+# over the north front's end bays; red-tiled roofs round courtyards (Patio de los Canones, de los Naranjos).
+colors: {wall: [1.0, 1.0, 1.0], trim: [0.95, 0.94, 0.91], roof: [0.66, 0.40, 0.30], court: [0.82, 0.80, 0.76],
+         pedroof: [0.55, 0.55, 0.55]}
+parts:
+  - {type: w_walls, storeys: [9.5, 6.0], faces: {all: [mo_ground, mo_upper]}, plain: plaster, min_edge: 4.0,
+     roof_mat: roof_tile, roof_color: roof}
+  - {type: w_balustrade, z: 15.5, h: 1.6, t: 0.4, band: mo_balustrade, color: wall, min_edge: 4.0,
+     finials: {every: 5.0, h: 1.4, w: 0.42, edges: [front, back]}}
+  # the courtyards, paved, seen from above
+  - {type: box, w: 40, d: "62%", dep: "24%", z0: 15.45, z1: 15.65, mat: plaster, color: court, lite: false,
+     collide: false}
+  - {type: box, w: 34, d: "28%", dep: "24%", z0: 15.45, z1: 15.65, mat: plaster, color: court, lite: false,
+     collide: false}
+  - {type: box, s: -38, w: 16, d: "30%", dep: "45%", z0: 15.45, z1: 15.65, mat: plaster, color: court, lite: false,
+     collide: false}
+  - {type: box, s: 38, w: 16, d: "30%", dep: "45%", z0: 15.45, z1: 15.65, mat: plaster, color: court, lite: false,
+     collide: false}
+  # the south (Alameda) central block, its attic and pediment
+  - {type: w_walls, "on": rect, w: 28, d: -1.2, dep: 14, storeys: [15.5, 4.0],
+     faces: {front: [mo_portal_s, mo_attic], sides: ["@plaster", "@plaster"], back: ["@plaster"]},
+     plain: plaster, cornice: {h: 0.5, o: 0.35, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: court}
+  - {type: w_pediment, w: 29, d: -1.5, t: 2.0, z: 19.5, h: 2.8, mat: plaster, color: trim, roof_mat: roof_zinc,
+     roof_color: pedroof}
+  # the north (Plaza de la Constitucion) central block, its attic and pediment, two lesser pediments at its ends
+  - {type: w_walls, "on": rect, back: true, w: 28, d: -1.2, dep: 14, storeys: [15.5, 4.0],
+     faces: {back: [mo_portal_n, mo_attic], sides: ["@plaster", "@plaster"], front: ["@plaster"]},
+     plain: plaster, cornice: {h: 0.5, o: 0.35, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: court}
+  - {type: w_pediment, back: true, w: 29, d: -1.5, t: 2.0, z: 19.5, h: 2.8, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: pedroof}
+  - {type: w_pediment, back: true, s: -38, w: 13, d: -0.4, t: 1.2, z: 15.5, h: 2.0, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: pedroof, lite: false}
+  - {type: w_pediment, back: true, s: 38, w: 13, d: -0.4, t: 1.2, z: 15.5, h: 2.0, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: pedroof, lite: false}

@@ -1,0 +1,31 @@
+# Social-housing walk-up block of the outer comunas (Puente Alto, La Florida, Penalolen, Lo Prado, Macul), 3-4 floors,
+# 1960s-90s. Sheet bne_urbiq_scl_bloque. Looks: painted concrete, and 1980s exposed brick. Fields: README.md in this folder.
+# Not yet picked by rules.yaml: proposed mapping in docs/scope/new_archetypes.md.
+
+label: "Social-housing walk-up block (bloque), outer comunas"
+floors: [3, 4]
+floor_h: 2.6
+ground_h: 2.6
+families:
+  - name: painted
+    weight: 0.55
+    ground: [blq_g_paint]
+    upper: [blq_a, blq_b, blq_c]
+    top: null
+    side: [blq_gable]
+  - name: brick
+    weight: 0.45
+    ground: [blq_g_brick]
+    upper: [blq_brick_a, blq_brick_b]
+    top: null
+    side: [blq_gable]
+roof: [[gabled, 0.5], [flat, 0.5]]
+pitch: 10
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.50, 0.52, 0.54], [0.58, 0.40, 0.34]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.92, 0.88, 0.74], [0.88, 0.72, 0.62], [0.72, 0.82, 0.80], [0.92, 0.90, 0.84], [0.78, 0.82, 0.88], [0.90, 0.80, 0.50], [0.84, 0.74, 0.76]]
+cornice: 0.0
+parapet: 0.3
+balcony: 0.0
+setback_top: 0.0
+continuous: false

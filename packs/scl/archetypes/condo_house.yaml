@@ -1,0 +1,30 @@
+# Gated-condominium house, 2000s-2020s (Puente Alto, La Florida, Penalolen): identical two-storey houses in rows with
+# gable roofs. Sheet bne_urbiq_scl_condo. Fields: README.md in this folder.
+
+label: "Gated-condominium row house, two storeys"
+floors: [2, 2]
+floor_h: 2.5
+ground_h: 2.6
+families:
+  - name: render
+    weight: 0.55
+    ground: [cd_ground_a]
+    upper: [cd_up_a]
+    top: null
+    side: [cd_side]
+  - name: siding
+    weight: 0.45
+    ground: [cd_ground_b]
+    upper: [cd_up_b]
+    top: null
+    side: [cd_side]
+roof: [[gabled, 0.85], [hipped, 0.15]]
+pitch: 22
+roof_look: [[bne_urbiq_scl_roof_tile, [[0.52, 0.34, 0.28], [0.42, 0.38, 0.36]]], [bne_urbiq_scl_roof_zinc, [[0.42, 0.44, 0.46]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.93, 0.90, 0.82], [0.88, 0.86, 0.82], [0.95, 0.94, 0.90], [0.90, 0.82, 0.70], [0.80, 0.82, 0.84]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: true

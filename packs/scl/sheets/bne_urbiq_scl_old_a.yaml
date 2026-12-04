@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_old_a bands sheet (tex_old): colonial_row ground floors and the modest rowhouse's ground floors, in
+# slot order (slot 0 at the top). Layout rules: README.md in this folder. Drawn by packs/scl/code/bands/old_colonial.py
+# and old_rowhouse.py; references and measurements: MAIN/out/tex_old/observations.md.
+
+kind: bands
+bands:
+  col_gate:      {h_m: 4.5, w_m: 12.0, bays: 4, draw: "adobe row house front: a garage gate (ribbed steel, boards or a shutter) 2.6 m wide, a zaguan door and two grilled windows every 12 m"}
+  col_almacen:   {h_m: 4.5, w_m: 12.0, bays: 4, draw: "adobe row house with a corner store: roller-shuttered opening 2.4 m wide, a painted or boxed blank sign above it (2.95-3.70 m), a door and two windows"}
+  col_cont_win:  {h_m: 4.5, w_m: 12.0, bays: 4, draw: "casa de fachada continua 1890-1930: rusticated plinth, pilasters, eared window surrounds with keystones, baluster panels under the sills, entablature and the start of the parapet"}
+  col_cont_door: {h_m: 4.5, w_m: 12.0, bays: 4, draw: "as col_cont_win with a panelled door and a barred transom light every second bay"}
+  col_cont_shop: {h_m: 4.5, w_m: 12.0, bays: 4, draw: "as col_cont_win with two shop openings (shutter or glazing) and a blank sign 2.85-3.55 m, then a door and a window"}
+  row_t_shop:    {h_m: 4.0, w_m: 12.0, bays: 4, draw: "modest 1900s terrace ground floor: three shop openings (roller shutters mostly down, or glazing) with blank signs 2.85-3.55 m and a door to the stairs"}
+  row_t_garage:  {h_m: 4.0, w_m: 12.0, bays: 4, draw: "modest terrace ground floor: a timber or steel garage door 2.55 m wide, a door with a barred transom and two grilled windows"}
+  row_m_ground:  {h_m: 4.0, w_m: 12.0, bays: 4, draw: "eclectic mansion ground floor: ashlar-lined render on a pink granite plinth with vents, tall windows over sunk baluster panels, a door up three steps in some bays"}

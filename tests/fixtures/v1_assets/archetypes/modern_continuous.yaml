@@ -1,0 +1,29 @@
+# Modernist continuous-facade block 1930-1960. Fields and families: README.md in this folder.
+
+label: "Modernist continuous-facade block 1930-1960"
+floors: [5, 12]
+floor_h: 3.2
+ground_h: 4.5
+families:
+  - name: punched
+    weight: 0.5
+    ground: [mod_shop, mod_arcade]
+    upper: [mod_punched]
+    top: null
+    side: null
+  - name: ribbon
+    weight: 0.5
+    ground: [mod_shop, mod_arcade]
+    upper: [mod_ribbon]
+    top: null
+    side: null
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.82, 0.80, 0.74], [0.76, 0.75, 0.72], [0.86, 0.82, 0.72], [0.70, 0.70, 0.68], [0.80, 0.74, 0.66]]
+cornice: 0.15
+parapet: 1.0
+balcony: 0.0
+setback_top: 0.35
+continuous: true

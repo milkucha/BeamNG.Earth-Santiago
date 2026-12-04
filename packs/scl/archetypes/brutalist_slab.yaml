@@ -1,0 +1,32 @@
+# Exposed-concrete tower or slab 1960-1980. Fields and families: README.md in this folder. Families drawn from
+# street photos: out/tex_apt/observations.md (Remodelacion San Borja, Torres de Tajamar, UV Providencia).
+
+label: "Exposed-concrete tower or slab 1960-1980"
+floors: [10, 22]
+floor_h: 2.9
+ground_h: 4.0
+families:
+  # San Borja: a concrete grid of columns and slab edges, windows over coloured panels, the same on every side
+  - name: borja
+    weight: 0.5
+    ground: [apt_pilotis, lobby]
+    upper: [brutal_grid, apt_borja_b]
+    top: null
+    side: [brutal_grid, apt_borja_b]
+  # Tajamar / UV Providencia: continuous concrete balcony bands between full-height fins; blind gables
+  - name: frame
+    weight: 0.5
+    ground: [apt_pilotis, apt_shop]
+    upper: [apt_frame_a, apt_frame_b]
+    top: null
+    side: [apt_side_a, apt_side_b]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.50, 0.50, 0.50]]]]
+wall: bne_urbiq_scl_concrete
+palette: [[0.90, 0.89, 0.86], [0.84, 0.83, 0.80], [0.92, 0.90, 0.85], [0.78, 0.77, 0.74]]
+cornice: 0.0
+parapet: 1.2
+balcony: 0.0
+setback_top: 0.0
+continuous: false

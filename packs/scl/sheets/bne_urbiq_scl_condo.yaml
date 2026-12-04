@@ -1,0 +1,11 @@
+# The bne_urbiq_scl_condo bands sheet: identical two-storey houses of gated condominiums (2000s-2020s). Layout rules:
+# README.md in this folder. Drawn by packs/scl/code/bands/nw_casas.py; references: data/reference/condo_house/.
+# Each 6 m bay is one house; nothing varies between them.
+
+kind: bands
+bands:
+  cd_ground_a: {h_m: 2.6, w_m: 12.0, bays: 2, draw: "smooth render ground floor: a white sectional garage door, a front door under a lintel, a small window"}
+  cd_ground_b: {h_m: 2.6, w_m: 12.0, bays: 2, draw: "cd_ground_a with a stone-veneer base and lap siding above it"}
+  cd_up_a:     {h_m: 2.5, w_m: 12.0, bays: 2, draw: "render upper floor: a wide window with curtains and two smaller ones with blinds, same in every house"}
+  cd_up_b:     {h_m: 2.5, w_m: 12.0, bays: 2, draw: "cd_up_a in fibre-cement lap siding"}
+  cd_side:     {h_m: 2.5, w_m: 12.0, bays: 2, draw: "flank wall of the end house: plain render, one small window"}

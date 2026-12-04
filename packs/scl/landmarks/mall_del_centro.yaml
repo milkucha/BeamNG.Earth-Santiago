@@ -1,0 +1,18 @@
+name: Mall del Centro (Santiago)
+overture_id: d34b7343-69e1-4989-ad46-5c441ad63e16
+area_m2: 5562
+match: [-33.435316, -70.6510701]
+bearing: 264
+floors: 5
+simplify: 0.8
+max_verts: 24
+# Mall del Centro (2005, Puente / Rosas, now Mall Vivo El Centro): an urban block, shops at street level, a warm
+# render above, a glazed entrance to Puente. ~22 m (estimate). Its outline's vertex mean is outside it: the match
+# point is a point inside it. Comuna inside the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.9, 0.8, 0.66]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_mall_shops, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 22.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat, vrep: true}}}
+  - {type: stage, anchor: facade, s: 0.0, d: 6.0, w: 22.0, dep: 14.0, z1: 25.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 0.0, d: -4.0, dep: 3.0, w: 26.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 0.0, w: 20.0, z0: 21.25, z1: 23.75, skin: {band: ml_name_f, bay: 1, n: 1}}

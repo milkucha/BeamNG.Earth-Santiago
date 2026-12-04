@@ -1,0 +1,25 @@
+name: Club Hipico de Santiago, tribuna sur
+overture_id: e675d0a8-758d-49bc-8bd9-5cf7ffcd43e1
+area_m2: 2643
+match: [-33.4610932, -70.6708941]
+bearing: 98             # the track
+floors: 3
+simplify: 0.3
+max_verts: 8
+# The Club Hipico's long south stand (data/landmark_refs/29_club_hipico; see hipico_tribuna): 112 x 24 m, low
+# terraces of steps under a flat roof on columns, the cream building behind, three small turrets with red pyramid
+# roofs along it (the aerial's three red roofs, the 2017 photo from the track). ~11 m, turrets ~17 m.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.62, 0.30, 0.22], cream: [0.86, 0.82, 0.72], col: [0.88, 0.88, 0.86]}
+parts:
+  - {type: c_rake, anchor: box, s: 0, w: 98%, d: 0, dep: 11.0, z0: 0.8, z1: 6.5, side_mat: plaster, color: cream}
+  - {type: shell, "on": rect, anchor: box, s: 0, w: box, d: 11.0, dep: 13.4, z1: 11.0,
+     skins: {front: {band: hp_front, fit: repeat}, all: {band: hp_palace, fit: repeat, v: [0.0, 0.69]}}}
+  - {type: slab, anchor: box, s: 0, w: 98%, d: 0, dep: 12.0, z0: 10.0, z1: 10.5, mat: concrete, color: cream,
+     roof_mat: roof_flat}
+  - {type: columns, anchor: box, s: 0, d: 0.6, w: 94%, n: 16, c: 0.35, z0: 6.5, z1: 10.0, mat: metal, color: col}
+  - {type: box, anchor: box, s: -38.0, d: 17.0, w: 5.0, dep: 5.0, z0: 11.0, z1: 14.5, mat: plaster, color: cream,
+     roof: hip, rise: 2.6, overhang: 0.4, roof_mat: roof_tile}
+  - {type: box, anchor: box, s: 0.0, d: 17.0, w: 5.0, dep: 5.0, z0: 11.0, z1: 14.5, mat: plaster, color: cream,
+     roof: hip, rise: 2.6, overhang: 0.4, roof_mat: roof_tile}
+  - {type: box, anchor: box, s: 38.0, d: 17.0, w: 5.0, dep: 5.0, z0: 11.0, z1: 14.5, mat: plaster, color: cream,
+     roof: hip, rise: 2.6, overhang: 0.4, roof_mat: roof_tile}

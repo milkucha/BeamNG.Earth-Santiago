@@ -1,0 +1,13 @@
+name: Estadio Monumental David Arellano, bowl (pitch)
+overture_id: 1cef4e5c-979c-4e16-85ea-a249f84ecff1
+area_m2: 30846
+match: [-33.5065431, -70.6059918]
+bearing: 280            # the west stand (Oceano)
+floors: 1
+simplify: 1.0
+max_verts: 20
+# The outline the map gives the bowl (the stands' outer edge): drawn as the pitch's turf only, the stands being
+# their own outlines on top of it (monumental_<stand>).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.54], conc: [0.74, 0.73, 0.70], grass: [0.46, 0.52, 0.34]}
+parts:
+  - {type: prism, z1: 0.25, mat: concrete, color: grass, roof_mat: lm_pitch, roof_color: [1.0, 1.0, 1.0]}

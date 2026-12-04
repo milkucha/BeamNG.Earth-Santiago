@@ -1,0 +1,15 @@
+name: Convento de San Francisco (Museo Colonial)
+overture_id: b2b8a070-d2ac-46e4-9b43-599f8d5fae60
+area_m2: 2959
+match: [-33.4439688, -70.6472426]      # a point inside the U-shaped outline (its centre falls in the cloister)
+bearing: 350            # (as the church: its north wing behind the church, the cloister south of it)
+floors: 2
+simplify: 0.8
+# The convent's cloister wings round the Patio del Primer Claustro (plan of church and convent on Commons):
+# whitewashed adobe, two storeys of small deep windows, a dark base, clay-tile roofs sloping to the street and
+# the patio (drawn as a hip round the footprint). out/lm_mid/observations_san_francisco.md
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.66, 0.42, 0.33]}
+parts:
+  - {type: shell, z1: 7.5, skins: {all: {band: sf_convent, fit: repeat}}}
+  - {type: prism, z0: 7.5, z1: 10.0, top_inset: 5.0, mat: roof_tile, color: roof, roof_mat: roof_tile,
+     roof_color: roof}

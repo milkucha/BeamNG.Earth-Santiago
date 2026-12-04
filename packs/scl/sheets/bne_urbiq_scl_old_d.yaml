@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_old_d bands sheet (tex_old): modern_continuous upper floors, in slot order (slot 0 at the top).
+# Layout rules: README.md in this folder. Drawn by packs/scl/code/bands/old_modern.py; references and measurements:
+# MAIN/out/tex_old/observations.md.
+
+kind: bands
+bands:
+  civ_upper_a: {h_m: 3.2, w_m: 12.0, bays: 5, draw: "Barrio Civico upper floor: plain render, a close grid of deep-set steel windows 1.15 x 1.75 m every 2.4 m, stone sills, rain streaks"}
+  civ_upper_b: {h_m: 3.2, w_m: 12.0, bays: 5, draw: "as civ_upper_a with pale exterior roll blinds part way down and AC units"}
+  civ_upper_c: {h_m: 3.2, w_m: 12.0, bays: 5, draw: "as civ_upper_a with some windows replaced by aluminium sliders"}
+  mod_galeria: {h_m: 4.5, w_m: 12.0, bays: 3, draw: "galeria / arcade ground floor at 4.5 m: stone-clad square columns, deep shade, shop glazing at the back or a lit corridor going in, the beam at 3.55 m and a clean stone sign band 3.85-4.40 m"}
+  rib_b:       {h_m: 3.2, w_m: 12.0, bays: 3, draw: "mod_ribbon's geometry with AC units boarded into some panes and opened top lights"}
+  rib_c:       {h_m: 3.2, w_m: 12.0, bays: 3, draw: "mod_ribbon's geometry with a slim balcony slab and tube rail along the floor, some panes panelled behind"}
+  pun_b:       {h_m: 3.2, w_m: 12.0, bays: 4, draw: "mod_punched's geometry with wooden persianas part way down and AC units"}
+  pun_c:       {h_m: 3.2, w_m: 12.0, bays: 4, draw: "mod_punched's geometry with streamline grooves between the windows and small tube-rail balconies in some bays"}

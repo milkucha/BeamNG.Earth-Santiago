@@ -1,0 +1,22 @@
+name: Templo Bahai de Sudamerica (Penalolen)
+overture_id: ebb667e0-b822-4b0f-9d5c-ac5badd86d30
+area_m2: 827
+match: [-33.4763731, -70.5117199]
+bearing: 300            # the walk up from the visitors' centre
+floors: 1
+simplify: 0.3
+max_verts: 19
+# The Bahai House of Worship for South America (Hariri Pontarini, opened 2016; data/landmark_refs/d42_bahai: Commons
+# photos, 2016-2020): nine tall curved wings of translucent cast glass and marble on a steel frame, twisting slightly
+# as they rise round a central space and meeting under a glass oculus; glazing in the gaps between them; a low pale
+# plinth. ~30 m tall and ~30 m across (the architects' published figures, echoed on Commons; the live outline is
+# 33 m across). The wings are drawn as nine curved shells (outer faces only: the glass core fills the gaps); their
+# glass shows as white.
+colors: {wall: [0.96, 0.95, 0.92], roof: [0.90, 0.90, 0.88], petal: [1.0, 1.0, 1.0], inner: [0.86, 0.84, 0.78],
+         glass: [0.55, 0.60, 0.62], plinth: [0.84, 0.82, 0.78]}
+parts:
+  - {type: prism, inset: -0.5, z1: 0.5, mat: concrete, color: plinth, roof_mat: concrete, roof_color: plinth}
+  - {type: revolve, at: centroid, segments: 9, clamp: false, mat: glass, color: glass,
+     profile: [[13.6, 0.5], [13.6, 5.0], [12.0, 13.0], [8.5, 21.0], [4.2, 27.0], [2.3, 29.2], [0.0, 29.6]]}
+  - {type: d_petals, at: centroid, n: 9, r: 15.8, top_r: 2.4, h: 30.0, gap: 0.10, bulge: 0.10, twist: 16.0,
+     power: 0.75, rows: 6, cols: 3, mat: ld_bahai_petal, color: petal, inner: false}

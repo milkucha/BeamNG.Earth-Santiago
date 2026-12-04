@@ -1,0 +1,41 @@
+# Industrial shed, warehouse or big box. Fields and families: README.md in this folder.
+# Families from street photos (out/tex_low/observations.md):
+#   metal_shed        ribbed or corrugated sheet over a block plinth, a big roller or sliding door
+#   masonry_workshop  painted brick / block front, shutters under a big painted sign band, tags
+#   big_box           supermarket / home-improvement box: profiled panels, a coloured top band, one canopy
+# Sheds are one storey; a mapped height over 9 m gives a second band, which is gl_upper (no doors).
+
+label: "Industrial shed, warehouse or big box"
+floors: [1, 1]
+floor_h: 6.0
+ground_h: 6.0
+families:
+  - name: metal_shed
+    weight: 0.40
+    ground: [galpon, gl_shed_b]
+    upper: [gl_upper]
+    top: null
+    side: [gl_upper, galpon]
+  - name: masonry_workshop
+    weight: 0.35
+    ground: [gl_masonry]
+    upper: [gl_upper]
+    top: null
+    side: [gl_upper]
+  - name: big_box
+    weight: 0.25
+    ground: [gl_box]
+    upper: [gl_upper]
+    top: null
+    side: [gl_upper]
+roof: [[gabled, 0.6], [flat, 0.4]]
+pitch: 8
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.66, 0.66, 0.64], [0.56, 0.58, 0.60], [0.60, 0.44, 0.36]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.92, 0.92, 0.90], [0.84, 0.84, 0.82], [0.76, 0.78, 0.80], [0.70, 0.76, 0.84], [0.88, 0.84, 0.74],
+          [0.94, 0.86, 0.52], [0.66, 0.70, 0.66]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

@@ -1,0 +1,17 @@
+name: Escuela Militar, Hall de Honor (main front)
+overture_id: fc373399-4044-43c5-8f38-fc6ac3ad6d94
+area_m2: 2161
+match: [-33.4119243, -70.5838209]
+bearing: 247            # the parade lawn and Av. Americo Vespucio
+floors: 4
+simplify: 1.0
+max_verts: 16
+colors: {wall: [0.86, 0.79, 0.66], trim: [0.90, 0.84, 0.72], roof: [0.55, 0.53, 0.50], stone: [0.66, 0.64, 0.60]}
+note: >-
+  The colonnaded front (references: Escuela_Militar_-_Edificio_Central, Frontis_Escuela_Militar): a raised stepped
+  podium, fourteen colossal square piers (~15 m) with three-storey steel-framed glass screens between, an attic with
+  the inscription (drawn as a plain relief band, no lettering) and a row of small windows, terracotta coping, ~22 m.
+parts:
+  - {type: box, anchor: facade, s: 0, w: facade, d: -4.0, dep: 4.0, z0: 0, z1: 1.2, mat: concrete, color: stone}
+  - {type: body, floors: 2, ground_h: 16.0, floor_h: 6.0, facades: front, cornice: 0.0, parapet: 0.0,
+     bands: {ground: em_colonnade, upper: em_attic, side: em_upper}}

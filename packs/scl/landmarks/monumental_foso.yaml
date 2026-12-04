@@ -1,0 +1,13 @@
+name: Estadio Monumental David Arellano, benches and players' tunnel
+overture_id: 9adf8f05-fa34-41ee-9102-760006a8ee4f
+area_m2: 696
+match: [-33.5066945, -70.6063006]
+bearing: 60            # the pitch
+floors: 1
+simplify: 0.4
+max_verts: 16
+# A thin outline along the west touchline (the benches, the players' tunnel, the moat's edge), drawn as a low
+# concrete strip so that nothing taller stands on the pitch.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.54], conc: [0.74, 0.73, 0.70], grass: [0.46, 0.52, 0.34]}
+parts:
+  - {type: prism, z1: 1.2, mat: concrete, color: conc, roof_mat: concrete, roof_color: conc}

@@ -1,0 +1,19 @@
+# The bne_urbiq_scl_super bands sheet: Liber and Jambo, the user's invented supermarket types (brand-adjacent, decision 021:
+# Liber is Lider's blue with a yellow accent, Jambo Jumbo's green with orange and yellow; no real logo). Slot order = list order. Layout rules: README.md.
+# Drawn by packs/scl/code/bands/super.py. A big box is one storey (the band is the whole wall, ground to parapet):
+# Jambo 9 m, Liber 6.5 m; the express band is a ground floor under whatever building the rules gave.
+# `*_front` carries the wordmark (Lider and Jumbo stores); `*_plain` is another chain's store: neutral grey and a pale
+# blank fascia that urbiq/signs covers with the chain's own parody-named board in its brand-adjacent colours
+# (urbiq/brands.py, urbiq/supermarkets.FASCIA gives the fascia's place; the numbers are drawn from it). The big-box bands are one bay of 36-45 m (a wall takes round(L / w_m) repeats,
+# so the entrance is never cut); side walls of a family share bays, w_m and h_m.
+
+kind: bands
+bands:
+  jambo_front:       {h_m: 9.0, w_m: 45.0, bays: 1, draw: "big-box front, green with orange and yellow accents: a tall glazed entrance box with sliding doors and a canopy over three bays, the wordmark Jambo on its fascia, blank precast flanks with a pedestrian door"}
+  jambo_front_plain: {h_m: 9.0, w_m: 45.0, bays: 1, draw: "the same big-box front for another chain: neutral, with a pale blank fascia (the chain's own board is put on it as a shop sign)"}
+  jambo_side:        {h_m: 9.0, w_m: 45.0, bays: 1, draw: "long blank precast side wall of a big box: panel joints, a grey stripe under the parapet, a fire door, a wall lamp"}
+  jambo_dock:        {h_m: 9.0, w_m: 45.0, bays: 1, draw: "the back of a big box: sectional loading-dock doors on a raised dock with bumpers and shelters, a steel stair, yellow bollards"}
+  liber_front:       {h_m: 6.5, w_m: 36.0, bays: 1, draw: "mid-size store front, blue with a yellow accent: glazed entrance with sliding doors and trolley bay over two bays, the wordmark Liber on its fascia, light metal-panel flanks"}
+  liber_front_plain: {h_m: 6.5, w_m: 36.0, bays: 1, draw: "the same mid-size front for another chain: neutral, with a pale blank fascia (the chain's own board is put on it as a shop sign)"}
+  liber_side:        {h_m: 6.5, w_m: 36.0, bays: 1, draw: "side wall of a mid-size store: pale ribbed metal panels over a block plinth, a service door, sometimes a roller door"}
+  super_express:     {h_m: 4.2, w_m: 12.0, bays: 3, draw: "express supermarket shopfront on the ground floor of a mixed building: continuous glazing with a lit interior of shelves, a sliding door, a slate fascia (blank: the shop sign goes on it), a roller-shutter box"}

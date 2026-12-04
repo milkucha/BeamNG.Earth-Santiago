@@ -1,0 +1,13 @@
+name: Museo Nacional de Historia Natural, west hall
+overture_id: 69693e25-8fb9-4d2c-a6e9-1237a3969ff1
+area_m2: 472
+match: [-33.4418824, -70.6819538]
+bearing: 355
+floors: 1
+simplify: 0.5
+max_verts: 16
+# The west covered hall, mapped as its own outline inside the museum's (see mnhn.yaml). Drawn as a block under the museum's roof
+# (12 m against its 13 m wings), so that nothing of its own pokes through: the museum's model shows it.
+colors: {wall: [0.92, 0.90, 0.84], roof: [0.60, 0.61, 0.62]}
+parts:
+  - {type: prism, z1: 12.0, mat: plaster, roof_mat: roof_zinc}

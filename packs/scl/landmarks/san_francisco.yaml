@@ -1,0 +1,53 @@
+name: Iglesia de San Francisco
+overture_id: 555aaf46-9caa-4599-b719-986fa697ef4c
+area_m2: 2310
+match: [-33.4434644, -70.647529]
+bearing: 350            # the Alameda: the nave runs along it, the tower at its west (right-hand) end
+floors: 1
+simplify: 0.5
+# References: out/lm_mid/observations_san_francisco.md (the 1870 / 1905 / 2013 west elevations on Commons, plan of
+# church and convent, photos 2012-2023). One roof over the three naves (eaves ~10.5 m, ridge ~18.5 m), the tower
+# 9.5 m square at the north-west corner (shaft to 15.8 m, belfry, clock stage, bell roof, lantern, spire: 47 m).
+colors: {wall: [0.50, 0.155, 0.135], roof: [0.66, 0.42, 0.33], patina: [0.70, 0.66, 0.46],
+         spire: [0.40, 0.42, 0.40], slate: [0.42, 0.45, 0.46], dark: [0.20, 0.20, 0.21], white: [1.0, 1.0, 1.0],
+         iron: [0.12, 0.12, 0.12], cream: [0.86, 0.82, 0.70]}
+parts:
+  # the thick walls: red render (the Alameda side in bays of high arched windows), fieldstone on the west front
+  - {type: shell, z1: 10.5, roof_mat: roof_flat, color: wall,
+     skins: {front: {band: sf_nave, bay: 0, fit: each}, right: {tile: lm_rubble, color: white}, all: "@plaster"}}
+  # one clay-tile roof over the three naves, gables east (render) and west (fieldstone)
+  - {type: gable, anchor: right, s: -33.6, w: 65.6, d: 0, dep: 34.0, z: 10.5, rise: 8.0, ridge: width, overhang: 0.6,
+     roof_mat: roof_tile, color: wall, ends: {lo: "@plaster", hi: {tile: lm_rubble, color: white}}}
+  # the side portal (Puerta de San Antonio) by the tower, and the west portal
+  - {type: decal, side: front, at: 0.0, c: 19.2, w: 7.0, z1: 10.5, skin: {band: sf_nave, bay: 1, u: [0.25, 0.75]}}
+  - {type: decal, side: right, at: 33.4, c: 15.5, w: 12.0, z1: 10.5, skin: sf_west}
+  # the 1857 tower (Vivaceta): red shaft, cream belfry, clock stage, bell roof, lantern, spire
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, w: 9.5, z1: 15.8, skin: sf_shaft,
+     cap: {h: 0.5, o: 0.35, mat: plaster, color: [0.86, 0.84, 0.78]}}
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, w: 8.5, z0: 16.3, z1: 28.2, skin: sf_belfry,
+     cap: {h: 0.3, o: 0.2, mat: plaster, color: cream}}
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, w: 6.3, z0: 28.5, z1: 35.2, skin: sf_clock,
+     cap: {h: 0.35, o: 0.3, mat: plaster, color: cream}}
+  - {type: revolve, anchor: right, s: -6.1, d: 4.5, segments: 4, rot: 45, mat: lm_patina, color: patina,
+     clamp: false, profile: [[4.45, 35.55], [4.2, 36.05], [3.5, 36.7], [2.5, 37.15], [1.95, 37.5]]}
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, ngon: 8, w: 3.9, z0: 37.5, z1: 37.8, skin: "@plaster",
+     color: cream}
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, ngon: 8, w: 2.9, z0: 37.8, z1: 40.6, skin: sf_lantern,
+     cap: {h: 0.2, o: 0.15, mat: plaster, color: cream}}
+  - {type: revolve, anchor: right, s: -6.1, d: 4.5, segments: 8, rot: 22.5, mat: lm_patina, color: patina,
+     clamp: false, dome: {r: 1.6, z0: 40.8, rise: 1.2, rings: 3}}
+  - {type: revolve, anchor: right, s: -6.1, d: 4.5, segments: 6, mat: roof_zinc, color: spire, clamp: false,
+     profile: [[0.45, 42.0], [0.0, 46.4]]}
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, w: 0.12, z0: 46.2, z1: 47.4, skin: "@metal", color: iron,
+     lite: false}
+  - {type: stage, anchor: right, s: -6.1, d: 4.5, w: 0.7, dep: 0.1, z0: 46.85, z1: 46.97, skin: "@metal",
+     color: iron, lite: false, collide: false}
+  # the lantern over the crossing: a dark base, a glazed octagon, a slate dome and its cross
+  - {type: stage, anchor: box, s: -15.3, d: 17.0, w: 5.0, z0: 15.5, z1: 20.0, skin: "@plaster", color: dark,
+     lid: false}
+  - {type: stage, anchor: box, s: -15.3, d: 17.0, ngon: 8, w: 4.6, z0: 20.0, z1: 23.6, skin: sf_lantern,
+     cap: {h: 0.25, o: 0.2, mat: plaster, color: cream}}
+  - {type: revolve, anchor: box, s: -15.3, d: 17.0, segments: 8, rot: 22.5, mat: lm_slate, color: slate,
+     clamp: false, dome: {r: 2.4, z0: 23.85, rise: 1.9, rings: 3}, lite: false}
+  - {type: stage, anchor: box, s: -15.3, d: 17.0, w: 0.12, z0: 25.6, z1: 27.0, skin: "@metal", color: iron,
+     lite: false, collide: false}

@@ -1,0 +1,14 @@
+name: Costanera Center Torre 3 (base)
+overture_id: 49eaae39-669e-44bc-b99b-8e63e597d88e
+area_m2: 2104
+match: [-33.4173974, -70.605611]
+bearing: 211
+floors: 9
+simplify: 1.0
+max_verts: 16
+colors: {wall: [0.86, 0.87, 0.88], roof: [0.50, 0.50, 0.51]}
+note: >-
+  The base of Torre 3 (the original project's hotel tower), standing at 9 levels, 50 m (OSM), clad as the podium.
+parts:
+  - {type: body, floors: 5, ground_h: 9.6, floor_h: 9.6, facades: all, cornice: 0.0, parapet: 1.6,
+     bands: {ground: mall_ground, upper: mall_upper, top: mall_blank}}

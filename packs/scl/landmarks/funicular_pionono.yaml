@@ -1,0 +1,19 @@
+name: Funicular de Santiago, Pio Nono station
+overture_id: c905a5c1-07fc-4164-b454-dd425923d66a
+area_m2: 99
+match: [-33.4301187, -70.6358659]
+bearing: 205            # Plaza Caupolican, the end of Pio Nono
+floors: 3
+simplify: 0.2
+max_verts: 10
+# The lower station of the Cerro San Cristobal funicular (1925; data/landmark_refs/d34_funicular: Mapillary frames
+# from Pio Nono, Commons photos): a small castle-like building in yellow render with white trims, a pointed-arch
+# doorway, small arched windows, battlements, a little square turret over the track side. ~11 m to the battlements,
+# turret ~15 m (three storeys against the door and the people).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.53, 0.50], yellow: [0.93, 0.80, 0.30], white: [0.94, 0.93, 0.90]}
+parts:
+  - {type: shell, skins: {all: {band: ld_funi_front}}, z1: 11.0}
+  - {type: crenels, anchor: box, s: 0, w: box, d: 0, dep: box, z: 11.0, h: 1.0, mw: 1.1, gap: 0.9, t: 0.4,
+     mat: plaster, color: yellow, clip: true, lite: false}
+  - {type: stage, anchor: box, s: 2.5, d: 6.5, w: 4.2, z0: 0, z1: 14.0, skins: {all: {band: ld_funi_front, u: [0.0, 0.3]}},
+     cap: {h: 0.5, o: 0.3, mat: plaster, color: white}}

@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_old_b bands sheet (tex_old): rowhouse_1900 upper floors and two more 1930-60 ground floors, in slot
+# order (slot 0 at the top). Layout rules: README.md in this folder. Drawn by packs/scl/code/bands/old_rowhouse.py and
+# old_modern.py; references and measurements: MAIN/out/tex_old/observations.md.
+
+kind: bands
+bands:
+  row_t_upper_b: {h_m: 3.8, w_m: 12.0, bays: 4, draw: "modest terrace upper floor: the rowhouse_1900 window with exterior louvred shutters closed or a wooden persiana part way down, a guard rail, AC units"}
+  row_t_upper_c: {h_m: 3.8, w_m: 12.0, bays: 4, draw: "modest terrace upper floor: a balcony on consoles in some bays (sometimes glazed in with aluminium), balconets in the others"}
+  row_m_upper_a: {h_m: 3.8, w_m: 12.0, bays: 4, draw: "eclectic mansion upper floor: pilaster strips, French windows in eared surrounds under a cartouche or hood, iron balconets"}
+  row_m_upper_b: {h_m: 3.8, w_m: 12.0, bays: 4, draw: "as row_m_upper_a with a balcony on consoles across some bays and louvred shutters closed in others"}
+  row_m_upper_c: {h_m: 3.8, w_m: 12.0, bays: 4, draw: "as row_m_upper_a with persianas part way down and split AC units on the piers"}
+  mod_shop_b:    {h_m: 4.5, w_m: 12.0, bays: 3, draw: "1950s commercial ground floor: granite-clad piers, wide shop glazing or shutters under a thin concrete marquee at 2.92 m, boxed blank signs 3.12-4.02 m"}
+  civ_ground:    {h_m: 4.5, w_m: 12.0, bays: 3, draw: "Barrio Civico ground floor: travertine-clad piers and lintel, wide openings with green or grey roller shutters, plate glass or a lobby door, granite base course"}
+  row_m_top:    {h_m: 3.8, w_m: 12.0, bays: 4, draw: "eclectic mansion top floor: shorter windows, frieze, a cornice on modillions and a balustraded parapet with dies over the bay lines"}

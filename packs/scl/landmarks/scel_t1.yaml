@@ -1,0 +1,29 @@
+# Terminal 1 Nacional (the older terminal, 2000s): a long glazed block with a round rotunda at each end.
+# Footprint: Overture 2026-10-21.0 (ODbL). Massing from the OSM tags and general knowledge; no photo pixels.
+# Boarding bridges: OSM aeroway=jet_bridge (ODbL). Written by tools/scel_landmarks.py.
+name: Terminal 1 Nacional
+overture_id: 4b154437-b2e8-470c-acb7-0645e02ed760
+area_m2: 36064
+match: [-33.3966643, -70.7938079]
+bearing: 180
+floors: 3
+simplify: 0.5
+max_verts: 48
+colors:
+  wall: [1.0, 1.0, 1.0]
+  roof: [0.96, 0.96, 0.97]
+  conc: [0.78, 0.78, 0.76]
+  dark: [0.3, 0.34, 0.38]
+parts:
+- {type: prism, z1: 12.0, mat: lm_mirror, color: wall}
+- {type: scel_roof, z: 12.0, amp: 3.5, axis: d, lanes: 1, n: 6, mat: lm_patina, color: roof, glass: lm_mirror, glass_color: wall}
+- type: scel_jets
+  lite: false
+  items:
+  - [66.5, 97.4, 49.3, 109.5]
+  - [138.3, 93.4, 105.6, 106.9]
+  - [140.9, 96.5, 141.1, 123.3]
+  - [212.7, 94.1, 200.4, 114.2]
+  - [214.3, 96.6, 223.0, 123.3]
+  - [290.3, 96.2, 272.2, 104.5]
+  - [365.2, 95.6, 339.6, 113.4]

@@ -1,0 +1,12 @@
+# The bne_urbiq_scl_lm_civic_c bands sheet: the ex Congreso's upper storey, the Teatro Municipal and the Iglesia de San
+# Agustin (packs/scl/code/bands/lm_civic.py). Near-white walls. Bays-1 bands are single faces. Layout rules: README.md.
+
+kind: bands
+bands:
+  cg_upper:   {h_m: 7.5, w_m: 10.0, bays: 2, draw: "ex Congreso upper storey: tall windows on balustered aprons under triangular and segmental pediments, fluted giant pilasters, entablature"}
+  te_arcade:  {h_m: 6.5, w_m: 18.5, bays: 5, draw: "Teatro Municipal ground arcade: round arches on piers, timber doors under fanlights deep inside, keystones, cornice"}
+  te_loggia:  {h_m: 9.5, w_m: 18.5, bays: 5, draw: "Teatro Municipal loggia back wall behind the Ionic columns: balustrade, tall glazed doors in the shade, frieze with festoons"}
+  te_pav:     {h_m: 16.0, w_m: 6.2, bays: 1, draw: "a Teatro end pavilion: open arch, balustered balcony, tall arched window, wreathed medallion, entablature"}
+  sa_portico: {h_m: 12.0, w_m: 15.0, bays: 1, draw: "San Agustin, the wall behind the portico: the main door in a rusticated arch, niches, oculi, frieze of roundels, blank tablet"}
+  sag_tower:  {h_m: 8.0, w_m: 7.0, bays: 1, draw: "a San Agustin bell stage face: deep arched opening with a bell behind a grille, engaged corner columns, entablature of rosettes"}
+  sag_side:    {h_m: 14.0, w_m: 8.0, bays: 2, draw: "San Agustin flanks: dark stone socle, coursed render, a tall round-headed window high in each bay, oculus, cornice"}

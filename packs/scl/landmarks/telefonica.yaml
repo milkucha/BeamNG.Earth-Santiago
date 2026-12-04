@@ -1,0 +1,46 @@
+name: Torre Telefonica
+overture_id: f3046704-1f49-480a-942c-695670cbcdc2
+area_m2: 6299
+match: [-33.4370676, -70.6324075]
+bearing: 338            # Av. Providencia
+floors: 34
+simplify: 0.8
+# The tower stands on the footprint's west lobe, set back 3.9 m from the podium's front: OSM building:parts
+# (w462866538 122 m, w462866536 143 m, w462866534 38 m ...: out/lm_mid/observations_telefonica.md), the Esri
+# aerial and the photos agree. s below is from the facade anchor (the podium front's middle), + is west.
+# The 'phone': a mirror-glass screen braced by a white steel X lattice (two diamonds across, four below the
+# recessed truss storey at ~72 m, two above), a silver aluminium 'body' at the west end rising to 122 m with a
+# green glass slot, the green 'antenna' fin to 143 m; the curved canopy over the screen.
+colors: {wall: [0.86, 0.87, 0.88], roof: [0.55, 0.56, 0.57], white: [1.0, 1.0, 1.0],
+         green: [0.45, 0.80, 0.72], alu: [0.92, 0.93, 0.95]}
+parts:
+  # the podium (eight to ten office floors of white aluminium and ribbon windows) and its low back wings
+  - {type: extrude, outline: [[-25.5, 0.0], [34.8, 0.0], [34.8, 37.6], [-34.7, 38.0], [-34.8, 23.2], [-25.5, 26.4]],
+     z1: 38.0, skins: {all: {band: tf_podium, fit: repeat, vrep: true}}}
+  - {type: extrude, outline: [[-34.8, 2.2], [-25.5, 6.9], [-25.5, 26.4], [-34.8, 23.2]], z1: 7.6,
+     skins: {all: {band: tf_podium, fit: repeat, vrep: true}}}
+  - {type: extrude, outline: [[34.8, 37.6], [68.1, 37.4], [68.1, 53.9], [-34.6, 53.9], [-34.7, 38.0]], z1: 11.4,
+     skins: {all: {band: tf_podium, fit: repeat, vrep: true}}}
+  - {type: extrude, outline: [[68.1, 37.4], [92.7, 37.5], [92.7, 54.0], [68.1, 53.9]], z1: 22.8,
+     skins: {all: {band: tf_podium, fit: repeat, vrep: true}}}
+  - {type: extrude, outline: [[-11.8, 15.4], [-3.1, 15.3], [-2.9, 23.9], [-11.6, 24.1]], z1: 42.0,
+     skins: {all: {tile: lm_alu, color: alu}}, lite: false}
+  # the screen: glass under the X lattice, the recessed truss storey, glass again, the canopy
+  - {type: extrude, outline: [[34.8, 3.9], [70.0, 3.9], [70.0, 33.2], [34.8, 33.2]], z1: 72.0,
+     skins: {front: {band: tf_glass, fit: repeat, vrep: true}, back: {band: tf_glass, fit: repeat, vrep: true},
+             all: {tile: lm_alu, color: alu}}}
+  - {type: extrude, outline: [[36.0, 5.1], [70.0, 5.1], [70.0, 32.0], [36.0, 32.0]], z0: 72.0, z1: 77.5,
+     skins: {front: {band: tf_truss, fit: repeat}, back: {band: tf_truss, fit: repeat},
+             all: {tile: lm_alu, color: alu}}}
+  - {type: extrude, outline: [[34.8, 3.9], [70.0, 3.9], [70.0, 33.2], [34.8, 33.2]], z0: 77.5, z1: 115.3,
+     skins: {front: {band: tf_glass, fit: repeat, vrep: true}, back: {band: tf_glass, fit: repeat, vrep: true},
+             all: {tile: lm_alu, color: alu}}}
+  - {type: extrude, outline: [[33.6, 1.6], [70.0, 1.6], [70.0, 33.2], [33.6, 33.2]], bow: {edge: 0, sag: 1.6, n: 6},
+     z0: 115.3, z1: 117.4, skins: {all: {tile: lm_alu, color: white}}}
+  # the silver body at the west end and the green antenna fin on it
+  - {type: extrude, outline: [[70.0, 3.9], [86.0, 3.9], [86.0, 33.2], [70.0, 33.2]], z1: 122.0,
+     skins: {all: {band: tf_body, vrep: true}}}
+  - {type: extrude, outline: [[74.0, 10.1], [86.0, 10.1], [86.0, 17.0], [74.0, 17.0]], z0: 122.0, z1: 136.0,
+     skins: {all: {tile: lm_mirror, color: green}}}
+  - {type: extrude, outline: [[79.5, 10.1], [86.0, 10.1], [86.0, 17.0], [79.5, 17.0]], z0: 136.0, z1: 143.0,
+     skins: {all: {tile: lm_mirror, color: green}}}

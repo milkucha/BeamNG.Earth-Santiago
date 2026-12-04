@@ -1,0 +1,18 @@
+name: Mall Plaza Alameda (Estación Central)
+overture_id: 23635ebe-e369-4610-8f40-27b2ee7b693f
+area_m2: 18320
+match: [-33.4530678, -70.6821144]
+bearing: 344
+floors: 3
+simplify: 1.0
+max_verts: 9
+# Mall Plaza Alameda (2008, on the Alameda by Estación Central): a beige box, a glazed entrance to the Alameda, a
+# department-store block. ~16 m (estimate). Comuna inside the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.9, 0.86, 0.78]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 16.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat}}}
+  - {type: stage, anchor: facade, s: 0.0, d: 8.0, w: 28.0, dep: 18.0, z1: 20.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 0.0, d: -4.0, dep: 3.0, w: 32.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 0.0, w: 20.0, z0: 16.75, z1: 19.25, skin: {band: ml_name_e, bay: 1, n: 1}}
+  - {type: stage, anchor: facade, s: 38.0, d: 14.0, w: 30.0, dep: 30.0, z1: 18.0, band_color: anchor, skins: {front: {band: ml_anchor, fit: repeat, color: anchor}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.4, o: 0.2, mat: metal, color: trim}}

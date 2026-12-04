@@ -1,0 +1,92 @@
+# Santiago's tree shapes (packs/scl/code/space_kit/trees.py, tools/build_trees.py). EZ-Tree (MIT, Daniel Greenheck) grows the
+# branch skeleton from `ez` (tools/ez_skeleton.mjs; skeletons kept in tools/tree_skeletons/); our code meshes it and
+# draws the bark and leaf cards (packs/scl/code/space_kit/tree_tex.py). Sizes in the skeleton are scaled to `height` (m).
+# lods: triangle caps [near, mid, far] (stock large oak: ~5200 / 3700 / 2400 + an engine imposter beyond).
+species:
+  plane:                      # Platanus x hispanica: tall clear trunk, broad ovate crown of big palmate leaves
+    bark: bark_plane
+    leaf: leaf_plane
+    lods: [3400, 1500, 420]
+    clear_m: 5.0              # no leaf cards lower than this (street planes are limbed up high)
+    limb: 1.5                 # heavy limbs: radius of the level 1-2 branches over EZ-Tree's
+    spread: 1.15              # crown broader than EZ-Tree grows it
+    fork: 0.32                # no limb forks below this fraction of the height: a long clear trunk
+    squash: 0.8               # crown height over the clear trunk, as a fraction of EZ-Tree's
+    irregular: 0.35           # bays and bulges in the crown outline (0 = a ball)
+    card: 4.2                 # card size over EZ-Tree's leaf size
+    girth: 1.0
+    ez:
+      branch:
+        levels: 3
+        angle: {1: 52, 2: 50, 3: 55}
+        children: {0: 6, 1: 6, 2: 4}
+        gnarliness: {0: 0.04, 1: 0.12, 2: 0.18, 3: 0.05}
+        length: {0: 32, 1: 17, 2: 12, 3: 4}
+        radius: {0: 1.1, 1: 0.6, 2: 0.6, 3: 0.7}
+        sections: {0: 10, 1: 8, 2: 6, 3: 3}
+        segments: {0: 8, 1: 6, 2: 4, 3: 3}
+        start: {1: 0.7, 2: 0.2, 3: 0.3}
+        taper: {0: 0.5, 1: 0.6, 2: 0.7, 3: 0.7}
+        force: {strength: 0.006}
+      leaves: {count: 3, size: 2.0, sizeVariance: 0.3, angle: 40}
+  jacaranda:                  # Jacaranda mimosifolia: short crooked trunk, wide light umbrella of feathery fronds
+    bark: bark_jacaranda
+    leaf: bloom_jacaranda
+    leaf_green: leaf_jacaranda
+    lods: [3000, 1300, 380]
+    clear_m: 3.2
+    card: 3.8
+    girth: 0.6
+    ez:
+      branch:
+        levels: 3
+        angle: {1: 55, 2: 55, 3: 60}
+        children: {0: 5, 1: 5, 2: 4}
+        gnarliness: {0: 0.14, 1: 0.2, 2: 0.2, 3: 0.06}
+        length: {0: 18, 1: 24, 2: 14, 3: 4}
+        radius: {0: 1.0, 1: 0.6, 2: 0.6, 3: 0.7}
+        sections: {0: 8, 1: 8, 2: 6, 3: 3}
+        segments: {0: 8, 1: 6, 2: 4, 3: 3}
+        start: {1: 0.55, 2: 0.25, 3: 0.3}
+        taper: {0: 0.45, 1: 0.6, 2: 0.7, 3: 0.7}
+        force: {strength: 0.002}
+      leaves: {count: 4, size: 1.6, sizeVariance: 0.3, angle: 50}
+  street:                     # the small street trees (box elder, falsa acacia, flowering plum, ligustrum, melia):
+    bark: bark_street         # short trunk, round head of small leaves; 'skeleton' reuses an EZ-Tree skeleton
+    leaf: leaf_street
+    lods: [2200, 1000, 300]
+    clear_m: 2.2
+    card: 2.6
+    girth: 0.45
+    spread: 1.05
+    irregular: 0.25
+    ez: {}
+  native:                     # quillay (Quillaja saponaria) / peumo / litre / espino: low, dense evergreen dome
+    bark: bark_native
+    leaf: leaf_native
+    lods: [2200, 1000, 300]
+    clear_m: 1.0
+    card: 2.4
+    girth: 0.5
+    spread: 1.1
+    squash: 0.8
+    irregular: 0.3
+    ez: {}
+variants:                     # name: species, height m (the catalog picks the nearest to a tree's), seed; optional
+  scl_tree_plane_a: {species: plane, height: 12, seed: 11, girth: 0.8, clear_m: 3.8, lean: 3, irregular: 0.25}   # young
+  scl_tree_plane_b: {species: plane, height: 16, seed: 23, lean: 5, spread: 1.25}
+  scl_tree_plane_c: {species: plane, height: 21, seed: 35, girth: 1.15, lean: 7, spread: 1.35, irregular: 0.45}   # old, broad
+  scl_tree_plane_d: {species: plane, height: 26, seed: 47, girth: 1.2, lean: 11, lopsided: 0.7, spread: 1.3, irregular: 0.5}
+  scl_tree_plane_e: {species: plane, height: 9, seed: 59, pollard: true, card: 2.4, clear_m: 4.4, fork: 0, squash: 1, lean: 4, spread: 1.0,
+                     irregular: 0, limb: 1.0}                  # pollarded street tree: cut-back head, knobby limbs
+  scl_tree_jacaranda_a: {species: jacaranda, height: 8, seed: 12, lean: 6}
+  scl_tree_jacaranda_b: {species: jacaranda, height: 10, seed: 24, lean: 15}
+  scl_tree_jacaranda_c: {species: jacaranda, height: 12, seed: 36, girth: 0.7, lean: 9}
+  scl_tree_jacaranda_d: {species: jacaranda, height: 13.5, seed: 48, lean: 20, lopsided: 0.6, green: true}   # not in bloom
+  scl_tree_street_a: {species: street, height: 6, seed: 61, skeleton: scl_tree_jacaranda_a, lean: 3}
+  scl_tree_street_b: {species: street, height: 7.5, seed: 62, skeleton: scl_tree_plane_a, leaf: leaf_plum, lean: 2, spread: 0.9}   # purple-leaf plum
+  scl_tree_street_c: {species: street, height: 9, seed: 63, skeleton: scl_tree_jacaranda_c, lean: 5, spread: 0.7}
+  scl_tree_street_d: {species: street, height: 10.5, seed: 64, skeleton: scl_tree_plane_b, girth: 0.55, lean: 4}
+  scl_tree_native_a: {species: native, height: 4.5, seed: 71, skeleton: scl_tree_jacaranda_b, lean: 12, spread: 0.85, squash: 0.6}   # espino-like
+  scl_tree_native_b: {species: native, height: 7, seed: 72, skeleton: scl_tree_jacaranda_d, lean: 6, spread: 0.75}
+  scl_tree_native_c: {species: native, height: 9.5, seed: 73, skeleton: scl_tree_plane_c, girth: 0.65, lean: 5}

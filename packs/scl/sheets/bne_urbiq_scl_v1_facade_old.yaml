@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_v1_facade_old bands sheet: bne_urbiq_scl_facade_old as it was drawn before the photo-referenced passes of 2026-11-27
+# (layout v1, drawn by packs/scl/code/bands/v1_facades.py), for the BNE_URBIQ_TEX=v1 A/B setup (urbiq/switches.py).
+# Same slots, sizes and bays as bne_urbiq_scl_facade_old.yaml; band names prefixed v1_.
+
+kind: bands
+bands:
+  v1_colonial_window: {h_m: 4.5, w_m: 12.0, bays: 4, draw: "one-storey adobe house: tall narrow window with wooden shutters and a wrought-iron grille, thick plaster wall, darker plinth (zocalo) 0.8 m, simple moulded cornice under the eave"}
+  v1_colonial_door: {h_m: 4.5, w_m: 12.0, bays: 4, draw: "as colonial_window but every second bay is a tall panelled wooden double door with a fanlight"}
+  v1_neo_ground:    {h_m: 4.5, w_m: 12.0, bays: 3, draw: "neoclassical ground floor: rusticated (banded) stucco, arched openings with dark timber doors or shop windows, stone plinth"}
+  v1_neo_upper:     {h_m: 4.0, w_m: 12.0, bays: 3, draw: "neoclassical piano nobile: tall French window with moulded surround and pediment, shallow balcony with iron railing, pilasters between bays"}
+  v1_neo_top:       {h_m: 4.0, w_m: 12.0, bays: 3, draw: "neoclassical top floor: shorter window with moulded surround, frieze and heavy cornice with dentils at the top"}
+  v1_rowhouse_1900: {h_m: 3.8, w_m: 12.0, bays: 4, draw: "early 1900s continuous-facade house upper floor: sash window with plaster surround, small iron balconet, string course"}
+  v1_rowhouse_ground: {h_m: 4.0, w_m: 12.0, bays: 4, draw: "its ground floor: alternating door with transom and window with iron grille, plinth"}

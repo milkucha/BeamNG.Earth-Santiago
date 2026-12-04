@@ -1,0 +1,20 @@
+# The data's generic names (kit.json groups, paving.json materials) -> the kit's and the paving sheet's own
+# (adapter/space.py). A group with a list takes one of them by a hash of the item's id; a name not listed is used as
+# it is. Groups: packs/scl/space_kit/kit.yaml (agent 3) and trees.lua's stock ones; materials: tiles_paving.yaml.
+groups:
+  scl_fountain: [scl_fountain_round_s, scl_fountain_round_l, scl_fountain_octagon_s, scl_fountain_octagon_l]
+  scl_monument: [scl_monument_standing, scl_obelisk, scl_monument_equestrian]
+  scl_statue: [scl_monument_standing, scl_monument_equestrian]
+  bench: [scl_bench_park, scl_bench_park, scl_bench_stone]
+  streetlight: [scl_lamp_farol]
+# One mapped item takes a named piece instead of the hashed pick of its group (adapter/space.py `_resolve`): the OSM
+# id (kit.json's last column) -> one of the kit's groups.
+items:
+  n4785305669: scl_monument_equestrian    # Pedro de Valdivia, equestrian bronze by Pérez Comendador (1963), Plaza de Armas
+  n7935581567: scl_monument_standing      # Monumento a la Libertad Americana (a standing marble figure, 1836 / 1974): the hash gave a horse
+  n7935646895: scl_monument_standing      # "A los pueblos indígenas" (a Mapuche figure): the hash gave an obelisk
+  n10882467335: scl_monument_standing     # cardinal José María Caro, on foot
+  n10882467336: scl_monument_standing     # cardinal Raúl Silva Henríquez, on foot
+materials:
+  bne_urbiq_scl_paving_granite: bne_urbiq_scl_paving_adoquin
+  bne_urbiq_scl_paving_baldosa: bne_urbiq_scl_paving_paseo    # pedestrian streets: the Paseos' large slabs, not sidewalk tile

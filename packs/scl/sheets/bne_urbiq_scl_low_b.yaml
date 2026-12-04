@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_low_b bands sheet: upper floors of old Providencia, Las Condes houses, and the shed walls.
+# Slot order = list order. Layout rules: README.md. References: out/tex_low/observations.md.
+
+kind: bands
+bands:
+  hp_upper_a:           {h_m: 2.8, w_m: 12.0, bays: 3, draw: "1930-40s house upper floor: tall windows with plaster surrounds, exterior roller blinds or timber shutters, an iron balconet in some bays, AC units"}
+  hp_upper_b:           {h_m: 2.8, w_m: 12.0, bays: 3, draw: "1930-50s 'georgian' house upper floor: multipane casements with louvred shutters, a sill course, some bays with a small window"}
+  hx_side:              {h_m: 2.8, w_m: 12.0, bays: 3, draw: "side wall of the bigger houses: white render, one small window with surround, a downpipe, AC unit in some bays"}
+  hl_ground_corridor:   {h_m: 2.8, w_m: 12.0, bays: 3, draw: "Las Condes 'estilo chileno' house: a shaded corridor under the eave on timber posts, windows and a door behind it, brick base"}
+  hl_ground_modern:     {h_m: 2.8, w_m: 12.0, bays: 3, draw: "Las Condes 1970-90s house ground floor: brick panels and white render, a wide timber-framed window, an entrance with a glazed side light, a garage door"}
+  hl_upper_a:           {h_m: 2.8, w_m: 12.0, bays: 3, draw: "Las Condes upper floor: wide timber or white-framed windows, brick or render panels, a timber balcony in some bays, no rejas"}
+  gl_upper:             {h_m: 6.0, w_m: 12.0, bays: 2, draw: "shed or big-box wall without doors: ribbed metal sheet over a block plinth, a band of translucent sheets, a vent, rust and dirt streaks"}
+  gl_shed_b:            {h_m: 6.0, w_m: 12.0, bays: 2, draw: "metal shed front: a big sliding sheet door, a personnel door and an office window with rejas in a block plinth wall, blank sign panel at 4.6-5.5 m"}

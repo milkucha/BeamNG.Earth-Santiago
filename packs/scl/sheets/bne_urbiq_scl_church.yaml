@@ -1,0 +1,15 @@
+# The bne_urbiq_scl_church bands sheet: parish churches, bands in slot order (slot 0 at the top). Layout rules:
+# README.md in this folder. Drawn by packs/scl/code/bands/church.py. One band is the whole wall (ground to eave), so
+# the archetype's ground_h and floor_h equal h_m; a front band alternates a portal bay and a blind bay, a side band
+# is the nave wall (buttresses between bays, windows high up).
+
+kind: bands
+bands:
+  church_col_front:   {h_m: 9.5, w_m: 20.0, bays: 4, draw: "colonial / neoclassical church front, plain render: pilasters on the bay lines, a portal with a panelled double door, pediment and choir window over it, a niche or small window in the blind bay, plain cornice"}
+  church_col_side:    {h_m: 9.5, w_m: 20.0, bays: 4, draw: "colonial church nave wall in adobe render: sloped buttresses on the bay lines, small barred windows high up, peeling render, cornice"}
+  church_neo_front:   {h_m: 9.5, w_m: 20.0, bays: 4, draw: "late-19th-c. neo-Gothic stucco front: stepped buttresses, a pointed portal with archivolts and a tympanum, a rose window over it, blind lancet arcade in the other bay"}
+  church_neo_side:    {h_m: 9.5, w_m: 20.0, bays: 4, draw: "neo-Gothic stucco nave wall: stepped buttresses, a tall pointed lancet with stained glass between them, string course and corbel table"}
+  church_brick_front: {h_m: 9.5, w_m: 20.0, bays: 4, draw: "neo-Gothic / neo-Romanesque red-brick front with stone dressings: buttresses, round or pointed portal, rose window, blind arcade"}
+  church_brick_side:  {h_m: 9.5, w_m: 20.0, bays: 4, draw: "red-brick nave wall with stone plinth and string course: buttresses, tall round-headed or pointed windows"}
+  church_mod_front:   {h_m: 9.5, w_m: 20.0, bays: 4, draw: "mid-20th-c. concrete front: a cantilevered canopy over glazed doors, a cross in relief, tall slit windows in the blind bay"}
+  church_mod_side:    {h_m: 9.5, w_m: 20.0, bays: 4, draw: "board-marked concrete nave wall: deep fins on the bay lines, three tall slit windows of coloured glass between them"}

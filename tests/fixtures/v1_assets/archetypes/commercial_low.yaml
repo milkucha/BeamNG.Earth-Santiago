@@ -1,0 +1,23 @@
+# Street commerce, one-two storeys. Fields and families: README.md in this folder.
+
+label: "Street commerce, one-two storeys"
+floors: [1, 2]
+floor_h: 3.0
+ground_h: 4.0
+families:
+  - name: default
+    weight: 1.0
+    ground: [shop_low]
+    upper: [shop_upper]
+    top: null
+    side: null
+roof: [[flat, 0.8], [gabled, 0.2]]
+pitch: 10
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.50, 0.50, 0.50]]], [bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.90, 0.88, 0.82], [0.92, 0.82, 0.56], [0.84, 0.64, 0.52], [0.72, 0.80, 0.84], [0.80, 0.80, 0.78]]
+cornice: 0.0
+parapet: 0.8
+balcony: 0.0
+setback_top: 0.0
+continuous: true

@@ -1,0 +1,12 @@
+# The bne_urbiq_scl_lm_east_b bands sheet (task lm_east): the Iglesia de Los Dominicos, its convent and the Pueblito. Bands
+# in slot order (slot 0 at the top). Drawn by packs/scl/code/bands/lm_east_b.py. Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  dom_front:     {h_m: 12.0, w_m: 8.6, bays: 1, draw: "the church's west front between the towers: timber double door in a stone-grey moulded frame, small barred window over it, moulded cornice"}
+  dom_tower_low: {h_m: 13.0, w_m: 5.8, bays: 1, draw: "a tower's lower shaft: whitewash, a small deep window high up, a cornice"}
+  dom_tower:     {h_m: 6.0, w_m: 5.0, bays: 1, draw: "a tower's upper stage: framed window with dark timber panes, deep crowning cornice"}
+  dom_wall:      {h_m: 8.0, w_m: 10.0, bays: 2, draw: "nave / convent long wall: thick whitewash, small deep barred window high up in some bays, plinth, eaves shadow"}
+  dom_convent:   {h_m: 4.5, w_m: 9.0, bays: 3, draw: "a convent wing: timber doors and barred windows in white walls under the tile eaves"}
+  dom_corredor:  {h_m: 3.6, w_m: 9.0, bays: 3, draw: "a corredor: the wall in the veranda's shade, dark timber posts, low balustrade"}
+  dom_pueblito:  {h_m: 3.6, w_m: 9.0, bays: 3, draw: "Pueblito Los Dominicos' adobe workshops: open timber shop doors with wares inside, closed doors"}

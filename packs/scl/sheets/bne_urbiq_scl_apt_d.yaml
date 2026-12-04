@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_apt_d bands sheet (office towers: curtain-wall floors, lobby, crown): bands in slot order (slot 0 at
+# the top). Drawn by packs/scl/code/bands/apt_glass.py; what they are drawn from: out/tex_apt/observations.md. Layout
+# rules: README.md in this folder. Band names are the contract.
+
+kind: bands
+bands:
+  apt_cw_blue_a:   {h_m: 3.6, w_m: 12.0, bays: 8, draw: "teal-blue mirror curtain wall (El Golf 2000s): 1.5 m modules, a shadow-box spandrel 0.9 m in the same glass, thin silver mullions; sky and the towers opposite reflected pane by pane; blinds at hashed heights"}
+  apt_cw_blue_b:   {h_m: 3.6, w_m: 12.0, bays: 8, draw: "apt_cw_blue_a variant: most blinds down, an opened vent"}
+  apt_cw_band_a:   {h_m: 3.6, w_m: 12.0, bays: 8, draw: "dark grey glass ribbons between white aluminium spandrel bands 1.15 m, deep vertical fins every 1.5 m (2000-2010s offices and hotels)"}
+  apt_cw_band_b:   {h_m: 3.6, w_m: 12.0, bays: 8, draw: "apt_cw_band_a variant: lit offices, fewer blinds"}
+  apt_cw_stone_a:  {h_m: 3.6, w_m: 12.0, bays: 8, draw: "1990s Providencia office tower: bronze reflective windows between stone-clad spandrels, a stone pier every 3 m"}
+  apt_cw_stone_b:  {h_m: 3.6, w_m: 12.0, bays: 8, draw: "apt_cw_stone_a variant: most blinds down, an opened vent"}
+  apt_glass_lobby: {h_m: 5.0, w_m: 12.0, bays: 4, draw: "office tower lobby: double-height structural glazing behind granite-clad columns, the lit lobby behind, a revolving door under a glass canopy, a dark podium band over it"}
+  apt_glass_crown: {h_m: 3.6, w_m: 12.0, bays: 4, draw: "office tower top floor: plant room behind aluminium louvres in the curtain-wall grid, a recessed band and the parapet's metal coping"}

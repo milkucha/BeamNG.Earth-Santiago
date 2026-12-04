@@ -1,0 +1,24 @@
+# Street-front walls (urbiq/frontwall.py). Per archetype, per family ("*" = any family): the share of buildings that
+# have a front wall at all, and the wall style, a mix {band of bne_urbiq_scl_low_d or bne_urbiq_scl_rejas: weight}. A building of
+# an archetype not listed here has none. Buildings of more than `max_floors` floors have none either.
+# pw_gates / pw_reja_gates are not styles: they are the gates that pw_brick_hedge and the rejas get.
+# Rejas (pw_reja_*) are see-through iron fronts, the commonest front of the 1940-1990 houses of Providencia,
+# Ñuñoa, La Reina and Macul; the newer east-side houses (las_condes) go behind solid security walls.
+max_floors: 3
+sidewalk_m: 2.5         # m from the road's edge to the lot line: the wall stands there
+min_setback_m: 1.0      # m between the facade and the wall at least (a smaller gap: no wall)
+max_setback_m: 15.0     # ... and at most
+height_m: 2.2           # the bands' own height
+styles:
+  suburban_house:
+    west_fachada: {share: 0.15, mix: {pw_solid: 0.4, pw_reja_low: 0.25, pw_security: 0.15, pw_wood: 0.1, pw_reja_full: 0.1}}
+    west_villa:   {share: 0.7,  mix: {pw_reja_low: 0.3, pw_reja_mixed: 0.15, pw_solid: 0.2, pw_reja_full: 0.1, pw_brick_hedge: 0.1, pw_security: 0.1, pw_wood: 0.05}}
+    providencia:  {share: 0.8,  mix: {pw_reja_low: 0.3, pw_reja_mixed: 0.2, pw_reja_full: 0.1, pw_reja_top: 0.05, pw_brick_hedge: 0.15, pw_security: 0.1, pw_solid: 0.05, pw_wood: 0.05}}
+    las_condes:   {share: 0.85, mix: {pw_security: 0.4, pw_solid: 0.25, pw_reja_top: 0.1, pw_reja_mixed: 0.1, pw_reja_low: 0.05, pw_brick_hedge: 0.05, pw_wood: 0.05}}
+    "*":          {share: 0.7,  mix: {pw_reja_low: 0.3, pw_reja_mixed: 0.15, pw_reja_full: 0.1, pw_solid: 0.2, pw_brick_hedge: 0.15, pw_security: 0.05, pw_wood: 0.05}}
+  rowhouse_1900:
+    "*": {share: 0.4, mix: {pw_brick_hedge: 0.35, pw_reja_mixed: 0.3, pw_reja_low: 0.2, pw_solid: 0.15}}
+  neoclassic:
+    "*": {share: 0.4, mix: {pw_reja_mixed: 0.4, pw_brick_hedge: 0.35, pw_reja_top: 0.1, pw_solid: 0.15}}
+  colonial_row:
+    "*": {share: 0.15, mix: {pw_solid: 0.6, pw_wood: 0.2, pw_reja_low: 0.2}}

@@ -1,0 +1,17 @@
+name: Teatro Oriente
+overture_id: 650e8160-ee45-471c-8841-a383eea0af01
+area_m2: 1136
+match: [-33.4226269, -70.6129972]
+bearing: 225            # Av. Pedro de Valdivia, the curved front
+floors: 4
+simplify: 0.5
+max_verts: 16
+# Teatro Oriente (1935, art deco; data/landmark_refs/44_teatro_oriente): a gently curved front of stone-coloured
+# render, a dark plinth of doors and showcases under a deep dark marquee, three storeys of tall windows with iron
+# grilles between fluted strip pilasters, a stepped cornice, ~17 m; the hall and the stage house behind are plain and
+# a little higher. The red "TEATRO ORIENTE" letters on the roof are left out (no text).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.52, 0.50, 0.47], stone: [0.80, 0.76, 0.67], marquee: [0.16, 0.15, 0.15]}
+parts:
+  - {type: shell, z1: 17.0, skins: {front: {band: to_front, fit: repeat}, other: {band: to_side, fit: repeat}}}
+  - {type: c_canopy, side: front, min_dot: 0.5, z0: 4.3, z1: 4.9, out: 2.4, mat: metal, color: marquee}
+  - {type: box, anchor: box, s: 0, d: 62%, w: 60%, dep: 30%, z0: 17.0, z1: 21.0, mat: plaster, color: stone}

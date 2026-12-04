@@ -1,0 +1,15 @@
+name: Costanera Center Torre 1 (base)
+overture_id: 010058af-596f-4d94-b509-105598c0b711
+area_m2: 2713
+match: [-33.4177457, -70.6074719]
+bearing: 211
+floors: 9
+simplify: 1.0
+max_verts: 16
+colors: {wall: [0.86, 0.87, 0.88], roof: [0.50, 0.50, 0.51]}
+note: >-
+  The base of Torre 1, never built higher (Cencosud was again seeking permits for Torres 1 and 3 in 2026): 9 levels,
+  45 m (OSM), clad as the podium it belongs to.
+parts:
+  - {type: body, floors: 5, ground_h: 8.6, floor_h: 8.6, facades: all, cornice: 0.0, parapet: 0.6,
+     bands: {ground: mall_ground, upper: mall_upper, top: mall_blank}}

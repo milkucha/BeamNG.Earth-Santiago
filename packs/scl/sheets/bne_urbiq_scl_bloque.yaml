@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_bloque bands sheet: social-housing walk-up blocks (1960s-90s) of Puente Alto, La Florida, Penalolen, Lo
+# Prado, Macul. Layout rules: README.md in this folder. Drawn by packs/scl/code/bands/nw_bloque.py. Every band is 8 bays
+# of 3 m (a window bay and a loggia bay alternating); references: data/reference/bloque_social/ (look only).
+
+kind: bands
+bands:
+  blq_g_paint:  {h_m: 2.6, w_m: 24.0, bays: 8, draw: "ground floor of a painted block: barred windows, a fenced or sheet-screened front yard per flat, the stair's steel door under a small canopy, mailboxes, scuffed and patched to 1 m, tags"}
+  blq_g_brick:  {h_m: 2.6, w_m: 24.0, bays: 8, draw: "blq_g_paint over exposed brick between painted slab edges"}
+  blq_a:        {h_m: 2.6, w_m: 24.0, bays: 8, draw: "upper floor of a painted block: window and small window, loggia with a solid parapet and washing, occasional dish; few additions"}
+  blq_b:        {h_m: 2.6, w_m: 24.0, bays: 8, draw: "blq_a variant: many welded steel cages over the loggias, barred windows"}
+  blq_c:        {h_m: 2.6, w_m: 24.0, bays: 8, draw: "blq_a variant: loggias closed in with corrugated sheet, a window or polycarbonate, AC units"}
+  blq_brick_a:  {h_m: 2.6, w_m: 24.0, bays: 8, draw: "upper floor of a 1980s brick block: red brick between painted concrete beams, the same window / loggia layout, few additions"}
+  blq_brick_b:  {h_m: 2.6, w_m: 24.0, bays: 8, draw: "blq_brick_a variant: cages and closed-in loggias"}
+  blq_gable:    {h_m: 2.6, w_m: 24.0, bays: 8, draw: "end wall: blank painted concrete, the stair's tall slit window behind a vent-block screen every second bay, a bathroom window, long rain streaks, tags"}

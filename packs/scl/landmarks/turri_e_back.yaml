@@ -1,0 +1,12 @@
+name: Edificios Turri, Plaza Italia (east block, rear half)
+overture_id: fe749b06-6a61-4746-95ca-00d4a76b7d21
+area_m2: 785
+match: [-33.4378275, -70.6337677]
+bearing: 340
+floors: 10
+simplify: 0.8
+max_verts: 24
+# The rear half of the east Turri block (turri_e): the map draws the block as two outlines. Same storeys, 31.5 m.
+colors: {wall: [0.95, 0.93, 0.88], roof: [0.55, 0.54, 0.52]}
+parts:
+  - {type: shell, z1: 31.5, roof_mat: roof_flat, skins: {all: {band: lx_turri_upper, fit: repeat, vrep: true}}}

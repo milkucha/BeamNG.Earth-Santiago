@@ -1,0 +1,25 @@
+name: Edificio Comercial Edwards
+overture_id: 2c847079-2a51-49d8-8c67-19744f33ea55     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 364
+match: [-33.4384647, -70.649514]     # the mean of its outer ring's vertices
+bearing: 352            # its Merced front; the canted corner on Merced and Paseo Estado (south-east of the plaza)
+floors: 3
+simplify: 0.3
+max_verts: 10
+# Eugène Joannon's cast-iron building, prefabricated in France in 1892 (Wikipedia; Monumento Histórico 1972). Three
+# storeys in a painted grey iron frame with cast columns: a shop storey with X-braced transoms (ed_ground, 4.4 m), a
+# principal storey of round-headed windows over scrolled balconettes (ed_mid, 4.4 m), a top storey of barred windows
+# between cream tile panels with a blue border (ed_top, 3.8 m); a slate roof and, over the canted corner, a high
+# slate dome with a tall glazed dormer (top about 20 m). Heights from the 2019-20 corner photos (refs
+# 50_plaza_de_armas) scaled on the pedestrians, +-1.5 m. Unsure: the dome's size and the slate colour.
+colors: {wall: [0.66, 0.66, 0.66], trim: [0.86, 0.86, 0.84], roof: [0.45, 0.45, 0.45], slate: [0.30, 0.32, 0.37],
+         glass: [0.25, 0.30, 0.34]}
+parts:
+  - {type: w_walls, storeys: [4.4, 4.4, 3.8], faces: {all: [ed_ground, ed_mid, ed_top]}, plain: plaster,
+     min_edge: 3.0, roof_mat: roof_flat, roof_color: roof}
+  - {type: prism, inset: 0.5, z0: 12.6, z1: 15.6, top_inset: 2.4, mat: lm_slate, color: slate, roof_mat: lm_slate,
+     roof_color: slate}
+  - {type: revolve, anchor: left, s: 3.6, d: 3.8, clamp: false, segments: 12, mat: lm_slate, color: slate,
+     profile: [[3.9, 12.6], [4.1, 14.0], [3.5, 16.0], [2.3, 17.6], [1.2, 18.4]]}
+  - {type: box, anchor: left, s: 3.6, w: 1.8, d: 2.9, dep: 1.8, z0: 17.4, z1: 20.0, mat: glass, color: glass,
+     lite: false}

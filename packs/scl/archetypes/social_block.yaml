@@ -1,0 +1,39 @@
+# Social housing walk-up block. Fields and families: README.md in this folder. Families drawn from street photos:
+# out/tex_apt/observations.md (Estacion Central, Lo Prado, Villa Portales, Villa Olimpica).
+
+label: "Social housing walk-up block"
+floors: [3, 5]
+floor_h: 2.6
+ground_h: 2.6
+families:
+  # painted render, small windows, loggias the owners close in; plain gables
+  - name: render
+    weight: 0.35
+    ground: [apt_social_ground, apt_social_shop]
+    upper: [social_block, apt_social_b, apt_social_c]
+    top: null
+    side: null
+  # the same block with a painted supergraphic on its gables
+  - name: render_mural
+    weight: 0.25
+    ground: [apt_social_ground, apt_social_shop]
+    upper: [social_block, apt_social_b, apt_social_c]
+    top: null
+    side: [apt_mural]
+  # 1960s: painted concrete slab bands over brick infill, railed balconies
+  - name: portales
+    weight: 0.40
+    ground: [apt_social_ground]
+    upper: [apt_portales_a, apt_portales_b]
+    top: null
+    side: null
+roof: [[gabled, 0.7], [flat, 0.3]]
+pitch: 12
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.58, 0.40, 0.34]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.92, 0.84, 0.62], [0.88, 0.66, 0.54], [0.70, 0.82, 0.78], [0.92, 0.90, 0.84], [0.76, 0.80, 0.88], [0.88, 0.76, 0.64]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

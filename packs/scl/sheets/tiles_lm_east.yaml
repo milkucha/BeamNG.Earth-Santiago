@@ -1,0 +1,32 @@
+# Tile materials of the eastern landmarks (task lm_east): 1024 x 1024 px, repeating both ways; `m` is the metres one
+# repeat covers (u, v). Drawn by packs/scl/code/bands/lm_east_tiles.py. Glass and metal in their own colours (the
+# landmark's tint is near white); see README.md in this folder.
+
+tiles:
+  bne_urbiq_scl_lm_costanera_glass:
+    m: [4.5, 4.1]
+    draw: "Gran Torre Costanera's curtain wall: blue-grey reflective glass in 1.5 m units, one 4.1 m storey a repeat with a slim transom 1.3 m up, unit-to-unit tone shifts, thin silver mullions"
+  bne_urbiq_scl_lm_costanera_notch:
+    m: [3.0, 4.1]
+    draw: "the tower's notched corners: darker recessed glass in 1.5 m units, deep shadowed mullions, a grey louvre band at the storey line"
+  bne_urbiq_scl_lm_crown:
+    m: [4.5, 4.1]
+    draw: "the crown's open glass: pale sky-grey panes with the steel lattice seen through them (verticals and X bracing)"
+  bne_urbiq_scl_lm_titanium_glass:
+    m: [4.8, 3.5]
+    draw: "Titanium La Portada's curved flank: bright blue reflective glass, a dark spandrel line at every 3.5 m storey, slim mullions every 1.2 m"
+  bne_urbiq_scl_lm_titanium_end:
+    m: [6.0, 3.5]
+    draw: "Titanium's narrow ends: a white concrete frame with deep white horizontal sunshade blades at each storey over recessed blue glass"
+  bne_urbiq_scl_lm_mall_panel:
+    m: [6.0, 3.0]
+    draw: "Costanera Center's podium: light grey aluminium / stone cladding panels 1.5 x 1.5 m with dark open joints, faint streaks"
+  bne_urbiq_scl_lm_lattice:
+    m: [3.0, 6.0]
+    draw: "a lattice telecom mast's face: near-white steel members (two legs, horizontals, X bracing) over a hazy sky-grey; the tint paints the red and white bands"
+  bne_urbiq_scl_lm_copper:
+    m: [1.5, 1.5]
+    draw: "oxidised copper sheet: verdigris green standing seams, darker streaks"
+  bne_urbiq_scl_lm_t4_facade:
+    m: [7.2, 3.4]
+    draw: "Costanera Center's Torre 4 (AC hotel): light grey metal spandrel panels and piers every 3.6 m, a blue glass band each 3.4 m storey"

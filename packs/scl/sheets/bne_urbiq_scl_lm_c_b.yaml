@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_c_b bands sheet (task landmarks_c): CEPAL, the Claro Arena, the Club Hipico stands, Teatro Oriente,
+# in their own colours (tint white). Drawn by packs/scl/code/bands/lm_c.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  cp_ring:    {h_m: 12.0, w_m: 7.2, bays: 2, draw: "CEPAL's ring: shaded open ground floor on round pilotis, two storeys behind a concrete brise-soleil of fins and ledges"}
+  ca_facade:  {h_m: 20.0, w_m: 12.0, bays: 4, draw: "the Claro Arena's skin: white vertical slats over dark stair halls, a dark plinth with gates"}
+  ca_fascia:  {h_m: 3.0, w_m: 12.0, bays: 2, draw: "the stadium roof's black fascia with a light line"}
+  hp_palace:  {h_m: 16.0, w_m: 8.0, bays: 2, draw: "the Club Hipico stands' walls: cream render, three tiers of arched loggias with balustrades, cornices"}
+  hp_tower:   {h_m: 9.0, w_m: 6.0, bays: 1, draw: "a stand tower's upper stage: paired arched openings, corner pilasters, cornice and balustrade"}
+  hp_front:   {h_m: 6.0, w_m: 8.0, bays: 2, draw: "the stands' track side over the terraces: boxes behind slim columns and railings"}
+  to_front:   {h_m: 17.0, w_m: 4.2, bays: 1, draw: "Teatro Oriente's curved front bay: dark plinth of doors, three tall grilled windows between fluted strips, stepped cornice"}
+  to_side:    {h_m: 17.0, w_m: 6.0, bays: 2, draw: "its side and back walls: plain render, a few barred windows, patches"}

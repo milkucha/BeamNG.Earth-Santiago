@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_ml_b bands sheet (task malls): each mall's own name as plain stroke lettering on a board (our font,
+# urbiq/signs/font.py: no logo, no brand typeface), two names per band, one per bay; a mall's `decal` part picks its bay.
+# Drawn by packs/scl/code/bands/ml_names.py in their own colours (tint white).
+
+kind: bands
+bands:
+  ml_name_a: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "PARQUE ARAUCO | ALTO LAS CONDES"}
+  ml_name_b: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "APUMANQUE | MALL PLAZA LOS DOMINICOS"}
+  ml_name_c: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "MALL PLAZA EGANA | FLORIDA CENTER"}
+  ml_name_d: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "MALL PLAZA VESPUCIO | MALL PLAZA TOBALABA"}
+  ml_name_e: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "MALL PASEO QUILIN | MALL PLAZA ALAMEDA"}
+  ml_name_f: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "ARAUCO ESTACION | MALL DEL CENTRO"}
+  ml_name_g: {h_m: 3.0, w_m: 48.0, bays: 2, draw: "PORTAL LA REINA | ESTACIONAMIENTOS (a car park's sign)"}

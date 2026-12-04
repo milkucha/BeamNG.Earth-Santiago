@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_mid_b bands sheet: Torre Telefonica, the GAM and the Villavicencio tower, in their own colours
+# (tint white). Drawn by packs/scl/code/bands/lm_mid_modern.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  tf_glass:   {h_m: 18.9, w_m: 16.5, bays: 1, draw: "one diamond of the Telefonica screen: mirror glass, five floors, the white steel X"}
+  tf_truss:   {h_m: 5.5, w_m: 16.5, bays: 1, draw: "the recessed storey half-way up: white trusses before a dark interior"}
+  tf_body:    {h_m: 18.9, w_m: 16.0, bays: 1, draw: "the silver aluminium block with its green glass slot"}
+  tf_podium:  {h_m: 7.6, w_m: 12.0, bays: 2, draw: "two of the podium's office floors: white aluminium spandrels, dark ribbon windows"}
+  gam_fascia: {h_m: 5.0, w_m: 12.0, bays: 2, draw: "the GAM roof edge: perforated corten screen, trusses behind, box parapets"}
+  gam_front:  {h_m: 13.5, w_m: 24.0, bays: 2, draw: "the GAM volumes: perforated corten over shop glass; a white-framed glass box"}
+  gv_tower:   {h_m: 6.0, w_m: 26.0, bays: 1, draw: "Villavicencio: two floors of bronze-brown precast fins, the concrete spine"}
+  gv_crown:   {h_m: 4.5, w_m: 26.0, bays: 1, draw: "Villavicencio's open top storey under its roof plate"}

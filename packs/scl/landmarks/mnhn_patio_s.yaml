@@ -1,0 +1,13 @@
+name: Museo Nacional de Historia Natural, south block
+overture_id: bb1cb29c-2f98-4abb-80d8-8d7ee4a181e3
+area_m2: 231
+match: [-33.4421301, -70.6819866]
+bearing: 355
+floors: 1
+simplify: 0.5
+max_verts: 16
+# A block in the south courtyard, mapped as its own outline inside the museum's (see mnhn.yaml). Drawn as a block under the museum's roof
+# (12 m against its 13 m wings), so that nothing of its own pokes through: the museum's model shows it.
+colors: {wall: [0.92, 0.90, 0.84], roof: [0.60, 0.61, 0.62]}
+parts:
+  - {type: prism, z1: 12.0, mat: plaster, roof_mat: roof_zinc}

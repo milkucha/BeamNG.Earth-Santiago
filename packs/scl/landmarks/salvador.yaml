@@ -1,0 +1,40 @@
+name: Basílica del Salvador
+overture_id: a51e65ea-1967-4a6e-bd6c-cb0c2626d2a5     # Overture 2026-10-21.0 (the live map's release), ODbL
+area_m2: 2342
+match: [-33.4413159, -70.6617282]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 353            # its front on Huérfanos (north); the brick apse to the south
+floors: 6
+simplify: 0.6
+# References: MAIN data/landmark_refs/13_basilica_salvador (refs.md: Commons photos 2008-2023, EcuRed / Wikipedia
+# text). Teodoro Burchard 1870s, finished by Josué Smith Solar 1932: a hall church of exposed brick (three naves of
+# one height, ~98 x 37 m, ~30 m inside), its front a Perpendicular Gothic screen of grey cement stone with two
+# square towers. Shut and shored since the 2010 earthquake. Heights read off the photos against the mapped 32 m
+# front: the walls ~24 m, the screen's parapet 28 m, the towers 32 m with pinnacles to ~35 m. Unsure: the roof
+# (hidden behind parapets; a plain metal gable here), the transepts' height (kept at the walls').
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.69, 0.65, 0.57], brick: [0.53, 0.32, 0.25], roof: [0.36, 0.36, 0.37],
+         iron: [0.12, 0.12, 0.12]}
+parts:
+  - {type: shell, z1: 24.0, roof_mat: roof_flat, skins: {all: {band: sv_side, fit: repeat}}}
+  - {type: gable, s: 0, w: 31, d: 8, dep: 55, z: 24.0, rise: 7.0, ridge: depth, overhang: 0.3, roof_mat: roof_zinc,
+     ends: {lo: "@brick", hi: "@brick"}, color: brick}
+  - {type: gable, s: 0, w: 37, d: 41, dep: 14, z: 24.0, rise: 6.0, ridge: width, overhang: 0.3, roof_mat: roof_zinc,
+     ends: {lo: "@brick", hi: "@brick"}, color: brick}
+  - {type: roof, shape: hip, s: -1.5, w: 22, d: 61, dep: 16, z: 24.0, rise: 5.0, overhang: 0.3, roof_mat: roof_zinc}
+  # the stone front: the screen between the towers, the towers, their pinnacles
+  - {type: stage, s: 0, d: 1.8, w: 16.0, dep: 4.0, z1: 28.0, skins: {front: sv_front, all: "@lm_ashlar"}, color: stone}
+  - {type: stage, s: -12.0, d: 3.8, w: 8.0, dep: 8.0, z1: 32.0, skins: {back: "@lm_ashlar", all: sv_tower},
+     color: stone}
+  - {type: stage, s: 12.0, d: 3.8, w: 8.0, dep: 8.0, z1: 32.0, skins: {back: "@lm_ashlar", all: sv_tower},
+     color: stone}
+  - {type: revolve, s: -15.4, d: 0.6, segments: 4, rot: 45, clamp: false, mat: lm_ashlar, color: stone, lite: false,
+     profile: [[0.6, 32.0], [0.0, 35.2]]}
+  - {type: revolve, s: -8.6, d: 0.6, segments: 4, rot: 45, clamp: false, mat: lm_ashlar, color: stone, lite: false,
+     profile: [[0.6, 32.0], [0.0, 35.2]]}
+  - {type: revolve, s: 8.6, d: 0.6, segments: 4, rot: 45, clamp: false, mat: lm_ashlar, color: stone, lite: false,
+     profile: [[0.6, 32.0], [0.0, 35.2]]}
+  - {type: revolve, s: 15.4, d: 0.6, segments: 4, rot: 45, clamp: false, mat: lm_ashlar, color: stone, lite: false,
+     profile: [[0.6, 32.0], [0.0, 35.2]]}
+  - {type: revolve, s: -6.8, d: 0.5, segments: 4, rot: 45, clamp: false, mat: lm_ashlar, color: stone, lite: false,
+     profile: [[0.45, 28.0], [0.0, 30.6]]}
+  - {type: revolve, s: 6.8, d: 0.5, segments: 4, rot: 45, clamp: false, mat: lm_ashlar, color: stone, lite: false,
+     profile: [[0.45, 28.0], [0.0, 30.6]]}

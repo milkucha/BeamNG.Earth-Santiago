@@ -1,0 +1,28 @@
+name: Palacio Errazuriz Urmeneta (Embajada de Brasil)
+overture_id: 152bac35-fa2b-4ce5-977f-b390fe56cfb0     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 1352
+match: [-33.446719, -70.6598251]
+bearing: 345            # its front on the Alameda (north)
+floors: 2
+simplify: 0.6
+max_verts: 14
+# Eduardo Fehrman's palace (1872, for Maximiano Errazuriz), now Brazil's embassy: taupe-beige render with white
+# panels; two storeys, a ground storey of arched windows over a socle (mu_ground), a principal storey of pedimented
+# windows (mu_upper), the cornice at 11.5 m and a balustrade; on the Alameda the recessed centre with a two-storey
+# loggia, arches below (te_arcade) and paired columns on a balustrade above (te_loggia), between end blocks; the end
+# block on the east projects 6 m. Heights scaled on a passer-by in the 2011 photo (refs n16): +-15 %. The end
+# pavilions are lower than the main block in reality (about 9.5 m with their balustrade): not modelled.
+colors: {wall: [0.80, 0.75, 0.67], trim: [0.92, 0.90, 0.85], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [6.0, 5.5], faces: {all: [mu_ground, mu_upper]}, plain: plaster, min_edge: 4.0,
+     roof_mat: roof_flat, roof_color: roof}
+  - {type: w_balustrade, z: 11.5, h: 1.1, t: 0.35, band: mo_balustrade, color: trim, min_edge: 5.0}
+  # the Alameda loggia: its walls a little forward of the outline's, the paired columns
+  - {type: w_walls, "on": rect, anchor: box, s: -5.6, w: 28.6, d: 6.1, dep: 1.0, storeys: [6.0, 5.5],
+     faces: {front: [te_arcade, te_loggia], sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, lid: false}
+  - {type: w_colonnade, anchor: box, s: -5.6, w: 26.8, n: 7, r: 0.26, paired: 0.75, d: 5.2, z0: 6.0, z1: 10.8,
+     base: 0.3, capital: 0.4, color: trim, lite: false}
+  # the raised attic over the central hall (seen behind the balustrade)
+  - {type: w_walls, "on": rect, anchor: box, w: 14, d: "35%", dep: "35%", z0: 11.5, storeys: [1.6],
+     faces: {all: ["@plaster"]}, plain: plaster, cornice: {h: 0.3, o: 0.2, mat: trim, color: trim},
+     roof_mat: roof_flat, roof_color: roof}

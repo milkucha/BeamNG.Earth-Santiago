@@ -1,0 +1,24 @@
+name: Edificio Ariztia
+overture_id: c4de0017-9423-4d9d-99a8-05a6c41d8c60     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 764
+match: [-33.4424777, -70.6512757]
+bearing: 174            # the chamfered corner and its tower, towards La Bolsa (south)
+floors: 9
+simplify: 0.4
+max_verts: 12
+# Cruz Montt and Larrain Bravo's office building (1919-21, the date on its tower), Santiago's first "skyscraper":
+# beige-grey stone; a base of shops and a mezzanine (az_base) under a balustered balcony at 9 m, six office
+# storeys (az_upper) and a top storey under a deep cornice on consoles (az_top) to 34 m; the corner bay rises as a
+# tower (az_tower) to 46.5 m, crowned by a small square cupola (top about 51 m; OSM height 52 m). Storeys counted on
+# the 2023 corner photo (refs n18): 9 to the cornice and 3 in the tower; the storey heights are a guess (+-10 %).
+colors: {wall: [0.82, 0.77, 0.69], trim: [0.85, 0.80, 0.72], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [9.0, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 4.0], faces: {all: [az_base, az_upper,
+     az_upper, az_upper, az_upper, az_upper, az_upper, az_top]}, plain: plaster, min_edge: 3.0,
+     cornice: {h: 0.7, o: 0.6, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_balustrade, z: 9.0, h: 0.9, t: 0.3, o: 0.45, band: mo_balustrade, color: trim, min_edge: 3.0}
+  # the corner tower's head and its cupola
+  - {type: w_walls, "on": rect, w: 7.0, d: 0.0, dep: 7.0, z0: 34.0, storeys: [12.5], faces: {all: [az_tower]},
+     plain: plaster, cornice: {h: 0.6, o: 0.4, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: roof}
+  - {type: revolve, d: 3.5, clamp: false, segments: 4, rot: 45, mat: plaster, color: trim,
+     profile: [[4.6, 46.5], [4.0, 47.4], [2.6, 47.9], [2.4, 48.1], [2.4, 50.1], [1.6, 50.6], [0.0, 50.8]]}

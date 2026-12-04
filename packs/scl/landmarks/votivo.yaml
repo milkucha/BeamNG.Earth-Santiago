@@ -1,0 +1,39 @@
+name: Templo Votivo de Maipu (Basilica)
+overture_id: a1ab7698-b8a7-469b-b448-8920bd9619ec
+area_m2: 4370
+match: [-33.5108229, -70.7661882]
+bearing: 108            # the esplanade and its colonnades
+floors: 4
+simplify: 0.8
+max_verts: 18
+# The national shrine of the Virgen del Carmen (Juan Martinez Gutierrez, 1948-74; data/landmark_refs/d41_votivo:
+# Commons photos of the front, 2009 and 2023): a fan-shaped concrete nave in cream, stepped tiers of square windows
+# either side, and in front the great tower: a 22 m wide shaft with a huge round-arched window of vertical glass
+# strips over the porch, round turrets at its top corners, then a narrower stage of tall slots (the mirador at
+# 63-66 m, es.wikipedia) under a dark dome and a cross. Shaft ~52 m, upper stage to ~64 m, dome to ~71 m, cross to
+# ~77 m: the mirador's height and the 2023 photo's proportions; nave ~22 m with a low cone over it. Comuna Maipu:
+# outside today's area.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.62, 0.61, 0.58], cream: [0.88, 0.85, 0.76], dome: [0.36, 0.38, 0.40],
+         cross: [0.25, 0.25, 0.26]}
+parts:
+  - {type: shell, skins: {all: {band: ld_votivo_wall, fit: repeat}}, z1: 22.0, lid: false}
+  - {type: prism, z0: 22.0, z1: 27.0, top_scale: 0.35, mat: concrete, color: cream, roof_mat: concrete,
+     roof_color: cream}
+  - {type: stage, anchor: facade, s: -17.0, d: 2.0, w: 12.0, dep: 18.0, z0: 0, z1: 20.0,
+     skins: {all: {band: ld_votivo_wall, fit: repeat}}, cap: {h: 0.5, o: 0.2, mat: concrete, color: cream}}
+  - {type: stage, anchor: facade, s: 17.0, d: 2.0, w: 12.0, dep: 18.0, z0: 0, z1: 20.0,
+     skins: {all: {band: ld_votivo_wall, fit: repeat}}, cap: {h: 0.5, o: 0.2, mat: concrete, color: cream}}
+  - {type: stage, anchor: facade, s: 0.0, d: -2.0, w: 22.0, dep: 14.0, z0: 0, z1: 52.0,
+     skins: {front: {band: ld_votivo_tower}, all: {band: ld_votivo_wall, fit: repeat, vrep: true}},
+     cap: {h: 0.6, o: 0.2, mat: concrete, color: cream}}
+  - {type: revolve, anchor: facade, s: -9.0, d: 0.5, segments: 6, clamp: false, mat: concrete, color: cream,
+     profile: [[2.3, 44.0], [2.3, 55.0], [0.0, 55.0]]}
+  - {type: revolve, anchor: facade, s: 9.0, d: 0.5, segments: 6, clamp: false, mat: concrete, color: cream,
+     profile: [[2.3, 44.0], [2.3, 55.0], [0.0, 55.0]]}
+  - {type: stage, anchor: facade, s: 0.0, d: 0.0, w: 12.0, dep: 10.0, z0: 52.6, z1: 64.0,
+     skins: {all: {band: ld_votivo_upper}}, cap: {h: 0.5, o: 0.3, mat: concrete, color: cream}}
+  - {type: revolve, anchor: facade, s: 0.0, d: 5.0, segments: 10, clamp: false, mat: roof_zinc, color: dome,
+     profile: [[5.8, 64.5], [5.6, 67.0], [4.6, 69.4], [2.6, 70.8], [0.0, 71.4]]}
+  - {type: box, anchor: facade, s: 0.0, d: 4.8, w: 0.5, dep: 0.5, z0: 71.0, z1: 77.0, mat: metal, color: cross}
+  - {type: box, anchor: facade, s: 0.0, d: 4.8, w: 3.6, dep: 0.4, z0: 74.6, z1: 75.2, mat: metal, color: cross,
+     lite: false}

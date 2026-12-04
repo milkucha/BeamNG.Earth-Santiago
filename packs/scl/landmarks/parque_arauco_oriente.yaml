@@ -1,0 +1,14 @@
+name: Parque Arauco (east wing)
+overture_id: 2db42016-c68b-4b75-93e5-2f11f02e7a1e
+area_m2: 18240
+match: [-33.4010487, -70.5756165]
+bearing: 330
+floors: 4
+simplify: 1.0
+max_verts: 24
+# Parque Arauco's eastern wing: shops at street level, open car-park decks above (estimate: four decks, 18 m). Comuna
+# inside the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.93, 0.91, 0.86]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_mall_shops, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 18.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_parking, fit: repeat, vrep: true}}}

@@ -1,0 +1,73 @@
+name: Catedral Metropolitana de Santiago
+overture_id: 87da1093-1241-48e0-8e1c-7944b0e620da     # Overture 2026-10-21.0, from OSM relation 17172819 (ODbL)
+area_m2: 4802
+match: [-33.4378524, -70.6519177]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 83             # its front on Plaza de Armas (east)
+floors: 3
+simplify: 0.5
+# On Plaza de Armas, 93 m outside the corridor. Toesca's neoclassical front (1780-99) of grey-beige stone with three
+# arched portals (ca_front), the two towers of Cremonesi (1899) with bell stages, cupolas and lanterns (OSM parts:
+# 44.25 m), aisles 13.75 m high (ca_side), the nave's clerestory and gable roof (20.75 m + 7 m), the dome on its
+# drum near the west end. Positions of the towers, nave and dome from the OSM building:parts in the Overpass answer
+# MAIN/data/reference/_api/overpass_catedral.json.
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.72, 0.66, 0.56], roof: [0.42, 0.40, 0.38], lead: [0.46, 0.49, 0.49], bronze: [0.30, 0.33, 0.30]}
+parts:
+  - {type: w_walls, storeys: [13.75], faces: {all: [ca_side]}, plain: plaster, plain_color: stone, min_edge: 4.0,
+     roof_mat: roof_flat, roof_color: roof}
+  # the front block between and under the towers
+  - {type: w_walls, "on": rect, w: 35.6, d: -0.4, dep: 12, storeys: [16.0], faces: {front: [ca_front],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, plain_color: stone, roof_mat: roof_flat,
+     roof_color: roof}
+  # the raised middle of the front and its pediment
+  - {type: w_walls, "on": rect, s: -0.8, w: 12, d: 0.3, dep: 6, z0: 16.0, storeys: [4.5], faces: {all: ["@plaster"]},
+     plain: plaster, plain_color: stone, cornice: {h: 0.5, o: 0.3, mat: trim, color: stone}, lite: false, roof_mat: roof_flat,
+     roof_color: roof}
+  - {type: w_pediment, s: -0.8, w: 13, d: 0.0, t: 1.6, z: 20.5, h: 3.2, mat: plaster, color: stone,
+     roof_mat: roof_zinc, roof_color: lead}
+  # the nave's clerestory and roof
+  - {type: w_walls, "on": rect, s: -1.3, w: 16, d: 12, dep: 70, z0: 13.75, storeys: [7.0],
+     faces: {sides: [ca_clere]}, plain: plaster, plain_color: stone, lid: false}
+  - {type: roof, shape: gable, s: -1.3, w: 16, d: 12, dep: 70, z: 20.75, rise: 6.0, ridge: depth, overhang: 0.4,
+     roof_mat: roof_zinc, roof_color: roof, ends: {mat: plaster, color: stone}}
+  # the dome on its drum, its lantern
+  - {type: w_drum, s: -1.7, d: 87.6, r: 6.5, z0: 13.75, z1: 20.25, segments: 8, lite_segments: 8, band: ca_drum,
+     color: wall, lid: false}
+  - {type: revolve, s: -1.7, d: 87.6, clamp: false, segments: 12, mat: roof_zinc, color: lead,
+     dome: {r: 6.9, z0: 20.25, rise: 6.8, rings: 4}}
+  - {type: revolve, s: -1.7, d: 87.6, clamp: false, segments: 8, mat: plaster, color: stone, lite: false,
+     profile: [[1.3, 26.6], [1.3, 29.0], [1.6, 29.2], [0.0, 31.0]]}
+  # the towers: bell stages, octagonal drums, cupolas, lanterns
+  - {type: w_walls, "on": rect, s: 10.4, w: 9, d: 1.5, dep: 8.5, z0: 16.0, storeys: [6.0, 9.5],
+     faces: {all: ["@plaster", ca_tower]}, cornice: {h: 0.6, o: 0.35, mat: trim, color: stone},
+     plain: plaster, plain_color: stone, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, "on": rect, s: -10.4, w: 9, d: 1.5, dep: 8.5, z0: 16.0, storeys: [6.0, 9.5],
+     faces: {all: ["@plaster", ca_tower]}, cornice: {h: 0.6, o: 0.35, mat: trim, color: stone},
+     plain: plaster, plain_color: stone, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_drum, s: 10.4, d: 5.75, r: 3.3, z0: 31.5, z1: 35.0, segments: 8, mat: plaster, color: stone,
+     lid: false, collide_solid: false, lite: false}
+  - {type: w_drum, s: -10.4, d: 5.75, r: 3.3, z0: 31.5, z1: 35.0, segments: 8, mat: plaster, color: stone,
+     lid: false, collide_solid: false, lite: false}
+  - {type: revolve, s: 10.4, d: 5.75, clamp: false, segments: 8, mat: roof_zinc, color: lead,
+     profile: [[3.5, 35.0], [3.2, 36.6], [2.2, 38.0], [1.0, 38.6], [0.8, 38.7], [0.8, 40.6], [1.0, 40.8], [0.0, 42.6]]}
+  - {type: revolve, s: -10.4, d: 5.75, clamp: false, segments: 8, mat: roof_zinc, color: lead,
+     profile: [[3.5, 35.0], [3.2, 36.6], [2.2, 38.0], [1.0, 38.6], [0.8, 38.7], [0.8, 40.6], [1.0, 40.8], [0.0, 42.6]]}
+  - {type: revolve, s: 10.4, d: 5.75, clamp: false, segments: 4, mat: metal, color: lead, lite: false,
+     profile: [[0.08, 42.6], [0.0, 44.25]]}
+  - {type: revolve, s: -10.4, d: 5.75, clamp: false, segments: 4, mat: metal, color: lead, lite: false,
+     profile: [[0.08, 42.6], [0.0, 44.25]]}
+  # the big arched gable between the towers (a plain half-disc here; the cross and its rays are not drawn)
+  - {type: w_slab, s: -0.8, d: 5.2, t: 1.1, mat: plaster, color: stone, roof_mat: roof_zinc, roof_color: lead, lite: false,
+     outline: [[-5.8, 16.0], [-5.8, 22.0], [-5.6, 23.5], [-5.02, 24.9], [-4.1, 26.1], [-2.9, 27.02], [-1.5, 27.6], [0.0, 27.8], [1.5, 27.6], [2.9, 27.02], [4.1, 26.1], [5.02, 24.9], [5.6, 23.5], [5.8, 22.0], [5.8, 16.0]]}
+  # the saints on the front cornice (bronze on stone pedestals)
+  - {type: box, s: -16, w: 1.2, d: 0.1, dep: 1.2, z0: 16, z1: 17, mat: plaster, color: stone, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: -16, d: 0.7, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.42, 17], [0.5, 17.6], [0.34, 18.3], [0.16, 18.7], [0.0, 19]], lite: false, collide: false}
+  - {type: box, s: -6.8, w: 1.2, d: 0.1, dep: 1.2, z0: 16, z1: 17, mat: plaster, color: stone, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: -6.8, d: 0.7, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.42, 17], [0.5, 17.6], [0.34, 18.3], [0.16, 18.7], [0.0, 19]], lite: false, collide: false}
+  - {type: box, s: 6.8, w: 1.2, d: 0.1, dep: 1.2, z0: 16, z1: 17, mat: plaster, color: stone, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: 6.8, d: 0.7, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.42, 17], [0.5, 17.6], [0.34, 18.3], [0.16, 18.7], [0.0, 19]], lite: false, collide: false}
+  - {type: box, s: 16, w: 1.2, d: 0.1, dep: 1.2, z0: 16, z1: 17, mat: plaster, color: stone, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: 16, d: 0.7, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.42, 17], [0.5, 17.6], [0.34, 18.3], [0.16, 18.7], [0.0, 19]], lite: false, collide: false}

@@ -1,0 +1,19 @@
+name: La Vega Central (west hall)
+overture_id: 20852e2e-bf5c-4fad-86b9-dd433cfc83f1
+area_m2: 3620
+match: [-33.4292853, -70.6495147]
+bearing: 194            # the car park on Rosas
+floors: 2
+simplify: 0.8
+max_verts: 12
+# La Vega's west hall, the one the map names "Vega Central" (see vega.yaml): the same corrugated shed with its green
+# canopy along the long fronts, ~8 m.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.70, 0.70, 0.68], green: [1.0, 1.0, 1.0], steel: [0.55, 0.55, 0.53]}
+parts:
+  - {type: shell, z1: 8.0, roof_mat: roof_zinc,
+     skins: {front: {band: ld_vega_front, fit: repeat}, back: {band: ld_vega_front, fit: repeat},
+             all: {band: ld_vega_side, fit: repeat}}}
+  - {type: c_canopy, side: front, out: 4.5, z0: 5.0, z1: 7.8, mat: ld_vega_fascia, color: green,
+     under_mat: metal, under_color: steel}
+  - {type: box, anchor: box, s: 0, w: 85%, d: 45%, dep: 6.0, z0: 8.0, z1: 8.8, mat: roof_zinc, roof: gable,
+     ridge: width, rise: 1.1, overhang: 0.3, roof_mat: roof_zinc}

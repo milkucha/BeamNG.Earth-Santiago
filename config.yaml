@@ -1,0 +1,20 @@
+# Project settings. Archetypes, texture sheets and classification rules live in packs/scl/*.yaml.
+
+upstream:
+  repo: https://github.com/TecnaGamer/BeamNG.Earth.git
+  tag: v1.10.1-beta.dev.670  # the dev build our patch is written against (commit bb9014a, 2 Dec 2026); stable v1.10.1-beta no longer applies
+  dir: upstream              # local clone, not in git
+
+corridor:
+  # Alameda -> Av. Providencia -> Av. Apoquindo
+  west: {name: Pajaritos, lat: -33.4445, lon: -70.7155}
+  east: {name: Los Dominicos, lat: -33.4079, lon: -70.5447}
+  buffer_m: 600              # 5 blocks each side
+
+paths:
+  data: data                 # downloads and derived data, not in git
+  out: out                   # renders, textures, built tiles, not in git
+
+limits:
+  free_ram_gb: 8             # keep this much free while heavy jobs run
+  max_parallel_heavy_jobs: 1

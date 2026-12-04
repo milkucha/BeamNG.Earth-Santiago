@@ -1,0 +1,17 @@
+name: Edificio Villavicencio (ex UNCTAD tower, GAM)
+overture_id: 19bc1d5a-d958-42ad-a2d0-2c035d0eec89
+area_m2: 735
+match: [-33.4388387, -70.640002]
+bearing: 140            # (as the GAM: its face to the Alameda)
+floors: 23
+simplify: 0.8
+max_verts: 12
+# 70 m, 23 floors (OSM w728842236 / part w37356527). Photos 2018-2023: dark glass behind close bronze-brown
+# precast fins, a concrete spine up the middle of each face, an open top storey under a thick copper-orange roof
+# plate overhanging every side. out/lm_mid/observations_gam.md
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.45, 0.45, 0.45], plate: [0.80, 0.46, 0.24], dark: [0.25, 0.22, 0.20]}
+parts:
+  - {type: shell, z1: 66.0, skins: {all: {band: gv_tower, vrep: true}}}
+  - {type: shell, z0: 66.0, z1: 69.0, inset: 1.0, skins: {all: gv_crown}}
+  - {type: shell, z0: 69.0, z1: 71.0, inset: -1.8, skins: {all: "@plaster"}, color: plate, roof_color: dark,
+     under: true, under_mat: plaster, under_color: dark}

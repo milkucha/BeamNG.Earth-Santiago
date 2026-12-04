@@ -1,0 +1,11 @@
+# The bne_urbiq_scl_lm_mid_d bands sheet: Casa Central of the Universidad Catolica and the San Francisco convent, in
+# their own colours (tint white). Drawn by packs/scl/code/bands/lm_mid_classic.py and lm_mid_sf.py; layout rules:
+# README.md in this folder.
+
+kind: bands
+bands:
+  uc_ground:  {h_m: 5.6, w_m: 10.4, bays: 2, draw: "Casa Central UC's ochre rusticated ground floor: arched window and medallions; arched door"}
+  uc_upper:   {h_m: 15.4, w_m: 5.2, bays: 1, draw: "a bay of its giant order: paired columns, tall arched window, entablature, attic window"}
+  uc_center:  {h_m: 4.5, w_m: 26.0, bays: 1, draw: "the stepped attic under the Sacred Heart statue"}
+  uc_side:    {h_m: 21.0, w_m: 5.2, bays: 1, draw: "its side and back walls: ochre base, plain stone-grey upper floors"}
+  sf_convent: {h_m: 7.5, w_m: 16.0, bays: 4, draw: "San Francisco convent's whitewashed wings: deep small windows, dark base"}

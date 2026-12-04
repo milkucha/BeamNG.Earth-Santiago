@@ -1,0 +1,34 @@
+# Neoclassical / Beaux-Arts block 1900-1930. Fields and families: README.md in this folder.
+# Families and palette from street photos of Nueva York, La Bolsa, Bandera, Huerfanos and the Alameda
+# (MAIN/out/tex_old/observations.md and docs/progress/06-texture-AB-photo-references/observations.md): the stone
+# palace of the banking district (rusticated ground floor, paired windows between pilasters) and the plainer
+# 1920s stucco block of offices or flats over shops.
+
+label: "Neoclassical / Beaux-Arts block 1900-1930"
+floors: [3, 6]
+floor_h: 4.0
+ground_h: 4.5
+families:
+  - name: palace
+    weight: 0.45
+    ground: [neo_ground, neo_bank]
+    upper: [neo_upper, neo_upper_b, neo_upper_c]
+    top: [neo_top]
+    side: null
+  - name: block
+    weight: 0.55
+    ground: [neo_shops, neo_shops, neo_ground]
+    upper: [neo_flat_a, neo_flat_b, neo_flat_c]
+    top: [neo_flat_top]
+    side: null
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.55, 0.55, 0.55]]], [bne_urbiq_scl_roof_zinc, [[0.42, 0.45, 0.46]]]]
+wall: bne_urbiq_scl_plaster
+# grey stone render, sandstone, beige, soot brown, off-white, ochre, warm grey (greyer and darker than version A)
+palette: [[0.68, 0.66, 0.62], [0.80, 0.72, 0.60], [0.86, 0.80, 0.68], [0.62, 0.56, 0.49], [0.88, 0.86, 0.80], [0.84, 0.74, 0.56], [0.74, 0.70, 0.64]]
+cornice: 0.6
+parapet: 0.9
+balcony: 0.0
+setback_top: 0.0
+continuous: true

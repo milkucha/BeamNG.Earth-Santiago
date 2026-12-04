@@ -1,0 +1,22 @@
+name: Portal Fernández Concha
+overture_id: 7a595acd-2dcb-4d4a-bf36-3b67c2e2e97e     # Overture 2026-10-21.0 (OSM way 1153214969, ODbL): the live map's outline
+area_m2: 3652
+match: [-33.4386022, -70.6504029]     # the mean of its outer ring's vertices
+bearing: 354            # its 115 m front on the south side of Plaza de Armas, facing north
+floors: 6
+simplify: 1.2
+max_verts: 30
+# Hovender Hendry's 1870-71 portal on the old Sierra Bella site, remodelled in 1928 by Josué Smith Solar and José Smith
+# Miller (Wikipedia, OSM wikidata Q16621061; seven storeys plus attics after 1928; OSM says 16.8 m / 6 levels, the
+# photos 21-22 m: the model takes 22.2 m). A ground arcade of round arches over the shops (fc_arcade, 5.2 m), four
+# plain storeys of tall windows with green shutters and iron balconettes on every second bay (fc_upper), a top storey
+# under a deep bracketed cornice and a balustrade (fc_top), the middle 40 m one storey taller. Sandy-ochre stone.
+# Heights from the 2022-23 plaza photos (refs 50_plaza_de_armas), +-2 m. Unsure: the number of storeys, the colour.
+colors: {wall: [0.86, 0.76, 0.58], trim: [0.92, 0.86, 0.72], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [5.2, 3.3, 3.3, 3.3, 3.3, 3.8], faces: {all: [fc_arcade, fc_upper, fc_upper, fc_upper,
+     fc_upper, fc_top]}, plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}
+  # the raised centre
+  - {type: w_walls, "on": rect, w: 38, d: 2.0, dep: 14, z0: 22.2, storeys: [3.3], faces: {front: [fc_upper],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, cornice: {h: 0.5, o: 0.3, mat: trim, color: trim},
+     roof_mat: roof_flat, roof_color: roof, lite: false}

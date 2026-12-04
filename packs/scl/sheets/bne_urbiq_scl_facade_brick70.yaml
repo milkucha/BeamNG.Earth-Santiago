@@ -1,0 +1,11 @@
+# The bne_urbiq_scl_facade_brick70 bands sheet: the exposed-brick 1960s-80s house (the casa_50s plan in brick). Layout rules:
+# README.md in this folder. Drawn by packs/scl/code/bands/brick70.py (script-drawn, no photo pixels). Two 5 m bays
+# alternate (porch side / living-room or carport side), as the casa50 sheet.
+
+kind: bands
+bands:
+  b70_ground_a: {h_m: 2.8, w_m: 10.0, bays: 2, draw: "handmade red-brown brick ground floor: a recessed panelled door under a concrete canopy slab, a small reja'd steel window, a wide steel window with concrete lintel and sill, a clipped hedge, the floor's concrete beam at the top"}
+  b70_ground_b: {h_m: 2.8, w_m: 10.0, bays: 2, draw: "b70_ground_a with a sheet-steel carport gate under a deep concrete lintel in place of the wide window"}
+  b70_up_a:     {h_m: 2.8, w_m: 10.0, bays: 2, draw: "brick upper floor: four steel windows with concrete lintels and sills, most behind plain rejas, the concrete floor beam"}
+  b70_up_b:     {h_m: 2.8, w_m: 10.0, bays: 2, draw: "b70_up_a with a concrete balcony slab, iron rail and glazed door over the carport bay"}
+  b70_side:     {h_m: 2.8, w_m: 10.0, bays: 2, draw: "brick flank: one steel window, the chimney's soot streak, a gas meter, rain streaks"}

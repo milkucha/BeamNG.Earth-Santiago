@@ -1,0 +1,10 @@
+# Tile materials of the western landmarks (packs/scl/landmarks/), drawn by packs/scl/code/bands/lm_west_tiles.py
+# in their own colours. 1024 x 1024 px, repeating both ways; `m` the metres one repeat covers (u, v).
+
+tiles:
+  bne_urbiq_scl_lmw_iron: {kind: tile, m: [1.0, 1.0], draw: "painted riveted iron, sage green: lapped plates, rows of rivet heads, worn paint"}
+  bne_urbiq_scl_lmw_shed_roof: {kind: tile, m: [10.0, 6.5], draw: "the train shed's roof from above: dark grey ribbed sheet down the slope, a glazed skylight panel per truss bay with glazing bars"}
+  bne_urbiq_scl_lmw_copper: {kind: tile, m: [3.6, 6.0], draw: "the Planetario's cone: weathered brown copper in standing seams up the slope, staggered cross laps"}
+  bne_urbiq_scl_lmw_red_tile: {kind: tile, m: [3.0, 3.0], draw: "glazed red-orange ceramic tiles 0.25 m square with pale joints"}
+  bne_urbiq_scl_lmw_aggregate: {kind: tile, m: [3.0, 3.0], draw: "exposed-aggregate precast concrete, warm brown-beige, panel joints every 3 m"}
+  bne_urbiq_scl_lmw_shed_under: {kind: tile, m: [10.0, 6.5], draw: "the train shed's roof from below: dark sheeting, purlins along the shed, the skylights glowing"}

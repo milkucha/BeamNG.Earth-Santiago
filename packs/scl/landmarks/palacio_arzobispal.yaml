@@ -1,0 +1,22 @@
+name: Palacio Arzobispal de Santiago
+overture_id: 89a1c4af-5660-4d89-a20d-adf10b994a83     # Overture 2026-10-21.0 (OSM relation 15585355, ODbL): the live map's outline
+area_m2: 3141
+match: [-33.4381927, -70.6514137]     # the mean of its outer ring's vertices
+bearing: 83             # its long front on Plaza de Armas (east, 43 m); the south face is on Compañía de Jesús
+floors: 2
+simplify: 0.8
+max_verts: 20
+# Brunet de Baines and Hénault, 1852-70, Neoclassical (Wikipedia, OSM wikidata Q6057576); a monument since 1975. Two
+# storeys: a dark rusticated granite ground storey with round-headed shop openings behind cream archivolts (ar_ground,
+# 7 m, ending in a balustraded gallery), over it a peach-cream storey with a tall honey-coloured round-headed window
+# per bay between pairs of fluted Corinthian columns (ar_upper, 9.6 m) and an entablature, a stone balustrade on the
+# roof edge. The same fronts turn the corner into Compañía. Heights from the passers-by in the 2023 corner photo
+# (refs 50_plaza_de_armas): top of the balustrade about 18 m, +-1.5 m. The columns are painted on the wall (relief ones would have to follow each wall run's bay count), not
+# geometry. Unsure: the colour (peach in the photo), the north face (hidden by the Sagrario).
+colors: {wall: [0.97, 0.83, 0.69], trim: [0.97, 0.95, 0.90], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [7.0, 9.6], faces: {front: [ar_ground, ar_upper], sides: [ar_ground, ar_upper],
+     back: ["@plaster", "@plaster"]}, plain: plaster, min_edge: 5.0, parapet: 1.1, roof_mat: roof_flat,
+     roof_color: roof}
+  - {type: w_balustrade, z: 16.6, h: 1.1, t: 0.35, o: 0.08, band: mo_balustrade, color: trim, min_edge: 5.0,
+     edges: [front, left, right]}

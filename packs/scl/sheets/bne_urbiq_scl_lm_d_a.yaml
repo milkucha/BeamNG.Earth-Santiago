@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_d_a bands sheet (task landmarks_d): the Cementerio General's entrance and hemicycles, La Vega Central,
+# the Hipodromo Chile stands, the funicular's Pio Nono station, in their own colours (tint white). Drawn by
+# packs/scl/code/bands/lm_d_a.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  ld_cem_pavilion: {h_m: 10.0, w_m: 13.0, bays: 1, draw: "the Cementerio General's entrance pavilion: ochre render, a tall round-arched gateway with an iron grille, paired pilasters, cornice and attic"}
+  ld_cem_wing:     {h_m: 6.5, w_m: 8.0, bays: 2, draw: "its low wings: ochre render, open round arches on piers with dark passages, cornice and parapet"}
+  ld_cem_arcade:   {h_m: 7.0, w_m: 8.0, bays: 2, draw: "the hemicycles of Plaza La Paz: exposed red-brown brick, a row of round arches with flower stalls in shade, a plain brick parapet"}
+  ld_vega_front:   {h_m: 8.0, w_m: 10.0, bays: 2, draw: "La Vega's long fronts: green railings and gates, stalls and crates in the shade of the canopy, ochre steel posts; corrugated sheet above"}
+  ld_vega_side:    {h_m: 8.0, w_m: 8.0, bays: 2, draw: "its ends and back: galvanised corrugated walls over a painted block plinth, roller shutters, faded paint and posters"}
+  ld_hip_stand:    {h_m: 18.0, w_m: 10.0, bays: 2, draw: "the Hipodromo Chile stand's track side: three storeys of glazed boxes behind concrete slab edges and railings"}
+  ld_hip_back:     {h_m: 18.0, w_m: 10.0, bays: 2, draw: "its back and ends: grey-white concrete with stair towers, small windows, rain streaks"}
+  ld_funi_front:   {h_m: 11.0, w_m: 10.0, bays: 1, draw: "the funicular's Pio Nono station: yellow castle-like render, a pointed-arch doorway, small arched windows, a balcony, white trims"}

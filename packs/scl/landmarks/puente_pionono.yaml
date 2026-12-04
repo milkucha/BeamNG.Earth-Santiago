@@ -1,0 +1,27 @@
+name: Puente Pio Nono
+overture_id: null       # a road bridge: OSM way 207815697 (ODbL)
+area_m2: 1358
+match: [-33.4360318, -70.6354065]
+bearing: 272            # downstream (the river runs west)
+floors: 1
+simplify: 0.0
+max_verts: 4
+standalone: true
+bridge: true            # laid onto upstream's road decks through the outline (adapter/santiago.py on_bridge)
+outline: [[-33.4362302, -70.6355766], [-33.4358239, -70.6355591], [-33.4358335, -70.6352363], [-33.4362398, -70.6352538]]
+# Puente Pio Nono (1983, replacing the 1892 iron bridge; Commons: data/landmark_refs/lx_e pio1): one low span
+# whose edge girders are dark green painted steel over a white soffit, green iron railings, green cast-iron
+# candelabra with four lanterns every ~11 m, a green pier post at each corner. Road, cycleway and footways on one deck
+# (their decks' outer edges are the railings). Only the corner posts collide (upstream's parapets do the rest).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.55], green: [0.17, 0.33, 0.25], iron: [0.35, 0.55, 0.42]}
+parts:
+  - {type: lx_line, d: 0.0, z0: -1.45, z1: 0.05, skin: {band: lx_pio_fascia, fit: repeat}}
+  - {type: lx_line, d: "box", z0: -1.45, z1: 0.05, skin: {band: lx_pio_fascia, fit: repeat}}
+  - {type: lx_line, d: 0.15, z0: 0.05, z1: 1.25, both: true, skin: {band: pw_reja_full, fit: repeat}, band_color: iron}
+  - {type: lx_line, d: -0.15, z0: 0.05, z1: 1.25, both: true, skin: {band: pw_reja_full, fit: repeat}, band_color: iron}
+  - {type: lx_lamps, at: [0.5], every: 11.0, ends: 2.0, h: 5.2, r: 0.13, heads: 4, mat: metal, color: green}
+  - {type: lx_lamps, at: [-0.5], every: 11.0, ends: 2.0, h: 5.2, r: 0.13, heads: 4, mat: metal, color: green}
+  - {type: stage, anchor: left, s: 0.6, d: 0.6, w: 1.0, z1: 2.6, skins: {all: "@metal"}, color: green, cap: {h: 0.25, o: 0.15, mat: metal, color: green}}
+  - {type: stage, anchor: right, s: -0.6, d: 0.6, w: 1.0, z1: 2.6, skins: {all: "@metal"}, color: green, cap: {h: 0.25, o: 0.15, mat: metal, color: green}}
+  - {type: stage, anchor: left, s: 0.6, d: "97%", w: 1.0, z1: 2.6, skins: {all: "@metal"}, color: green, cap: {h: 0.25, o: 0.15, mat: metal, color: green}}
+  - {type: stage, anchor: right, s: -0.6, d: "97%", w: 1.0, z1: 2.6, skins: {all: "@metal"}, color: green, cap: {h: 0.25, o: 0.15, mat: metal, color: green}}

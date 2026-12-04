@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_b_d bands sheet: San Francisco de Borja, Santo Domingo and the Sacramentinos, each band one face (or
+# a few bays) of the real building, drawn in its own colours (tint white). Drawn by packs/scl/code/bands/lm_b_borja.py
+# and lm_b_domingo.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  sb_porch: {h_m: 8.0, w_m: 6.0, bays: 1, draw: "San Borja's porch front: red brick, the pointed doorway in white archivolts on colonnettes, the carved door, white corner strips"}
+  sb_front: {h_m: 13.0, w_m: 8.6, bays: 1, draw: "San Borja's nave front: red brick, white strips and string courses, small lancets, the Virgin on a corbel, the rose window in a white pointed frame, corbel table"}
+  sb_gable: {h_m: 5.0, w_m: 8.6, bays: 1, draw: "San Borja's front gable: brick, white raking copings, the clock dial, a small lancet (a triangle is cut from it)"}
+  sd_front: {h_m: 15.0, w_m: 34.0, bays: 1, draw: "Santo Domingo's front: tan ashlar, three arched timber doors, two orders of coupled pilasters, niches with statues, oculi, a central window, cornices"}
+  sd_side:  {h_m: 14.0, w_m: 10.0, bays: 2, draw: "Santo Domingo's flanks: bare ashlar, pilaster strips, small high windows, a side door, cornice"}
+  sd_tower: {h_m: 8.0, w_m: 7.0, bays: 1, draw: "a Santo Domingo bell stage: stuccoed brick, corner pilasters, an arched opening, cornice"}
+  sb_side:  {h_m: 9.0, w_m: 8.0, bays: 2, draw: "San Borja's aisles: red brick, white buttress strips, pointed windows in white surrounds, string course, corbel table"}

@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_v1_facade_low bands sheet: bne_urbiq_scl_facade_low as it was drawn before the photo-referenced passes of 2026-11-27
+# (layout v1, drawn by packs/scl/code/bands/v1_facades.py), for the BNE_URBIQ_TEX=v1 A/B setup (urbiq/switches.py).
+# Same slots, sizes and bays as bne_urbiq_scl_facade_low.yaml; band names prefixed v1_.
+
+kind: bands
+bands:
+  v1_house_window:  {h_m: 2.8, w_m: 12.0, bays: 3, draw: "suburban house floor: stucco wall, aluminium window with protective iron bars (rejas), small eave shadow at the top"}
+  v1_house_door:    {h_m: 2.8, w_m: 12.0, bays: 3, draw: "suburban house ground floor: one bay a wooden door with a small porch light, one a window with rejas, one a garage-width sliding metal gate"}
+  v1_house_brick:   {h_m: 2.8, w_m: 12.0, bays: 3, draw: "as house_window but the wall is exposed fired clay brick (ladrillo), drawn in its own red-brown, concrete lintel band"}
+  v1_shop_low:      {h_m: 4.0, w_m: 12.0, bays: 3, draw: "street commerce (Estacion Central / Meiggs): roller shutters half open, awnings, a tall fascia of coloured blank sign panels, no text"}
+  v1_shop_upper:    {h_m: 3.0, w_m: 12.0, bays: 4, draw: "plain upper floor over shops: render, simple windows, an occasional AC unit and blank sign"}
+  v1_galpon:        {h_m: 6.0, w_m: 12.0, bays: 2, draw: "industrial shed / big box wall: corrugated metal sheeting over a low block plinth, one large roller door"}
+  v1_perimeter_wall: {h_m: 2.2, w_m: 12.0, bays: 3, draw: "front garden wall: rendered wall 0.8 m with iron railing (reja) above between piers, one bay a solid metal gate"}

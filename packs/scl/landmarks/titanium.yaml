@@ -1,0 +1,25 @@
+name: Titanium La Portada
+overture_id: 8c6a6449-9653-4d40-8110-74f05c88b6eb
+area_m2: 2681
+match: [-33.4131291, -70.6037779]
+bearing: 103            # its straight east side; the west side is the curved one
+floors: 55
+simplify: 0.3
+max_verts: 40
+colors: {wall: [1.0, 1.0, 1.0], end: [1.0, 1.0, 1.0], rim: [0.93, 0.93, 0.91], fin: [0.92, 0.92, 0.90],
+         mast: [0.80, 0.81, 0.82], roof: [0.48, 0.48, 0.50]}
+note: >-
+  Senarq (Senerman, Weil), 2010. 55 storeys of ~3.5 m, roof 194 m (Wikipedia; 195 m to the helipad, CTBUH), OSM 200 m
+  with the masts. The footprint is the real plan: the long curved flank (facets under 9 m) in bright blue glass with
+  horizontal storey bands, the straight ends (9-25 m) white-framed with deep sunshade blades and white vertical fins,
+  the long straight east side glass. A white rim round the top; two thin masts on the roof (their height is a guess).
+parts:
+  - {type: ptower, z0: 0, z1: 188.0, top: 194.0, k_top: 0.97, power: 3.0, segments: 3, lite_segments: 1,
+     mat: lm_titanium_glass, by_length: [[9.0, lm_titanium_glass, wall], [25.0, lm_titanium_end, end]],
+     rim: {h: 6.0, out: 0.5, down: 1.0, mat: plaster, color: rim}}
+  - {type: fins, z0: 0, z1: 188.0, step: 3.0, depth: 0.9, t: 0.35, min_edge: 9.0, max_edge: 25.0, k_top: 0.98,
+     mat: plaster, color: fin, lite: false}
+  - {type: mast, anchor: box, s: -6.0, d: "45%", z0: 194.0, z1: 204.0, r0: 0.5, r1: 0.15, sides: 6,
+     mat: metal, color: mast}
+  - {type: mast, anchor: box, s: 6.0, d: "60%", z0: 194.0, z1: 202.0, r0: 0.45, r1: 0.15, sides: 6,
+     mat: metal, color: mast}

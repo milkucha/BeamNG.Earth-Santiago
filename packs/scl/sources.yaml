@@ -1,0 +1,21 @@
+# Which source gives each building value, best first. Read by pipeline/sources/merge.py (the merge step) and checked by
+# tools/validate_pack.py. Sources are the plug-ins of pipeline/sources/ (osm, overture, open_buildings).
+#
+#   upstream  sources BeamNG.Earth itself reads at run time (its own OSM and Overture attributes). The engine uses their
+#             values first, so the run-time file open_heights.json is built from the other sources only, and in every
+#             `rank:` list the upstream sources must come first.
+#   rank      per standard field (height_m, height_max_m, floors, year, use, material, name) the sources in order: a
+#             building's value is the first one in the list that has it. A field left out is not merged.
+#
+# Santiago's order today (decision 010): OSM or Overture floors and height first, then the Open Buildings floors band.
+# The engine reads only `floors` and `height_max_m` through open_heights.json (floors from the Open Buildings median
+# height, the tower flag from its tallest part); the other fields are merged and counted in source_coverage.json.
+upstream: [osm, overture]
+rank:
+  floors: [osm, overture, open_buildings]
+  height_m: [osm, overture]
+  height_max_m: [open_buildings]
+  year: [osm]
+  use: [osm, overture]
+  material: [osm, overture]
+  name: [osm, overture]

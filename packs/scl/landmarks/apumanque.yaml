@@ -1,0 +1,17 @@
+name: Centro Comercial Apumanque (Las Condes)
+overture_id: ec635b78-d6ef-45bb-9af0-4644ebd9a1ba
+area_m2: 15720
+match: [-33.4097757, -70.5681616]
+bearing: 73
+floors: 3
+simplify: 1.0
+max_verts: 22
+# Apumanque (1981, Manquehue / Apoquindo): a squat block in brown brick with a dark window strip under its coping, a
+# glazed entrance. ~14 m (estimate). Comuna inside the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.86, 0.8, 0.7]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 14.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_brick, fit: repeat}}}
+  - {type: stage, anchor: facade, s: -5.0, d: 6.0, w: 20.0, dep: 14.0, z1: 16.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: -5.0, d: -4.0, dep: 3.0, w: 24.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: -5.0, w: 20.0, z0: 13.15, z1: 15.65, skin: {band: ml_name_b, bay: 0, n: 1}}

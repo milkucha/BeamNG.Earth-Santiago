@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_east_a bands sheet (task lm_east): the Costanera Center podium and the Escuela Militar. Bands in slot
+# order (slot 0 at the top). Drawn by packs/scl/code/bands/lm_east_a.py. Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  mall_ground:   {h_m: 8.5, w_m: 12.0, bays: 2, draw: "Costanera Center podium, street level: shop / entrance glazing under a dark canopy fascia, blank sign panels, light grey 1.5 m cladding panels above"}
+  mall_upper:    {h_m: 8.5, w_m: 12.0, bays: 2, draw: "the podium's upper level: grey cladding panels with a recessed dark glass ribbon on silver mullions"}
+  mall_blank:    {h_m: 8.5, w_m: 12.0, bays: 4, draw: "the podium's blank cladding: grey panels, a louvred plant-room vent here and there"}
+  em_ground:     {h_m: 4.5, w_m: 6.4, bays: 1, draw: "Escuela Militar wing, ground floor: sand concrete with exposed-aggregate plinth, square steel window (red-brown frame, small panes), string course"}
+  em_upper:      {h_m: 4.0, w_m: 6.4, bays: 1, draw: "Escuela Militar wing, upper floor: sand concrete, square steel window with red-brown frame"}
+  em_colonnade:  {h_m: 15.0, w_m: 6.4, bays: 1, draw: "the Hall de Honor's front: a colossal square pier at each bay edge, a three-storey recessed steel-framed glass screen between, doors at the foot"}
+  em_attic:      {h_m: 6.0, w_m: 6.4, bays: 2, draw: "the attic over the piers: plain frieze with a relief band (no lettering), cornice, row of small square windows, terracotta coping"}
+  em_top:        {h_m: 4.0, w_m: 6.4, bays: 1, draw: "an Escuela Militar wing's top floor: square window, short parapet with terracotta coping"}

@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_d_b bands sheet (task landmarks_d): La Chascona, the Museo Nacional de Historia Natural, the Museo de
+# la Memoria, the Basilica de Lourdes, in their own colours (tint white). Drawn by packs/scl/code/bands/lm_d_b.py.
+
+kind: bands
+bands:
+  ld_chas_house:     {h_m: 7.0, w_m: 10.0, bays: 2, draw: "La Chascona: bay 0 the street house, cobalt blue render over a river-boulder base with white lattice doors and grilles; bay 1 the upper house, blue boards, white railings and big windows"}
+  ld_mnhn_wing:      {h_m: 13.0, w_m: 8.0, bays: 2, draw: "the Museo Nacional de Historia Natural's wings: white-cream render, round-arched ground-floor windows, upper windows with balconettes, pilasters, cornice and balustrade"}
+  ld_mnhn_portico:   {h_m: 20.0, w_m: 18.0, bays: 1, draw: "its portico: four giant columns in antis between pilastered piers, a balcony between them, doors, entablature and a plain attic"}
+  ld_mem_mesh:       {h_m: 16.0, w_m: 26.0, bays: 1, draw: "the Museo de la Memoria's box: green oxidised-copper mesh panels behind glass, crossed by pale diagonal struts"}
+  ld_mem_base:       {h_m: 4.5, w_m: 8.0, bays: 2, draw: "its recessed glazed base: dark glass, concrete piers, a pale soffit band"}
+  ld_lourdes_front:  {h_m: 27.0, w_m: 20.0, bays: 1, draw: "the Basilica de Lourdes' front block: cream render, a great round-arched stained-glass window over pale blue doors, ornamental pier strips, a cross, stone side blocks"}
+  ld_lourdes_wall:   {h_m: 16.0, w_m: 8.0, bays: 2, draw: "its nave walls: cream render over a stone base, tall round-headed windows in pairs, a stepped cornice"}
+  ld_lourdes_tower:  {h_m: 10.0, w_m: 5.5, bays: 1, draw: "its campanile's shaft: cream render, a narrow ornamental strip up the middle between slit windows, a round opening"}

@@ -1,0 +1,46 @@
+name: Correo Central (Palacio de los Gobernadores)
+overture_id: 1f0d339b-ffbb-4e8d-a456-42139b63e699     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 1793
+match: [-33.4368688, -70.6510246]
+bearing: 173            # its front on the Plaza de Armas (north side, west end)
+floors: 3
+simplify: 0.6
+max_verts: 20
+# Tiffou's post office (1882) on the colonial governors' palace, its mansard storey and central dome by Larrain Bravo
+# (1908): cream-white stone, a rusticated ground storey of arched grilled windows over a dark granite socle
+# (co_ground), a principal storey of windows on balustered balconettes (co_upper), the cornice and a low balustrade
+# at 11.7 m; a slate mansard with stone dormers; the recessed centre between two giant Corinthian columns
+# (co_portal) under a curved slate dome crowned by a box of oculi (co_attic). Heights scaled on a passer-by in the
+# frontal photos (refs n05, 50 px/m on the 32.6 m front): +-10 %.
+colors: {wall: [0.88, 0.85, 0.78], trim: [0.94, 0.92, 0.86], roof: [0.45, 0.45, 0.45], slate: [0.36, 0.37, 0.39]}
+parts:
+  - {type: w_walls, storeys: [6.5, 5.2], faces: {front: [co_ground, co_upper], sides: [co_ground, co_upper]},
+     plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_balustrade, z: 11.7, h: 1.0, t: 0.35, band: mo_balustrade, color: trim, min_edge: 4.0,
+     edges: [front, left, right]}
+  # the mansard storey and its dormers
+  - {type: prism, inset: 0.8, z0: 11.7, z1: 15.8, top_inset: 2.6, mat: lm_slate, color: slate, roof_mat: roof_flat,
+     roof_color: roof}
+  - {type: w_walls, "on": rect, s: -12.6, w: 2.6, d: 0.4, dep: 2.0, z0: 11.9, storeys: [3.2],
+     faces: {front: [co_dormer], sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, color: trim, lite: false,
+     roof_mat: roof_zinc, roof_color: slate}
+  - {type: w_walls, "on": rect, s: -8.6, w: 2.6, d: 0.4, dep: 2.0, z0: 11.9, storeys: [3.2],
+     faces: {front: [co_dormer], sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, color: trim, lite: false,
+     roof_mat: roof_zinc, roof_color: slate}
+  - {type: w_walls, "on": rect, s: 8.6, w: 2.6, d: 0.4, dep: 2.0, z0: 11.9, storeys: [3.2],
+     faces: {front: [co_dormer], sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, color: trim, lite: false,
+     roof_mat: roof_zinc, roof_color: slate}
+  - {type: w_walls, "on": rect, s: 12.6, w: 2.6, d: 0.4, dep: 2.0, z0: 11.9, storeys: [3.2],
+     faces: {front: [co_dormer], sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, color: trim, lite: false,
+     roof_mat: roof_zinc, roof_color: slate}
+  # the centre: the recessed portal, the giant columns, the dome's three-window dormer, the dome and its crown
+  - {type: w_walls, "on": rect, w: 12, d: -0.3, dep: 10, storeys: [11.7], faces: {front: [co_portal],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_colonnade, w: 7.6, n: 2, r: 0.55, d: -1.8, z0: 0, z1: 10.3, base: 0.6, capital: 0.9, color: trim,
+     entablature: 1.4, entablature_dep: 2.4}
+  - {type: revolve, d: 4.7, clamp: false, segments: 4, rot: 45, mat: lm_slate, color: slate,
+     profile: [[9.4, 11.7], [9.3, 13.6], [8.6, 15.6], [7.0, 16.9], [5.4, 17.3]]}
+  - {type: w_walls, "on": rect, w: 5.6, d: -0.6, dep: 1.6, z0: 11.7, storeys: [4.6], faces: {front: [co_dormer],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, color: trim, roof_mat: roof_zinc, roof_color: slate}
+  - {type: w_walls, "on": rect, w: 7.6, d: 0.9, dep: 7.6, z0: 17.3, storeys: [3.0], faces: {all: [co_attic]},
+     plain: plaster, color: trim, roof_mat: roof_flat, roof_color: roof}

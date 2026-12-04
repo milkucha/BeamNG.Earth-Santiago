@@ -1,0 +1,14 @@
+name: Torreón mirador, Cerro Santa Lucía
+overture_id: de1628e7-57f5-449e-83a3-bb2562a97b70
+area_m2: 47
+match: [-33.4403061, -70.6434515]
+bearing: 0
+floors: 2
+simplify: 0.2
+max_verts: 10
+# The brick look-out turret at the hill's top (OSM w1148332192, man_made=tower, 'torreón mirador'): bare brick,
+# a pointed-arch door and window, a crenellated top (photo 'Torre del Castillo Hidalgo', 2023).
+colors: {wall: [0.85, 0.64, 0.55], roof: [0.50, 0.48, 0.46]}
+parts:
+  - {type: prism, z1: 6.2, mat: brick, color: wall}
+  - {type: merlons, z: 6.2, h: 0.9, w: 0.9, gap: 0.7, t: 0.4, mat: brick, color: wall}

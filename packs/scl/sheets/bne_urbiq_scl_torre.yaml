@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_torre bands sheet: residential towers outside the core. Layout rules: README.md in this folder. Drawn by
+# packs/scl/code/bands/nw_torre.py; references: data/reference/torre_res/ (look only).
+
+kind: bands
+bands:
+  tw_gb_a:   {h_m: 2.5, w_m: 12.0, bays: 4, draw: "glass-balcony tower floor: 4 bays of 3 m, a 2.3 m slider behind a glass balustrade, pale slab edge, few blinds, plants, an AC unit"}
+  tw_gb_b:   {h_m: 2.5, w_m: 12.0, bays: 4, draw: "tw_gb_a variant: blinds down, balconies glazed in by their owners, washing, more AC"}
+  tw_gh_a:   {h_m: 2.4, w_m: 19.2, bays: 8, draw: "'ghetto vertical' floor: 8 bays of 2.4 m of off-white prefab panel, one small punched slider each, a coloured stripe at the slab, AC units, cables, no balconies"}
+  tw_gh_b:   {h_m: 2.4, w_m: 19.2, bays: 8, draw: "tw_gh_a variant: more blinds and AC units"}
+  tw_lobby:  {h_m: 3.6, w_m: 12.0, bays: 4, draw: "tower podium: glazed lobby with a lit desk between stone columns, a canopy, planters, a barred window bay"}
+  tw_podium: {h_m: 3.6, w_m: 12.0, bays: 4, draw: "residential podium over parking: steel ramp gate, louvred vents over a fence, a small shop with a roller shutter and blank sign, dirt and tags"}
+  tw_side:   {h_m: 2.5, w_m: 12.0, bays: 4, draw: "blank tower end wall: concrete with long rain streaks, a joint every 3 m, a stair window every second bay"}
+  tw_top:    {h_m: 2.8, w_m: 12.0, bays: 4, draw: "tower top floor: recessed terrace behind a railing, glazed doors, a deep parapet cap"}

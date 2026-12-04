@@ -1,0 +1,46 @@
+name: Fuente Alemana (Parque Forestal)
+overture_id: null       # no building in the map: OSM has the basin as amenity=fountain (w729764782)
+area_m2: 171
+match: [-33.4366306, -70.6363955]
+bearing: 180            # the park's main walk
+floors: 1
+simplify: 0.3
+max_verts: 16
+standalone: true
+outline: [[-33.4365955, -70.6364868], [-33.4366595, -70.6364964], [-33.4366619, -70.636483], [-33.4366771, -70.636481],
+          [-33.4366819, -70.6364273], [-33.4366691, -70.6364072], [-33.4366763, -70.6363794],
+          [-33.4366811, -70.6363511], [-33.4366715, -70.6363209], [-33.4366587, -70.6363065],
+          [-33.4366427, -70.636295], [-33.4366203, -70.6362941], [-33.4366051, -70.6363142],
+          [-33.4365899, -70.6363334], [-33.4365907, -70.6363602], [-33.4365891, -70.6363919],
+          [-33.4365819, -70.636389], [-33.4365779, -70.6364542], [-33.4365851, -70.6364686],
+          [-33.4365963, -70.6364695]]
+# The German colony's gift for the centenary (Gustav Eberlein, 1912; data/landmark_refs/22_fuente_alemana): a
+# granite basin of low steps (OSM's outline, ~19 x 12 m), a bronze boat with a square sail carrying a group of
+# figures, a standing man at the mast holding a flag up (~7.5 m), and behind it a pile of rough rocks with a condor
+# on top (~7.5 m), the water falling from the rocks. Sizes from the photos against the people round it. Bronze and
+# rock are tiles (lm_patina, lm_rubble); the figures are rough revolved bodies.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.70, 0.68, 0.64], granite: [0.72, 0.70, 0.66], bronze: [0.32, 0.38, 0.32],
+         rock: [0.85, 0.80, 0.72]}
+parts:
+  # the stepped basin and its water
+  - {type: prism, z1: 0.3, mat: lm_ashlar, color: granite, roof_mat: lm_ashlar, roof_color: granite}
+  - {type: shell, inset: 0.6, z1: 0.75, lid: false, skins: {all: "@lm_ashlar"}, color: granite}
+  - {type: prism, inset: 0.6, z1: 0.6, mat: lm_ashlar, color: granite, roof_mat: lm_water, roof_color: [1, 1, 1]}
+  # the rocks and the condor
+  - {type: revolve, anchor: box, s: 4.5, d: 6.5, clamp: false, segments: 7, rot: 17, mat: lm_rubble, color: rock,
+     profile: [[4.2, 0.3], [3.7, 2.2], [2.8, 4.0], [1.6, 5.8], [0.8, 6.6], [0.0, 6.9]]}
+  - {type: figure, anchor: box, s: 4.6, d: 6.5, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.45, 6.7], [0.55, 7.1], [0.3, 7.6], [0.0, 7.9]],
+     arms: {z: 7.3, len: 1.7, drop: -0.5, t: 0.35, t_end: 0.15, shoulder: 0.3, spread: 5}}
+  # the boat: hull, sail, the man at the mast and the seated group
+  - {type: extrude, anchor: box, z0: 0.6, z1: 2.4, skins: {all: "@lm_patina"}, color: bronze, roof_mat: lm_patina,
+     roof_color: bronze, outline: [[-8.0, 6.0], [-5.5, 4.6], [0.5, 4.4], [1.5, 6.0], [0.5, 7.6], [-5.5, 7.4]]}
+  - {type: w_slab, anchor: box, s: -2.4, d: 6.2, t: 0.12, mat: lm_patina, color: bronze,
+     outline: [[-1.8, 2.6], [1.6, 2.6], [1.9, 6.2], [-1.4, 6.6]]}
+  - {type: figure, anchor: box, s: -6.0, d: 5.9, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.55, 2.4], [0.5, 3.6], [0.4, 4.6], [0.2, 4.8], [0.25, 5.1], [0.0, 5.4]],
+     arms: {z: 4.6, len: 1.6, drop: -1.4, t: 0.25, t_end: 0.15, shoulder: 0.35, spread: 10}}
+  - {type: figure, anchor: box, s: -3.2, d: 6.0, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[1.3, 2.4], [1.1, 3.2], [0.6, 3.9], [0.3, 4.2], [0.0, 4.5]]}
+  - {type: mast, anchor: box, s: -4.4, d: 6.0, z0: 2.4, z1: 7.4, r0: 0.12, r1: 0.06, sides: 4, mat: lm_patina,
+     color: bronze}

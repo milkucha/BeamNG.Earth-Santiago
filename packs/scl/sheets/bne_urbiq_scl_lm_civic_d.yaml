@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_civic_d bands sheet: the Bolsa de Comercio and the Edificio Ariztia (packs/scl/code/bands/lm_civic.py).
+# Near-white stone (the tint gives the beige-grey); slate, iron, timber, glass in their own colours. Layout: README.md.
+
+kind: bands
+bands:
+  bo_ground: {h_m: 6.0, w_m: 7.0, bays: 2, draw: "Bolsa ground storey: banded rustication, grilled round-arched windows, Greek-key band"}
+  bo_giant:  {h_m: 9.0, w_m: 7.0, bays: 2, draw: "Bolsa giant order over two storeys: engaged columns, windows on iron balconies, carved panels, entablature"}
+  bo_attic:  {h_m: 4.5, w_m: 7.0, bays: 2, draw: "Bolsa mansard storey seen from the street: slate with a stone dormer per bay"}
+  bo_prow:   {h_m: 21.0, w_m: 9.0, bays: 1, draw: "the Bolsa's prow: arched door in rusticated stone, paired columns, arched and square windows on iron balconies, the curved pediment with the clock"}
+  az_base:   {h_m: 9.0, w_m: 7.2, bays: 2, draw: "Edificio Ariztia base: timber shopfronts with transoms between stone piers, mezzanine windows, the balcony slab"}
+  az_upper:  {h_m: 3.5, w_m: 7.2, bays: 2, draw: "Edificio Ariztia office storey: two sash windows per bay in jointed stone, aprons"}
+  az_top:    {h_m: 4.0, w_m: 7.2, bays: 2, draw: "Edificio Ariztia top storey: windows between scrolled consoles carrying the deep modillioned cornice"}
+  az_tower:  {h_m: 12.5, w_m: 6.0, bays: 1, draw: "a face of Ariztia's corner tower head: arched window, open loggia with balcony, window between columns, blank tablet, cornice"}

@@ -1,0 +1,21 @@
+[package]
+name = "urbiq_native"
+version = "0.1.0"
+edition = "2021"
+description = "Run-time engine of Urbiquitous in Rust: geometry kernel, classifier (building mesher follows)."
+publish = false
+
+[lib]
+name = "urbiq_native"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+blake2 = "0.10"
+pyo3 = { version = "0.30", optional = true, features = ["extension-module", "abi3-py310", "generate-import-lib"] }
+
+[features]
+# The Python module (src/py.rs, tools/build_native.py); off for cargo test, which links no Python
+python = ["dep:pyo3"]

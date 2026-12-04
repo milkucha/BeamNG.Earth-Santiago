@@ -1,0 +1,14 @@
+name: Portal La Reina (car park)
+overture_id: 16c2bbfe-c559-4ae4-b19a-8a9bec263425
+area_m2: 8047
+match: [-33.4278684, -70.5395418]
+bearing: 173
+floors: 3
+simplify: 1.0
+max_verts: 24
+# Portal La Reina's car-park building (the map's 'Estacionamiento Jumbo'): three open decks (estimate), its sign over
+# the entry. Comuna inside the area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.8, 0.79, 0.76]}
+parts:
+  - {type: shell, z1: 9.0, roof_mat: concrete, roof_color: deck, skins: {all: {band: ml_parking, fit: repeat, vrep: true}}}
+  - {type: decal, side: front, at: 0.0, c: 2.0, w: 10.0, z0: 6.4, z1: 7.65, skin: {band: ml_name_g, bay: 1, n: 1}}

@@ -1,0 +1,23 @@
+# Early 1900s two-three storey continuous-facade house. Fields and families: README.md in this folder.
+
+label: "Early 1900s two-three storey continuous-facade house"
+floors: [2, 3]
+floor_h: 3.8
+ground_h: 4.0
+families:
+  - name: default
+    weight: 1.0
+    ground: [rowhouse_ground]
+    upper: [rowhouse_1900]
+    top: null
+    side: null
+roof: [[flat, 0.5], [gabled, 0.5]]
+pitch: 20
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.60, 0.60, 0.58], [0.52, 0.44, 0.38]]], [bne_urbiq_scl_roof_tile, [[0.68, 0.40, 0.30]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.90, 0.86, 0.74], [0.84, 0.80, 0.72], [0.78, 0.72, 0.62], [0.88, 0.76, 0.66], [0.76, 0.80, 0.80], [0.93, 0.91, 0.86]]
+cornice: 0.35
+parapet: 0.6
+balcony: 0.0
+setback_top: 0.0
+continuous: true

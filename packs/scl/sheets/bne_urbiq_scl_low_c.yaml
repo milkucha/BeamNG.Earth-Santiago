@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_low_c bands sheet: street commerce (Meiggs, Alameda, Providencia, Apoquindo).
+# Slot order = list order. Layout rules: README.md. References: out/tex_low/observations.md.
+
+kind: bands
+bands:
+  cm_ground_b:          {h_m: 4.0, w_m: 12.0, bays: 3, draw: "Meiggs commerce: full-height roller shutters, most down, a continuous blank sign band over the whole front (2.95-3.9 m), goods at an open shop, tags on the closed ones"}
+  cm_ground_c:          {h_m: 4.0, w_m: 12.0, bays: 3, draw: "Meiggs galeria entrance and glazed shops under a deep fascia (3.0-3.85 m), aluminium frames, AC units over the fascia"}
+  cm_upper_b:           {h_m: 3.0, w_m: 12.0, bays: 4, draw: "upper floor covered by metal cladding panels or an advertising band, small windows behind, AC units"}
+  cm_upper_c:           {h_m: 3.0, w_m: 12.0, bays: 4, draw: "1900s commerce upper floor: tall windows with moulded heads and grilles, posters, flaking paint"}
+  ch_ground_a:          {h_m: 4.0, w_m: 12.0, bays: 3, draw: "house converted to a shop: a shopfront cut into a house wall under a blank fascia board (2.9-3.5 m), a house window with grille, a door; tiled eave line"}
+  ch_ground_b:          {h_m: 4.0, w_m: 12.0, bays: 3, draw: "converted house as a cafe or shop: a fabric awning over the glazing (fascia 3.0-3.6 m), a terrace railing, a timber door"}
+  ch_upper:             {h_m: 3.0, w_m: 12.0, bays: 4, draw: "upper floor of a converted house or strip centre: house windows with shutters or blinds, a blank sign panel and an AC unit in some bays"}
+  sc_ground_a:          {h_m: 4.0, w_m: 12.0, bays: 2, draw: "strip centre: aluminium-framed glass units between square columns under a continuous flat canopy fascia (3.2-4.0 m) with a blank sign box per unit"}

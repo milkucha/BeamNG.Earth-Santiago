@@ -1,0 +1,8 @@
+# The shop signs' glyph atlas (task signs): one 1024 x 1024 map, not repeating (`m` only sets the metres its pixels
+# stand for). Drawn by packs/scl/code/bands/signs_tile.py from urbiq/signs. Colour white and flat; the letters' and the
+# boards' coverage is in the data map, which the material uses as its opacity (see urbiq/signs/atlas.py).
+
+tiles:
+  bne_urbiq_scl_signs:
+    m: [10.24, 10.24]
+    draw: "glyph atlas of the shop signs: two script-drawn stroke fonts (a plain sans and a bold condensed), digits, Spanish accents, and a solid cell for the boards; white, with the coverage in the data map"

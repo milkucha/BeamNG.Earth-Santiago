@@ -1,0 +1,15 @@
+# The bne_urbiq_scl_lm_west_a bands sheet: Estacion Central (packs/scl/landmarks/estacion_central*.yaml), drawn by
+# packs/scl/code/bands/lm_west_ec.py in their own colours. Bands with bays 1 are single faces (the gable, the clock,
+# the pavilions' fronts): a landmark piece maps the whole band over the face (packs/scl/code/landmarks/pieces_west.py).
+# Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  ec_gable:       {h_m: 13.9, w_m: 49.2, bays: 1, draw: "the shed's open end from the springing to the ridge: one deep raking lattice girder (cornice, top chord, small X lattice with rosettes, middle chord, deep X-braced panels between posts, the curved lower chord with pendant drops), haunches into the column heads, end brackets; sage-green iron over the dark underside"}
+  ec_clock:       {h_m: 7.0, w_m: 4.4, bays: 1, draw: "the clock's iron aedicule at the apex: fluted plinth, volutes, a white dial with ticks and hands, a shell, the curved hood"}
+  ec_pav_ground:  {h_m: 6.5, w_m: 16.0, bays: 1, draw: "a pavilion's ground storey on the Alameda: a wide glazed entrance between paired Tuscan columns, an arched window with lunette in each corner bay, triglyph frieze and cornice; cream"}
+  ec_pav_upper:   {h_m: 6.0, w_m: 16.0, bays: 1, draw: "a pavilion's upper storey: a big lunette window in a deep arch at the middle, blind panels with segmental pediments between pilasters, a frieze of brackets and the cornice; cream"}
+  ec_pav_attic:   {h_m: 2.4, w_m: 16.0, bays: 1, draw: "the pavilion's attic: a plain sign panel (no lettering) between piers, pierced balustrades either side, a cornice; cream"}
+  ec_wing_ground: {h_m: 6.0, w_m: 10.0, bays: 2, draw: "the side wings' platform side, ground storey: round arches on rusticated piers with white archivolts and keystones, glazed doors with fanlights or a kiosk; ochre"}
+  ec_wing_upper:  {h_m: 5.0, w_m: 10.0, bays: 2, draw: "the wings' upper storey: tall windows in white surrounds with hoods, a white cornice on brackets; ochre"}
+  ec_wing_outer:  {h_m: 6.0, w_m: 10.0, bays: 2, draw: "the wings' street side, ground storey: barred windows or a panelled door over a grey plinth, rusticated, painted-over patches; ochre"}

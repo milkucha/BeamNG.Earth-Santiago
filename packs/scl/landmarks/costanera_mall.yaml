@@ -1,0 +1,16 @@
+name: Costanera Center (mall)
+overture_id: 43aac515-9feb-4475-b883-692f9dbd295f
+area_m2: 27496
+match: [-33.4180053, -70.6066613]
+bearing: 211            # Av. Andres Bello / the Mapocho
+floors: 6
+simplify: 2.0
+max_verts: 28
+colors: {wall: [0.86, 0.87, 0.88], roof: [0.50, 0.50, 0.51]}
+note: >-
+  Costanera Center's podium (Cencosud, 2012): six shopping levels, ~45 m (OSM). Light grey aluminium / stone cladding
+  in 1.5 m panels, shop and entrance glazing under a dark canopy at street level, recessed dark glass ribbons higher up
+  (references: data/reference/landmarks/costanera_mall). Drawn as five 8.5 m bands, each about one and a half levels.
+parts:
+  - {type: body, floors: 5, ground_h: 8.5, floor_h: 8.5, facades: all, cornice: 0.0, parapet: 2.0,
+     bands: {ground: mall_ground, upper: mall_upper, top: mall_blank}}

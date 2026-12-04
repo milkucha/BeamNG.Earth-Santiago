@@ -1,0 +1,23 @@
+# Social housing walk-up block. Fields and families: README.md in this folder.
+
+label: "Social housing walk-up block"
+floors: [3, 5]
+floor_h: 2.6
+ground_h: 2.6
+families:
+  - name: default
+    weight: 1.0
+    ground: [social_block]
+    upper: [social_block]
+    top: null
+    side: [social_block]
+roof: [[gabled, 0.7], [flat, 0.3]]
+pitch: 12
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.58, 0.40, 0.34]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.90, 0.80, 0.56], [0.84, 0.60, 0.48], [0.66, 0.78, 0.74], [0.90, 0.88, 0.82], [0.72, 0.76, 0.86], [0.86, 0.72, 0.60]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

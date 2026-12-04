@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_civic_b bands sheet: the Real Audiencia (Museo Historico Nacional), the Municipalidad and the ex
+# Congreso Nacional's portico (packs/scl/code/bands/lm_civic.py). Near-white walls (each landmark's tint gives its
+# paint or stone). Bays-1 bands are single faces. Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  ra_ground:  {h_m: 6.0, w_m: 8.0, bays: 2, draw: "Real Audiencia ground storey: grey socle, round-headed grilled windows, pilaster strips, string course"}
+  ra_upper:   {h_m: 5.5, w_m: 8.0, bays: 2, draw: "Real Audiencia (and Teatro wings) upper storey: French windows on iron balconettes under hoods, pilaster strips, entablature"}
+  ra_front:   {h_m: 11.5, w_m: 9.0, bays: 1, draw: "Real Audiencia frontispiece: the arched portal between paired pilasters, a long iron balcony with two French windows, entablature"}
+  ra_tower:   {h_m: 8.5, w_m: 6.5, bays: 1, draw: "a face of the Real Audiencia's clock stage: arched bell opening on an iron balcony, the clock dial, cornice"}
+  mu_ground:  {h_m: 6.5, w_m: 9.0, bays: 2, draw: "Municipalidad (and others) ground storey: dark granite socle with basement grilles, banded rustication, grilled arched windows"}
+  mu_upper:   {h_m: 6.0, w_m: 9.0, bays: 2, draw: "Municipalidad (and others) principal storey: windows on balustered aprons under triangular and segmental pediments by turns, pilasters"}
+  mu_attic:   {h_m: 3.0, w_m: 9.0, bays: 2, draw: "Municipalidad attic: a square window per bay between short pilasters, cornice"}
+  cg_portico: {h_m: 16.0, w_m: 20.0, bays: 1, draw: "ex Congreso, the wall behind the Corinthian portico: three arched doors, three arched windows on a balcony, panelled pilasters, entablature"}

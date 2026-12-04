@@ -1,0 +1,20 @@
+# Santiago's road bridges (adapter/bridges.py, installed as server/sclbridges.py): inside the area upstream's jersey
+# parapets on ordinary road decks give way to a Mapocho railing: a low concrete plinth, see-through iron bars
+# (bne_urbiq_scl_rejas' pw_reja_full band at half scale) and square pillars at the ends and every pillar_every_m.
+
+# OSM way ids left to upstream (a bridge modelled as a landmark, or one that should keep its stock parapets).
+# The landmark bridges (packs/scl/landmarks/puente_*.yaml): Arzobispo's two decks, Pio Nono's road, cycleway and two
+# footways (its railing runs on the outer edges), Los Carros.
+skip_ways: [605345575, 25888197, 207815697, 988341174, 988344953, 988341172, 112315475]
+
+# road classes whose decks keep upstream's jersey barriers (the urban motorways' viaducts)
+keep_classes: [motorway, motorway_link, trunk, trunk_link]
+
+band: pw_reja_full
+band_scale: 0.5         # the band's 2.2 m x 12 m drawn at this scale: 1.1 m high ...
+rail_bottom_m: 0.20     # ... from here (its own kerb hidden in the plinth): the top rail at 1.3 m over the deck
+plinth_w_m: 0.30
+plinth_h_m: 0.35
+pillar_m: 0.45          # square
+pillar_h_m: 1.40
+pillar_every_m: 10.0

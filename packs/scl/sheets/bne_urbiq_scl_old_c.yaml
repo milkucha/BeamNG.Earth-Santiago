@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_old_c bands sheet (tex_old): neoclassic families, in slot order (slot 0 at the top). Layout rules:
+# README.md in this folder. Drawn by packs/scl/code/bands/old_neo.py; references and measurements:
+# MAIN/out/tex_old/observations.md.
+
+kind: bands
+bands:
+  neo_bank:     {h_m: 4.5, w_m: 12.0, bays: 3, draw: "banking-district palace ground floor: polished granite plinth with vents, deeply V-jointed rustication, round-headed hall windows behind iron grilles with voussoirs and keystones, a bronze door in some bays, entablature on consoles"}
+  neo_upper_b:  {h_m: 4.0, w_m: 12.0, bays: 3, draw: "neo_upper's paired windows and pilaster strips with a balcony on consoles across most pairs and louvred shutters closed in some windows"}
+  neo_upper_c:  {h_m: 4.0, w_m: 12.0, bays: 3, draw: "neo_upper's paired windows without hoods, persianas down, more AC units"}
+  neo_shops:    {h_m: 4.5, w_m: 12.0, bays: 4, draw: "1920s block ground floor: shops and roller shutters between piers clad in dark granite or travertine, blank signs in a stone band 3.20-3.95 m, the building's bronze-and-glass door in some bays"}
+  neo_flat_a:   {h_m: 4.0, w_m: 12.0, bays: 4, draw: "1920s stucco block upper floor: render scored in 0.5 m bands, single French windows 1.2 x 2.3 m behind iron guard rails, some with a hood"}
+  neo_flat_b:   {h_m: 4.0, w_m: 12.0, bays: 4, draw: "as neo_flat_a with wooden persianas part way down and split AC units"}
+  neo_flat_c:   {h_m: 4.0, w_m: 12.0, bays: 4, draw: "as neo_flat_a with small balconies on consoles in some bays, a plant"}
+  neo_flat_top: {h_m: 4.0, w_m: 12.0, bays: 4, draw: "1920s block top floor: shorter windows, frieze, a heavy cornice on brackets blackened underneath"}

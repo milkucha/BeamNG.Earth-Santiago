@@ -1,0 +1,10 @@
+# The bne_urbiq_scl_facade_apt bands sheet: bands in slot order (slot 0 at the top). Layout rules and how to add a band:
+# README.md in this folder. Band names are the contract: archetypes name them.
+
+kind: bands
+bands:
+  social_block:     {h_m: 2.6, w_m: 12.0, bays: 4, draw: "social housing walk-up floor: painted render, small aluminium sliding window, tiny service window, clothes-line balcony slot every second bay"}
+  midrise_balcony:  {h_m: 2.7, w_m: 12.0, bays: 3, draw: "1970-2000 apartment floor: wide sliding glass door behind a continuous balcony with solid white parapet and shadow below the slab above"}
+  midrise_glassbal: {h_m: 2.7, w_m: 12.0, bays: 3, draw: "post-2000 apartment floor: floor-to-ceiling glazing behind a balcony with a glass balustrade and thin metal handrail, white slab edges"}
+  midrise_plain:    {h_m: 2.7, w_m: 12.0, bays: 4, draw: "apartment side/rear floor: plain render with one medium aluminium window per bay"}
+  lobby:            {h_m: 4.0, w_m: 12.0, bays: 3, draw: "apartment / office lobby ground floor: full-height dark glazing between stone-clad piers, one bay with a canopied entrance"}

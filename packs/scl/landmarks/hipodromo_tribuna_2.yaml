@@ -1,0 +1,19 @@
+name: Hipodromo Chile, second stand
+overture_id: c18b315f-a994-4eea-b227-d67b519757f6
+area_m2: 2774
+match: [-33.4058898, -70.6664449]
+bearing: 35             # the track
+floors: 3
+simplify: 0.6
+max_verts: 10
+# The stand south-east of the main one along the home straight (see hipodromo_tribuna): the same terraces and glazed
+# boxes, one storey lower (~14 m, roof ~15 m; the photos show it lower than the main stand). Outside today's area.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.62, 0.62, 0.60], conc: [0.80, 0.79, 0.76], post: [0.85, 0.85, 0.84]}
+parts:
+  - {type: d_rake, "on": rect, anchor: box, s: 0, w: 96%, d: 0, dep: 11.0, z0: 0.8, z1: 4.5, mat: lm_steps,
+     side_mat: concrete, color: conc}
+  - {type: shell, "on": rect, anchor: box, s: 0, w: 96%, d: 11.0, dep: 19.0, z1: 14.0,
+     skins: {front: {band: ld_hip_stand, fit: repeat, v: [0.22, 1.0]}, all: {band: ld_hip_back, fit: repeat}}}
+  - {type: slab, anchor: box, s: 0, w: 97%, d: -1.0, dep: 31.0, z0: 14.6, z1: 15.3, mat: concrete, color: conc,
+     roof_mat: roof_flat, collide_solid: true}
+  - {type: columns, anchor: box, s: 0, d: 0.5, w: 92%, n: 7, c: 0.4, z0: 4.5, z1: 14.6, mat: metal, color: post}

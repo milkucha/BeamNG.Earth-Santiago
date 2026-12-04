@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_ml_a bands sheet (task malls): the shared kit of Santiago's shopping malls. Wall bands are drawn
+# near-white (the part's band_color tints them); glass, steel, cars and plants keep their own colours. Drawn by
+# packs/scl/code/bands/ml_malls.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  ml_wall_lo:      {h_m: 6.0, w_m: 24.0, bays: 2, draw: "a mall's blank ground storey: precast panels with 3 m joints, a dark plinth, a steel service door, a vent louvre and a red fire cabinet per bay, dirt and streaks"}
+  ml_wall_hi:      {h_m: 8.0, w_m: 24.0, bays: 2, draw: "its blank upper volume: large composite panels in a 4 x 2 m grid, faint tone changes panel to panel, a recessed reveal, a metal coping and rain streaks"}
+  ml_mall_atrium:  {h_m: 16.0, w_m: 24.0, bays: 1, draw: "a glazed entrance atrium: two storeys of lit mall behind a curtain wall, slab edges, sliding doors in a dark steel portal, solid piers and a fascia panel on top"}
+  ml_mall_shops:   {h_m: 6.0, w_m: 24.0, bays: 4, draw: "street-level shopfronts of an urban mall: lit shop windows in aluminium frames, a coloured blank sign board per shop, plain wall above"}
+  ml_parking:      {h_m: 3.0, w_m: 16.0, bays: 2, draw: "an open car-park deck: concrete spandrel with a painted rail, the dark deck with car roofs and ceiling lamps, columns, the slab edge"}
+  ml_anchor:       {h_m: 9.0, w_m: 24.0, bays: 1, draw: "an anchor store's block: horizontal ribbed metal cladding, a framed blank sign board, a glazed door under a canopy, coping"}
+  ml_green_wall:   {h_m: 8.0, w_m: 12.0, bays: 2, draw: "a living green wall (Plaza Egana): planted modules in a steel grid, mixed greens with drier patches, irrigation lines, a concrete planter"}
+  ml_brick:        {h_m: 8.0, w_m: 12.0, bays: 2, draw: "Apumanque's brown brick cladding: brick courses, a concrete band, a dark recessed window strip under the coping"}

@@ -1,0 +1,53 @@
+name: Torre Entel
+overture_id: null       # not a building in Overture (OSM man_made=communications_tower)
+area_m2: 214
+match: [-33.4446525, -70.6560761]
+bearing: 0              # round; its frame faces the Alameda
+floors: 18
+simplify: 0.3
+standalone: true        # the map has no footprint for it: the adapter adds `outline` as one
+# OSM way 462866500 (ODbL), the widest antenna deck's outline (16.5 m across); its building:parts give the
+# heights: the shaft (9.7 m across) to 85 m, the head (12.2 m) 85-108 m, a deck 97.5-99 m, the top drum (8.5 m)
+# 108-118 m, the mast to 127.35 m. Overpass answer: MAIN/data/reference/_api/overpass_entel.json
+outline: [[-33.4445762, -70.6560847], [-33.4445810, -70.6561095], [-33.4445916, -70.6561317],
+          [-33.4446068, -70.6561495], [-33.4446256, -70.6561614], [-33.4446465, -70.6561664],
+          [-33.4446677, -70.6561642], [-33.4446875, -70.6561550], [-33.4447006, -70.6561428],
+          [-33.4447043, -70.6561394], [-33.4447168, -70.6561188], [-33.4447239, -70.6560948],
+          [-33.4447252, -70.6560694], [-33.4447204, -70.6560445], [-33.4447099, -70.6560223],
+          [-33.4446947, -70.6560046], [-33.4446759, -70.6559927], [-33.4446550, -70.6559876],
+          [-33.4446438, -70.6559887], [-33.4446338, -70.6559898], [-33.4446140, -70.6559991],
+          [-33.4445972, -70.6560146], [-33.4445846, -70.6560352], [-33.4445774, -70.6560593]]
+colors: {wall: [1.0, 1.0, 1.0], concrete: [0.78, 0.76, 0.71], deck: [0.80, 0.79, 0.76], mast: [0.75, 0.76, 0.78]}
+parts:
+  # the fluted shaft and its flared collar
+  - {type: w_drum, at: centroid, r: 4.85, z0: 0, z1: 80.0, segments: 16, lite_segments: 8, band: en_shaft,
+     stack: 10.0, lid: false, mat: concrete, color: wall, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 4.85, r_top: 6.1, z0: 80.0, z1: 85.0, segments: 16, lite_segments: 8,
+     mat: concrete, color: concrete, lid: false, collide_solid: false}
+  # the head: a glazed ring, the screen, a deck, the blue glazed band
+  - {type: w_drum, at: centroid, r: 6.1, z0: 85.0, z1: 97.5, segments: 16, lite_segments: 8, band: en_head,
+     lid: false, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 6.9, z0: 92.6, z1: 93.1, segments: 16, lite_segments: 8, mat: concrete,
+     color: deck, under: true, lite: false, collide_solid: false}
+  # the open antenna decks: slabs 16.5 m across, the equipment core between them
+  - {type: w_drum, at: centroid, r: 8.25, z0: 97.5, z1: 98.0, segments: 16, lite_segments: 8, mat: concrete,
+     color: deck, under: true, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 6.6, z0: 98.0, z1: 101.0, segments: 16, lite_segments: 8, band: en_antenna,
+     lid: false, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 8.25, z0: 101.0, z1: 101.5, segments: 16, lite_segments: 8, mat: concrete,
+     color: deck, under: true, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 6.6, z0: 101.5, z1: 104.5, segments: 16, lite_segments: 8, band: en_antenna,
+     lid: false, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 8.0, z0: 104.5, z1: 105.0, segments: 16, lite_segments: 8, mat: concrete,
+     color: deck, under: true, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 6.3, z0: 105.0, z1: 108.0, segments: 16, lite_segments: 8, band: en_antenna,
+     lid: false, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 7.2, z0: 108.0, z1: 108.5, segments: 16, lite_segments: 8, mat: concrete,
+     color: deck, under: true, collide_solid: false}
+  # the top drum and the lattice mast
+  - {type: w_drum, at: centroid, r: 4.24, z0: 108.5, z1: 118.0, segments: 12, lite_segments: 6, band: en_antenna,
+     stack: 3.2, mat: concrete, color: concrete, collide_solid: false}
+  - {type: w_drum, at: centroid, r: 1.1, r_top: 0.55, z0: 118.0, z1: 127.35, segments: 4, mat: metal, color: mast,
+     collide_solid: false}
+  # collision: the shaft and the head as one closed solid to the mast's top
+  - {type: w_drum, at: centroid, r: 4.85, z0: 0, z1: 127.35, segments: 8, collide_only: true}

@@ -1,0 +1,25 @@
+name: La Vega Central (main hall)
+overture_id: aabed9ae-5b9d-4761-8855-3fdbe699a7b1
+area_m2: 6236
+match: [-33.4287815, -70.6486869]
+bearing: 106            # Nueva Rengifo
+floors: 2
+simplify: 0.8
+max_verts: 12
+# Santiago's wholesale fruit and vegetable market in Recoleta (data/landmark_refs/d31_vega): long low sheds of
+# corrugated sheet on steel posts, a deep canopy along each long front whose fascia is one green band of signs (drawn
+# plain: no brand names), green railings and gates below, crates and stalls in the shade; low monitor roofs along the
+# ridge. Walls ~8.5 m, canopy 5-8.2 m and 5 m deep, monitors to ~10.5 m: estimates against the people and cars.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.72, 0.72, 0.70], green: [1.0, 1.0, 1.0], steel: [0.55, 0.55, 0.53]}
+parts:
+  - {type: shell, z1: 8.5, roof_mat: roof_zinc,
+     skins: {front: {band: ld_vega_front, fit: repeat}, back: {band: ld_vega_front, fit: repeat},
+             all: {band: ld_vega_side, fit: repeat}}}
+  - {type: c_canopy, side: front, out: 5.0, z0: 5.0, z1: 8.2, mat: ld_vega_fascia, color: green,
+     under_mat: metal, under_color: steel}
+  - {type: c_canopy, side: back, out: 5.0, z0: 5.0, z1: 8.2, mat: ld_vega_fascia, color: green,
+     under_mat: metal, under_color: steel}
+  - {type: box, anchor: box, s: 0, w: 88%, d: 30%, dep: 7.0, z0: 8.5, z1: 9.4, mat: roof_zinc, roof: gable,
+     ridge: width, rise: 1.2, overhang: 0.3, roof_mat: roof_zinc}
+  - {type: box, anchor: box, s: 0, w: 88%, d: 62%, dep: 7.0, z0: 8.5, z1: 9.4, mat: roof_zinc, roof: gable,
+     ridge: width, rise: 1.2, overhang: 0.3, roof_mat: roof_zinc}

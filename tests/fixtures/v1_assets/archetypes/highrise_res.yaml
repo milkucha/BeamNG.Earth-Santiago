@@ -1,0 +1,23 @@
+# Apartment tower after 2000. Fields and families: README.md in this folder.
+
+label: "Apartment tower after 2000"
+floors: [15, 30]
+floor_h: 2.7
+ground_h: 4.0
+families:
+  - name: default
+    weight: 1.0
+    ground: [lobby]
+    upper: [midrise_glassbal]
+    top: null
+    side: [midrise_plain]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.55, 0.55, 0.55]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.94, 0.94, 0.92], [0.86, 0.86, 0.84], [0.90, 0.86, 0.78], [0.70, 0.72, 0.74]]
+cornice: 0.0
+parapet: 1.2
+balcony: 1.4
+setback_top: 0.5
+continuous: false

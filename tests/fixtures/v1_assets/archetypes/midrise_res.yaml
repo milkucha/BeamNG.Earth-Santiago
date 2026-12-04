@@ -1,0 +1,23 @@
+# Apartment building 1970-2000. Fields and families: README.md in this folder.
+
+label: "Apartment building 1970-2000"
+floors: [6, 18]
+floor_h: 2.7
+ground_h: 4.0
+families:
+  - name: default
+    weight: 1.0
+    ground: [lobby]
+    upper: [midrise_balcony]
+    top: null
+    side: [midrise_plain]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.93, 0.92, 0.88], [0.88, 0.84, 0.74], [0.80, 0.62, 0.50], [0.85, 0.80, 0.70], [0.76, 0.76, 0.74]]
+cornice: 0.0
+parapet: 1.1
+balcony: 1.2
+setback_top: 0.4
+continuous: false

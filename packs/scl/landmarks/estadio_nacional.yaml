@@ -1,0 +1,22 @@
+name: Estadio Nacional Julio Martinez Pradanos (Coliseo Central)
+overture_id: 604f7f03-bc39-4439-8b20-e394bb7a02e6
+area_m2: 46339
+match: [-33.4644574, -70.6106887]
+bearing: 277            # Av. Grecia's side, the marathon gate's plaza
+floors: 5
+simplify: 1.5
+max_verts: 24
+# The national stadium in Nunoa (1938, stands enlarged 1962, remodelled 2009-10; data/landmark_refs/d39_nacional:
+# Commons photos of the outside and the bowl): a 284 x 193 m oval, its white outer wall with a band of
+# maroon-framed windows over the entrances, a thin white canopy on brackets round the top over the upper stands; inside
+# open stands round an athletics track and the pitch. OSM: 32 m (height=32, likely to the floodlights). Wall ~18 m,
+# canopy edge ~19.5 m and ~12 m deep, stands to ~16 m: estimates against the gates and people in the 2023 photo. The
+# floodlight masts and the marathon tower stand outside the outline: left out. Stands and roofs as shapes, no seats.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.94, 0.94, 0.93], under: [0.62, 0.62, 0.62]}
+parts:
+  - {type: c_bowl, wall_z: 18.0, roof_in_z: 19.5, roof_t: 0.8, open: [260.0, 170.0], fascia_h: 1.0,
+     roof_mat: plaster, roof_color: roof, under_mat: concrete, under_color: under,
+     fascia: {tile: plaster, color: [0.95, 0.95, 0.94]}, skins: {all: {band: ld_nac_wall, fit: repeat}},
+     pitch_mat: ld_track, stands: {pitch: [178.0, 96.0], z0: 0.6, z: 16.0, k: 0.92, mat: lm_steps}}
+  - {type: prism, "on": rect, anchor: box, s: 0, w: 105.0, d: 62.5, dep: 68.0, z0: 0.0, z1: 0.42, mat: plaster,
+     color: [0.35, 0.45, 0.25], roof_mat: lm_pitch, roof_color: [1.0, 1.0, 1.0], collide: false}

@@ -1,0 +1,30 @@
+name: Bolsa de Comercio de Santiago
+overture_id: 0b090101-34f0-4002-b18e-596958e5ac39     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 2672
+match: [-33.4426812, -70.6516309]
+bearing: 333            # the rounded prow at the fork of La Bolsa and Nueva York
+floors: 4
+simplify: 0.6
+max_verts: 18
+# Jequier's exchange (1913-17) on its wedge of a block: beige-grey stone; a rusticated ground storey of arched grilled
+# windows (bo_ground), a giant order of engaged columns over two storeys (bo_giant) to the cornice at 15 m, a slate
+# mansard storey with stone dormers (bo_attic); at the prow the door, paired columns, the curved pediment with the
+# clock (bo_prow), and the slate dome on a drum with its open lantern and spire (top about 32 m). Heights from the
+# prow photo (refs n15), its ground storey taken as 6 m: +-15 %.
+colors: {wall: [0.82, 0.78, 0.70], trim: [0.84, 0.80, 0.72], roof: [0.45, 0.45, 0.45], slate: [0.36, 0.38, 0.44]}
+parts:
+  - {type: w_walls, storeys: [6.0, 9.0], faces: {all: [bo_ground, bo_giant]}, plain: plaster, min_edge: 3.0,
+     roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, inset: 0.7, z0: 15.0, storeys: [4.5], faces: {all: [bo_attic]}, plain: lm_slate, plain_color: slate,
+     min_edge: 3.0, roof_mat: roof_zinc, roof_color: roof}
+  # the prow, its drum, dome, lantern and spire
+  - {type: w_walls, "on": rect, s: 0.6, w: 9, d: -0.3, dep: 9, storeys: [21.0], faces: {front: [bo_prow],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_drum, s: 0.6, d: 4.4, r: 4.0, z0: 21.0, z1: 22.4, segments: 12, lite_segments: 8, mat: plaster,
+     color: trim, lid: false, collide_solid: false}
+  - {type: revolve, s: 0.6, d: 4.4, clamp: false, segments: 12, mat: lm_slate, color: slate,
+     dome: {r: 4.3, z0: 22.4, rise: 4.3, rings: 4}}
+  - {type: w_drum, s: 0.6, d: 4.4, r: 1.1, z0: 26.5, z1: 28.6, segments: 8, mat: plaster, color: trim, lite: false,
+     collide_solid: false}
+  - {type: revolve, s: 0.6, d: 4.4, clamp: false, segments: 8, mat: plaster, color: trim, lite: false,
+     profile: [[1.4, 28.6], [1.0, 29.3], [0.35, 30.2], [0.12, 31.6], [0.0, 32.0]]}

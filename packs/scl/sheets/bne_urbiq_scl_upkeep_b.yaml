@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_upkeep_b bands sheet: clean twins of weathered bands, for buildings that are kept up (urbiq/upkeep.py,
+# rules.yaml `upkeep:`). Each is its original drawn again with no graffiti, no painted-over patches, no flaking and a
+# third of the grime (packs/scl/code/bands/upkeep.py), same size and same window places. Layout rules: README.md here.
+
+kind: bands
+bands:
+  blq_g_paint_clean: {h_m: 2.6, w_m: 24, bays: 8, draw: "blq_g_paint (bne_urbiq_scl_bloque) without graffiti or patches, little grime"}
+  blq_g_brick_clean: {h_m: 2.6, w_m: 24, bays: 8, draw: "blq_g_brick (bne_urbiq_scl_bloque) without graffiti or patches, little grime"}
+  blq_gable_clean: {h_m: 2.6, w_m: 24, bays: 8, draw: "blq_gable (bne_urbiq_scl_bloque) without graffiti or patches, little grime"}
+  blq_b_clean: {h_m: 2.6, w_m: 24, bays: 8, draw: "blq_b (bne_urbiq_scl_bloque) without graffiti or patches, little grime"}
+  gl_masonry_clean: {h_m: 6, w_m: 24, bays: 4, draw: "gl_masonry (bne_urbiq_scl_low_d) without graffiti or patches, little grime"}
+  gl_box_clean: {h_m: 6, w_m: 24, bays: 4, draw: "gl_box (bne_urbiq_scl_low_d) without graffiti or patches, little grime"}
+  gl_upper_clean: {h_m: 6, w_m: 12, bays: 2, draw: "gl_upper (bne_urbiq_scl_low_b) without graffiti or patches, little grime"}

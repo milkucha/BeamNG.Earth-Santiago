@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_low_d bands sheet: strip centre pavilion, masonry workshops, big boxes, and the garden walls that
+# stand in front of houses (every perimeter band is 2.2 m x 12 m in 3 bays, so they mix along one front).
+# Slot order = list order. Layout rules: README.md. References: out/tex_low/observations.md.
+
+kind: bands
+bands:
+  sc_ground_b:          {h_m: 4.0, w_m: 12.0, bays: 2, draw: "pavilion shops / galeria front: dark metal canopy with a blank sign box (3.1-3.8 m), glazed fronts, a roller shutter, a stair entrance"}
+  gl_masonry:           {h_m: 6.0, w_m: 24.0, bays: 4, draw: "masonry workshop front: rendered and painted brick or block, a roller shutter and a sheet-steel door under a big blank painted sign band (4.0-5.4 m), barred high windows, tags"}
+  gl_box:               {h_m: 6.0, w_m: 24.0, bays: 4, draw: "big-box store: horizontal profiled-metal panels over a dark concrete plinth, a coloured band at the top (5.2-6.0 m), one entrance bay with a canopy and glass doors, an emergency door"}
+  pw_solid:             {h_m: 2.2, w_m: 12.0, bays: 3, draw: "solid painted wall 2.2 m with a sliding steel vehicle gate in one bay of three, tags and repainted patches"}
+  pw_brick_hedge:       {h_m: 2.2, w_m: 12.0, bays: 3, draw: "low brick wall 0.9 m with brick piers and a clipped hedge behind rising to 2.1 m"}
+  pw_security:          {h_m: 2.2, w_m: 12.0, bays: 3, draw: "tall white wall with electric-fence wires on top, a steel pedestrian door in one bay of three"}
+  pw_wood:              {h_m: 2.2, w_m: 12.0, bays: 3, draw: "low rendered wall 0.5 m with a horizontal timber slat fence on it between piers, a timber gate in one bay of three"}
+  pw_gates:             {h_m: 2.2, w_m: 12.0, bays: 3, draw: "gate bays: bay 0 a pedestrian bar gate in a wall, bay 1 a sliding solid vehicle gate, bay 2 swing bar gates for a car"}

@@ -1,0 +1,11 @@
+# See-through iron fronts (rejas) of Santiago's houses: urbiq/frontwall.py runs them along a front like the pw_* bands
+# of bne_urbiq_scl_low_d (every band 2.2 m x 12 m in 3 bays). The material is alpha-tested (urbiq/textures/export.py OPACITY):
+# the data map is the opacity, 0 between the bars. References: data/reference/rejas/.
+
+kind: bands
+bands:
+  pw_reja_low:     {h_m: 2.2, w_m: 12.0, bays: 3, draw: "plinth 0.4-0.6 m (render, stone or brick) with iron bars to 1.6-1.8 m and spear tips, a pillar at each bay edge, see-through"}
+  pw_reja_full:    {h_m: 2.2, w_m: 12.0, bays: 3, draw: "iron bars from a low kerb to 1.9 m between thin posts, spear tips, rust at the foot, see-through"}
+  pw_reja_mixed:   {h_m: 2.2, w_m: 12.0, bays: 3, draw: "plinth 0.5-0.9 m, bars to 1.9 m, masonry pillars at bay edges, a clipped hedge behind some bays"}
+  pw_reja_top:     {h_m: 2.2, w_m: 12.0, bays: 3, draw: "wall 1.0-1.3 m with iron bars above it to 2.1 m, pillars at bay edges"}
+  pw_reja_gates:   {h_m: 2.2, w_m: 12.0, bays: 3, draw: "iron gate bays: bay 0 a pedestrian gate between pillars with plinth and bars either side, bay 1 a sliding bar gate, bay 2 swing leaves"}

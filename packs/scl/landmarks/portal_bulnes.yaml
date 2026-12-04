@@ -1,0 +1,19 @@
+name: Portal Bulnes (south of Paseo Phillips)
+overture_id: a44bcf32-3c33-40bc-897d-4b08933ae32a     # Overture 2026-10-21.0 (OSM relation 10078386, ODbL): the live map's outline
+area_m2: 1519
+match: [-33.4380161, -70.6495417]     # the mean of its outer ring's vertices
+bearing: 262            # its 51 m front on the east side of Plaza de Armas, facing west
+floors: 6
+simplify: 0.8
+max_verts: 14
+# The Portal Bulnes, which replaced the Portal Mac-Clure (Ricardo Brown for Carlos Mac Clure) after its 1927 fire; the
+# 1930-32 building is credited to Jorge Arteaga (open sources disagree on the date). A ground arcade of round arches
+# over the shops (bu_arcade, 5.8 m), plain storeys of tall windows with iron balconettes on every second bay
+# (bu_upper), a top storey under a deep bracketed cornice and a parapet (bu_top). OSM says 16.8 m / 6 levels; the
+# photos show a taller block, so the model takes 18.9 m, +-3 m. Pale-grey stone with a weathered ochre cast (guess).
+# Which of the two Overture footprints either side of Paseo Phillips is the "Portal Bulnes" proper is not settled in
+# the open sources: both are drawn alike (portal_bulnes_norte.yaml).
+colors: {wall: [0.84, 0.78, 0.66], trim: [0.90, 0.85, 0.75], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [5.8, 3.2, 3.2, 3.2, 3.5], faces: {all: [bu_arcade, bu_upper, bu_upper, bu_upper,
+     bu_top]}, plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}

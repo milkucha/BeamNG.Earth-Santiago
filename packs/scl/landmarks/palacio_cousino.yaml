@@ -1,0 +1,20 @@
+name: Palacio Cousiño
+overture_id: f8ed9fdf-6cfd-4005-a55e-6eb553b2461d     # Overture 2026-10-21.0 (the live map's release), ODbL
+area_m2: 1210
+match: [-33.4521643, -70.6566627]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 80             # its front on calle Dieciocho (east), behind the garden railing
+floors: 2
+simplify: 0.4
+# References: MAIN data/landmark_refs/01_palacio_cousino (refs.md: Commons photos 2009-2017, the palace's facade
+# plaque, Mapillary). Paul Lathoud, 1875-78, French Second Empire: two tall storeys of pale pink-beige render with
+# white dressings, a balustrade with urns; the mapped outline has the entrance recessed between two wings, the
+# garden bow on the south. Heights read off the photos against the 5 m bays: ground storey 6 m, the cornice at
+# 11.3 m, the balustrade's top ~14 m, the central pediment to ~16.5 m. Unsure: the roof behind the balustrade
+# (flat here), the 1927 fire's changes.
+colors: {wall: [1.0, 1.0, 1.0], plaster: [0.90, 0.85, 0.80], trim: [0.95, 0.94, 0.90], roof: [0.42, 0.43, 0.44],
+         iron: [0.12, 0.12, 0.12]}
+parts:
+  - {type: shell, z1: 14.0, roof_mat: roof_flat, skins: {all: {band: co_front, fit: repeat}}}
+  - {type: stage, s: 0, d: 4.4, w: 12.0, dep: 1.2, z1: 14.0, skins: {front: co_center, all: "@plaster"}, color: plaster,
+     lid: false}
+  - {type: pediment, s: 0, d: 3.9, w: 12.4, t: 1.0, z: 14.0, h: 2.4, mat: plaster, color: trim}

@@ -1,0 +1,41 @@
+# Street commerce, one-two storeys. Fields and families: README.md in this folder.
+# Families from street photos (out/tex_low/observations.md):
+#   meiggs           Barrio Meiggs / Alameda by Estacion Central: shutters, sign bands, cladding over old fronts
+#   converted_house  a house with a shop front cut in (Av. Providencia, Apoquindo, neighbourhood corners)
+#   strip_centre     Apoquindo strip centres and pavilions: glass units under a canopy fascia
+
+label: "Street commerce, one-two storeys"
+floors: [1, 2]
+floor_h: 3.0
+ground_h: 4.0
+families:
+  - name: meiggs
+    weight: 0.45
+    ground: [shop_low, cm_ground_b, cm_ground_c]
+    upper: [shop_upper, cm_upper_b, cm_upper_c]
+    top: null
+    side: [shop_upper, cm_upper_c]
+  - name: converted_house
+    weight: 0.30
+    ground: [ch_ground_a, ch_ground_b]
+    upper: [ch_upper, shop_upper]
+    top: null
+    side: [ch_upper]
+  - name: strip_centre
+    weight: 0.25
+    ground: [sc_ground_a, sc_ground_b]
+    upper: [ch_upper, cm_upper_b]
+    top: null
+    side: [ch_upper]
+roof: [[flat, 0.8], [gabled, 0.2]]
+pitch: 10
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.50, 0.50, 0.50]]], [bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52]]]]
+wall: bne_urbiq_scl_plaster
+# whites and creams, then the strong painted fronts of Meiggs: salmon, red, lime yellow, blue, green, ochre
+palette: [[0.93, 0.92, 0.88], [0.90, 0.88, 0.82], [0.92, 0.84, 0.66], [0.94, 0.76, 0.66], [0.80, 0.42, 0.38],
+          [0.88, 0.90, 0.50], [0.62, 0.74, 0.88], [0.70, 0.84, 0.72], [0.90, 0.72, 0.44], [0.80, 0.80, 0.78]]
+cornice: 0.0
+parapet: 0.8
+balcony: 0.0
+setback_top: 0.0
+continuous: true

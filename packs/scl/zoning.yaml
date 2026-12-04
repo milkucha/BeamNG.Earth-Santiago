@@ -1,0 +1,121 @@
+# How the zone polygons are made: read by pipeline/zoning.py, which writes zones_corridor.json and zones_open.json.
+# Which archetypes a zone gets is rules.yaml's business (`zones:`, by the zone's `type`). Docs:
+# docs/scope/area_interface.md.
+
+# The pilot corridor's zones: the 600 m corridor (axis.json) cut across the axis at these reference points, west
+# to east. Each runs from the previous cut to `to`; type = id.
+corridor:
+  - {id: pajaritos, to: Las Rejas}
+  - {id: estacion_central, to: Estación Central}
+  - {id: meiggs_republica, to: Los Héroes}
+  - {id: centro, to: Santa Lucía}
+  - {id: lastarria_san_borja, to: Baquedano}
+  - {id: providencia_west, to: Pedro de Valdivia}
+  - {id: providencia_core, to: Tobalaba}
+  - {id: el_golf, to: Escuela Militar}
+  - {id: apoquindo_mid, to: Manquehue}
+  - {id: los_dominicos, to: Los Dominicos}
+corridor_margin_m: 1.0      # zone polygons reach this far past the corridor's buffer_m (the area test decides)
+
+cells:
+  size_m: 250
+  min_buildings: 6
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The rest of the area (zones_open.json, committed): cells of `cells.size_m`, each cut at comuna borders, typed by the
+# first row of `open.types` whose `when` its buildings match (footprints >= 25 m2 whose centre is in the part). A part
+# with fewer than `cells.min_buildings` takes its comuna neighbours' most common type (none: no zone, rules.yaml
+# default_zone).
+# Made by pipeline/zoning.py from open data only: the footprints' size, density and attributes (Overture
+# class and floors, OSM building tags, OSM start_date), OSM land use and place names (pipeline/open_data.py), the OSM
+# heritage polygons, and the hand-written character of each comuna below. © OpenStreetMap contributors, Overture
+# Maps Foundation (ODbL).
+#
+# What stands in for a cell's year and quality:
+#   year     the comuna's `era` (the median construction year of its buildings, from general knowledge, a guess to
+#            within ~10-15 years), moved by what the cell shows: inside an OSM heritage polygon at most `heritage_era`; an estate
+#            name (Villa X, Poblacion X) clamps it to `estate_era`; a mostly-apartments cell is `apartment_era_add`
+#            years younger.
+#   quality  the comuna's `income` (1 best .. 5 inferior: a hand-written guess from the comuna's reputation and
+#            the 2017 census income deciles) plus `plot_adjust` by the cell's median footprint (small plots are
+#            poorer, big plots richer) and `estate_quality_add` in a named estate.
+# Per comuna: income, era. The `when` keys of `types` (a [lo, hi] range each, unknown never matches; `comuna`: a list
+# of names): n, coverage (footprint area / land area), med_area (median footprint, m2), year, quality, big_low_share
+# (footprint area in buildings of 1500 m2 or more with at most 3 floors), high_share (8+ floors), mid_share (3-5 floors), plus
+#   industry_share  footprint area tagged industrial / warehouse / hangar, or inside OSM landuse=industrial
+#   estate_share    share of the cell's buildings inside an OSM landuse=residential named Villa / Poblacion /
+#                   Conjunto / Condominio / Loteo / Parcelacion or within estate_place_m of such a place name
+#   heritage_share  share of the cell's buildings inside an OSM heritage polygon (sparse: OSM has few)
+#   apt_share       footprint area tagged apartments, or with 8+ floors (Overture / OSM), over the cell's footprint area
+#   comm_share      footprint area tagged commercial / retail / office or inside OSM landuse=commercial / retail
+# (high_share and mid_share exist as before, from the floors Overture and OSM state: about 3 % of footprints.)
+open:
+  estate_place_m: 250
+  heritage_era: 1930
+  estate_era: [1960, 1995]
+  apartment_era_add: 25
+  estate_quality_add: 0.8
+  plot_adjust:                # [median footprint m2 upper bound, quality added], first row that fits
+    - [60, 1.0]
+    - [80, 0.7]
+    - [110, 0.35]
+    - [180, 0.0]
+    - [260, -0.3]
+    - [380, -0.7]
+    - [100000, -1.1]
+  # Revised 2026-12-02 from open knowledge only (predictions: docs/zones/knowledge_predictions.md). `era` is a footprint-weighted median, so towers (small footprints, many
+  # floors) pull it less than their floor area would. Named areas with their own character: neighbourhoods.yaml.
+  comunas:
+    # the 1860-1930 adobe and brick grid holds most footprint; 2000s towers and 1930-60s offices are small footprints
+    Santiago:         {income: 3.0, era: 1938}
+    # Patronato and Bellavista 1890-1940 in the south, 1950-80s poblaciones and villas north of the cemetery
+    Recoleta:         {income: 3.8, era: 1950}
+    # 1920-60 workers' houses and factories west of Matucana, few towers
+    Quinta Normal:    {income: 3.7, era: 1952}
+    # made in 1981 from erradicaciones and poblaciones of the 1960s-80s: small brick and light houses
+    Lo Prado:         {income: 4.2, era: 1968}
+    # 1930-60 houses, rail yards and sheds; the 2010s tower boom is a small share of footprint
+    Estación Central: {income: 3.7, era: 1957}
+    # 1930-55 chalets and paired houses hold most footprint; 1960-2010 towers on the avenues
+    Providencia:      {income: 2.0, era: 1955}
+    # 1925-60 chalets and the 1960s estates (Villa Frei, Olímpica); the 2005-20 tower boom on Irarrázaval
+    Ñuñoa:            {income: 2.6, era: 1957}
+    # houses of the 1960s-90s east of Tobalaba, towers since 1985 along Apoquindo and in El Golf
+    Las Condes:       {income: 1.8, era: 1981}
+    # CORVI villas from the late 1960s, then the 1980s-2000s developer villas and condominiums
+    La Florida:       {income: 3.5, era: 1986}
+    # 1955-85 houses on big plots, Villa La Reina's self-built estate, little height
+    La Reina:         {income: 2.3, era: 1973}
+    # 1950-70 villas (Villa Macul, Santa Julia), industry on Vicuña Mackenna, 2010s towers
+    Macul:            {income: 3.4, era: 1966}
+    # 1970-90 tomas and poblaciones (Lo Hermida, La Faena) then 1995-2015 gated condominiums
+    Peñalolén:        {income: 3.7, era: 1988}
+    # 1960s-90s big houses on big plots, some apartment buildings since 1990
+    Vitacura:         {income: 1.5, era: 1979}
+    # mostly 1985-2010 SERVIU and developer housing; the old town is a small part
+    Puente Alto:      {income: 4.0, era: 1996}
+    # (era lowered from 1988 to 1982 by the user on 3 Dec, decision 027) 1960s-80s poblaciones and 1990s SERVIU villas in a small urban pocket at the east edge, Ciudad de los Valles since
+    # 2001, sheds and the airport between, farmland in the west (docs/zones/knowledge_predictions.md, 2026-12-03)
+    Pudahuel:         {income: 4.0, era: 1982}
+  types:
+    - {type: industrial, when: {big_low_share: [0.5, 1]}}
+    - {type: industrial, when: {industry_share: [0.4, 1]}}
+    - {type: highrise_east, when: {high_share: [0.3, 1], comuna: [Providencia, Las Condes, Vitacura, Ñuñoa, La Reina]}}
+    - {type: highrise_new, when: {high_share: [0.3, 1]}}
+    - {type: highrise_east, when: {apt_share: [0.3, 1], comuna: [Providencia, Las Condes, Vitacura, Ñuñoa, La Reina]}}
+    - {type: highrise_new, when: {apt_share: [0.3, 1]}}
+    - {type: old_centre, when: {heritage_share: [0.5, 1], coverage: [0.35, 1], comuna: [Santiago, Recoleta, Estación Central, Quinta Normal]}}
+    - {type: old_centre, when: {year: [1500, 1940], coverage: [0.35, 1]}}
+    - {type: poblacion, when: {year: [1980, 2100], mid_share: [0.3, 1], quality: [3.75, 5]}}
+    - {type: poblacion, when: {estate_share: [0.5, 1], quality: [3.4, 5]}}
+    - {type: tract_9010, when: {year: [1985, 2100], med_area: [0, 130], quality: [3.5, 5]}}
+    - {type: poblacion, when: {quality: [4.25, 5]}}
+    - {type: poblacion, when: {quality: [3.75, 5], med_area: [0, 90]}}
+    - {type: pericentral, when: {year: [1500, 1958]}}
+    - {type: estates_6080, when: {year: [1955, 1990], mid_share: [0.15, 1]}}
+    - {type: suburban, when: {quality: [1, 3.4], coverage: [0, 0.35]}}
+    - {type: estates_6080, when: {year: [1955, 1990]}}
+    - {type: suburban, when: {quality: [1, 3.4]}}
+    - {type: tract_9010, when: {year: [1985, 2100], quality: [3.5, 5]}}
+    - {type: pericentral, when: {coverage: [0.2, 1]}}
+    - {type: suburban, when: {}}

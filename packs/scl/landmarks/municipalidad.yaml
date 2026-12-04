@@ -1,0 +1,38 @@
+name: Municipalidad de Santiago (Edificio Consistorial)
+overture_id: 8f9b8852-0a1c-490d-a29f-60832e3b4144     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 1953
+match: [-33.4369835, -70.6503555]
+bearing: 173            # its front on the Plaza de Armas (north side, east end)
+floors: 3
+simplify: 0.6
+max_verts: 18
+# The Edificio Consistorial (Joannon, 1891; rebuilt after the 1891 fire): cream render on a dark granite socle; a
+# rusticated ground storey of arched grilled windows (mu_ground), a principal storey with alternating pediments
+# (mu_upper), the cornice at 12.5 m and an attic (mu_attic) to 15.5 m; on the plaza a portico: three arches below,
+# a balcony, four giant columns and a pediment with the city's arms, statues on the roofline. Heights from the 2022
+# corner photo (refs n07), storeys taken as 6.5 / 6 / 3 m from the window proportions: +-15 %.
+colors: {wall: [0.94, 0.91, 0.82], trim: [0.96, 0.94, 0.88], roof: [0.45, 0.45, 0.45], bronze: [0.34, 0.37, 0.33]}
+parts:
+  - {type: w_walls, storeys: [6.5, 6.0, 3.0], faces: {front: [mu_ground, mu_upper, mu_attic],
+     sides: [mu_ground, mu_upper, mu_attic]}, plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}
+  # the portico on the plaza: balcony, giant columns, pediment, statues
+  - {type: box, w: 15, d: -2.6, dep: 2.6, z0: 6.3, z1: 6.8, mat: plaster, color: trim}
+  - {type: w_colonnade, w: 13, n: 4, r: 0.45, d: -2.2, z0: 6.8, z1: 14.6, base: 0.5, capital: 0.8, color: trim,
+     entablature: 1.0, entablature_dep: 2.8}
+  - {type: w_pediment, w: 15, d: -2.6, t: 2.8, z: 15.6, h: 3.0, mat: plaster, color: trim, roof_mat: roof_zinc,
+     roof_color: roof}
+  - {type: w_balustrade, "on": rect, w: 15, d: -2.6, dep: 2.8, z: 15.5, h: 0.4, t: 0.4, band: mo_balustrade,
+     color: trim, edges: [front], finials: {every: 4.6, h: 2.4, w: 0.55, edges: [front]}}
+  # statues on the roofline (as in the photos: bronze figures on pedestals over the cornice)
+  - {type: box, s: -16.5, w: 1.0, d: 0.1, dep: 1.0, z0: 15.5, z1: 16.4, mat: plaster, color: trim, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: -16.5, d: 0.6, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.38, 16.4], [0.46, 16.9], [0.30, 17.5], [0.14, 17.8], [0.0, 18.05]], lite: false, collide: false}
+  - {type: box, s: -10.5, w: 1.0, d: 0.1, dep: 1.0, z0: 15.5, z1: 16.4, mat: plaster, color: trim, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: -10.5, d: 0.6, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.38, 16.4], [0.46, 16.9], [0.30, 17.5], [0.14, 17.8], [0.0, 18.05]], lite: false, collide: false}
+  - {type: box, s: 10.5, w: 1.0, d: 0.1, dep: 1.0, z0: 15.5, z1: 16.4, mat: plaster, color: trim, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: 10.5, d: 0.6, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.38, 16.4], [0.46, 16.9], [0.30, 17.5], [0.14, 17.8], [0.0, 18.05]], lite: false, collide: false}
+  - {type: box, s: 16.5, w: 1.0, d: 0.1, dep: 1.0, z0: 15.5, z1: 16.4, mat: plaster, color: trim, lite: false, collide: false}
+  - {type: figure, anchor: facade, s: 16.5, d: 0.6, clamp: false, segments: 6, mat: lm_patina, color: bronze,
+     profile: [[0.38, 16.4], [0.46, 16.9], [0.30, 17.5], [0.14, 17.8], [0.0, 18.05]], lite: false, collide: false}

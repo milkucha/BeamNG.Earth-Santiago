@@ -1,0 +1,33 @@
+# Espigon C 'Isla de Pascua' (2018): a T2 pier, wavy roof.
+# Footprint: Overture 2026-10-21.0 (ODbL). Massing from the OSM tags and general knowledge; no photo pixels.
+# Boarding bridges: OSM aeroway=jet_bridge (ODbL). Written by tools/scel_landmarks.py.
+name: Espigón C "Isla de Pascua"
+overture_id: 60dcd9b5-24aa-4d54-9b38-2bfc94fe995d
+area_m2: 18518
+match: [-33.3999953, -70.7969923]
+bearing: 0
+floors: 1
+simplify: 0.5
+max_verts: 48
+colors:
+  wall: [1.0, 1.0, 1.0]
+  roof: [0.96, 0.96, 0.97]
+  conc: [0.78, 0.78, 0.76]
+  dark: [0.3, 0.34, 0.38]
+parts:
+- {type: prism, z1: 8.5, mat: lm_mirror, color: wall}
+- {type: scel_roof, z: 8.5, amp: 5.0, axis: s, lanes: 2, period: 36.0, n: 6, mat: lm_patina, color: roof, glass: lm_mirror,
+  glass_color: wall}
+- type: scel_jets
+  lite: false
+  items:
+  - [104.9, 91.0, 81.1, 107.9]
+  - [110.0, 103.3, 114.3, 125.3]
+  - [145.3, 0.0, 146.2, -41.4]
+  - [151.5, 4.8, 162.9, -12.3]
+  - [189.3, 90.0, 171.0, 104.9]
+  - [193.2, 103.4, 196.4, 126.8]
+  - [231.6, 0.2, 219.6, -25.3]
+  - [236.9, 4.5, 249.7, -8.0]
+  - [273.7, 91.0, 254.0, 103.7]
+  - [277.0, 103.4, 245.6, 122.7]

@@ -1,0 +1,30 @@
+name: Casa Central Universidad de Chile
+overture_id: 150f54cf-1075-40a3-82d1-3defe5182f0c
+area_m2: 4155
+match: [-33.4445127, -70.6509854]
+bearing: 343            # the Alameda
+floors: 2
+simplify: 0.8
+# Henault's university (1863-72): two storeys of ochre render with white trim (uch_ground's round-arched grilled
+# windows, uch_upper's pedimented windows between white pilasters), a white balustrade; the central pavilion
+# projects with its own front (uch_pavilion) under a triangular gable with the sculpted group and arms (uch_gable);
+# the corner pavilions carry small pediments.
+colors: {wall: [1.0, 1.0, 1.0], ochre: [0.93, 0.79, 0.42], trim: [0.95, 0.93, 0.86], roof: [0.48, 0.48, 0.49]}
+parts:
+  - {type: w_walls, storeys: [6.5, 6.5], faces: {all: [uch_ground, uch_upper]}, plain: plaster, plain_color: ochre,
+     min_edge: 4.0, roof_mat: roof_zinc, roof_color: roof}
+  - {type: w_balustrade, z: 13.0, h: 1.4, t: 0.35, band: mo_balustrade, color: trim, min_edge: 6.0,
+     edges: [front, left, right], finials: {every: 9.0, h: 1.2, w: 0.4, edges: [front]}}
+  # the central pavilion, its gable roof and its sculpted gable
+  - {type: w_walls, "on": rect, w: 18, d: -1.5, dep: 14, storeys: [13.0], plain: plaster, plain_color: ochre,
+     faces: {front: [uch_pavilion], sides: ["@plaster"], back: ["@plaster"]}, color: wall, lid: false,
+     cornice: {h: 0.5, o: 0.3, mat: trim, color: trim}}
+  - {type: roof, shape: gable, w: 18, d: -1.5, dep: 14, z: 13.0, rise: 6.0, ridge: depth, overhang: 0.3,
+     roof_mat: roof_zinc, roof_color: roof, ends: {mat: plaster, color: ochre}}
+  - {type: w_slab, s: 0, d: -2.0, t: 0.6, band: uch_gable, mat: plaster, color: wall, edge_mat: plaster,
+     edge_color: trim, outline: [[-9.3, 13.0], [9.3, 13.0], [0.0, 19.0]]}
+  # the corner pavilions' pediments
+  - {type: w_pediment, anchor: left, s: 6.0, w: 11, d: -0.4, t: 1.2, z: 13.0, h: 2.6, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: roof, lite: false}
+  - {type: w_pediment, anchor: right, s: -6.0, w: 11, d: -0.4, t: 1.2, z: 13.0, h: 2.6, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: roof, lite: false}

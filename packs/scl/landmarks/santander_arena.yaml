@@ -1,0 +1,21 @@
+name: Santander Arena (ex Movistar Arena, Parque O'Higgins)
+overture_id: 18e26e5d-9958-4474-9cc0-1a38bb2bc944
+area_m2: 12236
+match: [-33.4626999, -70.6618227]
+bearing: 268            # its entrance wing to the park's west walk
+floors: 4
+simplify: 0.8
+max_verts: 20
+# The covered arena in Parque O'Higgins (Mario Recordon, 1956; finished and roofed 2000-06 as the Arena Santiago,
+# then Movistar Arena, renamed 2024; Spanish Wikipedia): an elliptical drum under a shallow dome whose top stands 45
+# m over the arena floor (the floor is sunk below the park), a low entrance wing on its west side. Outside: a white
+# drum ~12 m of concrete fins over dark glazed halls, the metal dome rising to ~30 m above the park: the drum from
+# the 2006 photos, the dome's top from the 45 m less the sunk floor (an estimate). The live outline holds the drum
+# (~128 x 106 m) and the wing: the dome is an ellipse placed on the drum. Comuna Santiago: inside the area.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.86, 0.87, 0.88], top: [0.80, 0.81, 0.82], wing: [0.90, 0.90, 0.88]}
+parts:
+  - {type: shell, "on": rect, anchor: box, s: 0.0, w: 18.0, d: 0.0, dep: 46.0, z1: 7.0,
+     skins: {all: {band: ld_arena_wall, fit: repeat, v: [0.0, 0.6]}}, roof_mat: roof_flat}
+  - {type: d_dome, ellipse: {s: 0.0, d: 98.0, ws: 106.0, wd: 128.0, n: 20}, z0: 12.0, rise: 18.0, rings: 4,
+     k_top: 0.18, mat: roof_zinc, color: roof, top_mat: roof_zinc, top_color: top,
+     skins: {all: {band: ld_arena_wall, fit: repeat}}}

@@ -1,0 +1,19 @@
+# Tile materials of task landmarks_c: 1024 x 1024 px, repeating both ways; `m` is the metres one repeat covers (u, v).
+# Drawn by packs/scl/code/bands/lm_c_tiles.py; see README.md in this folder.
+
+tiles:
+  bne_urbiq_scl_lm_sm_glass:
+    m: [3.0, 3.3]
+    draw: "Torre Santa Maria's curtain wall: near-black bronze glass, dark mullion fins every 1.5 m, a lighter spandrel each storey"
+  bne_urbiq_scl_lm_steps:
+    m: [3.0, 0.8]
+    draw: "a grandstand's tiers on the rake: concrete risers and treads, a row of blue and white seats on each"
+  bne_urbiq_scl_lm_water:
+    m: [4.0, 4.0]
+    draw: "fountain water: green-grey ripples and glints"
+  bne_urbiq_scl_lm_pitch:
+    m: [10.0, 10.0]
+    draw: "a football pitch mown in 5 m stripes"
+  bne_urbiq_scl_lm_stadium_roof:
+    m: [6.0, 6.0]
+    draw: "dark grey standing-seam roof sheeting"

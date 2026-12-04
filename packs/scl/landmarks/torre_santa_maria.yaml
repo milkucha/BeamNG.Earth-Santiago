@@ -1,0 +1,17 @@
+name: Torre Santa Maria
+overture_id: 6fbe48cf-f92a-4df8-b3be-bd7c6ba23983
+area_m2: 689
+match: [-33.4230815, -70.6222656]
+bearing: 235            # the Mapocho and the Costanera
+floors: 33
+simplify: 0.3
+max_verts: 8
+# Torre Santa Maria (1980; data/landmark_refs/25_torre_santa_maria): Santiago's first tall office tower, a plain
+# 26 x 27 m prism by the Mapocho at the foot of Cerro San Cristobal. 33 storeys, 110 m (OSM height and levels;
+# photos agree with ~3.3 m storeys). Near-black bronze glass between dark mullion fins every 1.5 m: it reads as
+# fine vertical stripes; a recessed glazed lobby, a dark band of plant room at the top.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.30, 0.30, 0.31], top: [0.22, 0.21, 0.20]}
+parts:
+  - {type: prism, inset: 2.0, z1: 5.0, mat: glass, color: [0.85, 0.86, 0.86]}
+  - {type: prism, z0: 5.0, z1: 106.5, mat: lm_sm_glass, color: wall, under: true}
+  - {type: prism, z0: 106.5, z1: 110.0, mat: metal, color: top}

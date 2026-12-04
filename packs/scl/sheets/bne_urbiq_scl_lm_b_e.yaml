@@ -1,0 +1,11 @@
+# The bne_urbiq_scl_lm_b_e bands sheet: Basílica de los Sacramentinos, each band one face (or a few bays) of the real
+# building, drawn in its own colours (tint white). Drawn by packs/scl/code/bands/lm_b_sacramentinos.py; layout rules:
+# README.md in this folder.
+
+kind: bands
+bands:
+  sa_front:  {h_m: 26.0, w_m: 20.0, bays: 1, draw: "the Sacramentinos' front between the towers: khaki stone, steps, three portals on colonnettes, an arcade of small arches, the great arch round the rose window"}
+  sa_tower:  {h_m: 34.0, w_m: 8.5, bays: 1, draw: "a Sacramentinos tower shaft: corner piers, a small portal, long paired slot windows, the clock in a round frame, cornice"}
+  sa_belfry: {h_m: 8.0, w_m: 7.5, bays: 1, draw: "a tower's open belfry: three tall arches on colonnettes over a balustrade, cornice"}
+  sa_side:   {h_m: 20.0, w_m: 10.0, bays: 2, draw: "the Sacramentinos' nave and transepts: khaki stone piers, round-arched windows, oculi, cornice"}
+  sa_drum:   {h_m: 10.0, w_m: 9.0, bays: 2, draw: "the main dome's drum: an arched window between colonnettes per face, cornice"}

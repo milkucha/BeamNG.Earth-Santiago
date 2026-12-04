@@ -1,0 +1,165 @@
+# Parody names and brand-adjacent palettes for chains (docs/decisions/021, rule of 2026-12-03): the same hue family as
+# the real brand, a different shade and layout, a parody name, no real logo. Read by urbiq/brands.py; urbiq/signs/sign.py
+# draws a matching shop's sign as `parody` on a `board` with `ink` letters and an `accent` bar; urbiq/supermarkets.py
+# gives the chain stores' fascia the same board. Texture cost: none (sign boards and letters are vertex-coloured quads
+# of one shared atlas material). The hues are the author's reading of each brand's logo: check them by eye.
+#
+# Keys of a brand:
+#   id        unique, no spaces
+#   parody    the text the sign shows; never the real name (tests/test_brands.py checks it)
+#   osm       OSM `brand` tag value; also matched as a name
+#   wikidata  OSM `brand:wikidata`; provenance only, nothing reads it (signs.json carries no brand tag, so a sign is
+#             matched by the name it would show; DOC_ONLY in tests/test_brands.py)
+#   names     other spellings a shop's name takes (a name is matched by its leading words, accents and spaces ignored:
+#             "Santa Isabel Express" is "santa isabel"; the longest match wins)
+#   board, ink, accent   #rrggbb: sign board, letters, the thin bar along the board's foot (accent optional)
+#   store     supermarkets.json `chain` of the store (chain stores' fascia, urbiq/supermarkets.py); optional
+#
+# `generic` words are dropped from the front of a name before it is matched ("Farmacias Cruz Verde" = "Cruz Verde").
+generic: [farmacias, farmacia, supermercados, supermercado]
+
+brands:
+  # --- supermarkets and convenience
+  - {id: lider, osm: Lider, wikidata: Q6711261, names: [Liber, Líder], parody: Liber, store: lider,
+     board: "#1c56b8", ink: "#ffd23a", accent: "#ffd23a"}
+  - {id: jumbo, osm: Jumbo, wikidata: Q6310864, names: [Jambo], parody: Jambo, store: jumbo,
+     board: "#14753a", ink: "#fff1c4", accent: "#f08a1e"}
+  - {id: santa_isabel, osm: Santa Isabel, wikidata: Q7419620, parody: Santa Isidora, store: santa isabel,
+     board: "#b3202e", ink: "#fbf4e6", accent: "#2e8b4a"}
+  - {id: unimarc, osm: Unimarc, wikidata: Q6156244, parody: Unimerco, store: unimarc,
+     board: "#d4501c", ink: "#fff6e0", accent: "#ffd23a"}
+  - {id: tottus, osm: Tottus, wikidata: Q7828510, parody: Totem, store: tottus,
+     board: "#4a9a2c", ink: "#f7f9ee", accent: "#ffc72e"}
+  - {id: ok_market, osm: OK Market, wikidata: Q6047736, names: [OK Market], parody: Okey Mercado, store: ok market,
+     board: "#c2282b", ink: "#ffe27a", accent: "#fbf4e6"}
+  - {id: oxxo, osm: Oxxo, wikidata: Q1342538, parody: Oxxa,
+     board: "#a8221c", ink: "#ffd23a", accent: "#ffd23a"}
+  - {id: mayorista_10, osm: Mayorista 10, names: [Super 10, Super10], parody: Mayorista Nueve, store: mayorista 10,
+     board: "#e0861a", ink: "#2a1b0d", accent: "#b3202e"}
+  - {id: alvi, osm: Alvi, parody: Alvo, store: alvi,
+     board: "#0e6b73", ink: "#f4fbfa", accent: "#f08a1e"}
+  - {id: acuenta, osm: Acuenta, names: [aCuenta], parody: Cuentamás, store: acuenta,
+     board: "#e2b21c", ink: "#16351d", accent: "#2e8b4a"}
+  - {id: erbi, osm: Erbi, names: [Super Erbi], parody: Erbo, store: erbi,
+     board: "#2f6fb0", ink: "#fbf4e6", accent: "#e2b21c"}
+  # --- pharmacies
+  - {id: cruz_verde, osm: Cruz Verde, wikidata: Q5856071, parody: Cruz Jade,
+     board: "#1e8a4c", ink: "#f4fbf3", accent: "#9fd34a"}
+  - {id: maicao, osm: Maicao, parody: Farmacias Maicón,
+     board: "#f0a81c", ink: "#2a1b0d", accent: "#2a5fa8"}
+  - {id: knop, osm: Farmacias Knop, names: [Knop], parody: Farmacias Knap,
+     board: "#1a6f3a", ink: "#f4fbf3", accent: "#f0c020"}
+  - {id: salcobrand, osm: SalcoBrand, wikidata: Q2877054, names: [Salco Brand], parody: SalcoBrisa,
+     board: "#1a5fa8", ink: "#f2f7fc", accent: "#e8532a"}
+  - {id: ahumada, osm: Farmacias Ahumada, wikidata: Q5856069, names: [Ahumada], parody: Farmacias Almada,
+     board: "#233f8f", ink: "#f2f4fb", accent: "#d63a3a"}
+  - {id: simi, osm: Farmacias del Dr. Simi, wikidata: Q62564610, names: [Dr. Simi, Farmacias Simi, del Dr. Simi], parody: Farmacias Dr. Simón,
+     board: "#3a9ad9", ink: "#fffbe8", accent: "#ffd23a"}
+  # --- bakery, cafes, ice cream
+  - {id: castano, osm: Castaño, wikidata: Q5049629, parody: Castañar,
+     board: "#6e1d22", ink: "#f6e8cf", accent: "#c98a3a"}
+  - {id: starbucks, osm: Starbucks, wikidata: Q37158, parody: Starbeans,
+     board: "#0f5a3b", ink: "#f1f4ea", accent: "#c8a55a"}
+  - {id: dunkin, osm: Dunkin', wikidata: Q847743, names: [Dunkin Donuts], parody: Dunkie's,
+     board: "#e8602a", ink: "#fff4f0", accent: "#e0509a"}
+  - {id: juan_valdez, osm: Juan Valdez Café, wikidata: Q6301102, names: [Juan Valdez], parody: Juan Cafetal,
+     board: "#1d5a36", ink: "#f6efe0", accent: "#c0392b"}
+  - {id: krispy_kreme, osm: Krispy Kreme, wikidata: Q1192805, parody: Krunchy Kream,
+     board: "#2e7d3a", ink: "#ffffff", accent: "#e9302e"}
+  - {id: yogen_fruz, osm: Yogen Früz, wikidata: Q8054358, parody: Yoghi Frutas,
+     board: "#8a2a6e", ink: "#fff3fb", accent: "#9fd34a"}
+  # --- fast food
+  - {id: mcdonalds, osm: McDonald's, wikidata: Q38076, names: [McDonalds, Mc Donalds], parody: MacDuff's,
+     board: "#c8281e", ink: "#ffd23a", accent: "#ffd23a"}
+  - {id: burger_king, osm: Burger King, wikidata: Q177054, parody: Burguer Rey,
+     board: "#c4561c", ink: "#fff1d6", accent: "#2a5fa8"}
+  - {id: kfc, osm: KFC, wikidata: Q524757, parody: Pollo Coronel,
+     board: "#b3202a", ink: "#ffffff", accent: "#2a2a2c"}
+  - {id: subway, osm: Subway, wikidata: Q244457, parody: Subvía,
+     board: "#1e7a38", ink: "#ffd23a", accent: "#ffd23a"}
+  - {id: papa_johns, osm: Papa John's, wikidata: Q2759586, names: [Papa Johns], parody: Papa Jonás,
+     board: "#1d5a32", ink: "#fbf4e6", accent: "#d63a3a"}
+  - {id: dominos, osm: Domino's, wikidata: Q839466, names: [Dominos, Domino's Pizza], parody: Domingo's,
+     board: "#1f4f9f", ink: "#ffffff", accent: "#d63a3a"}
+  - {id: pizza_hut, osm: Pizza Hut, wikidata: Q191615, parody: Pizza Cabaña,
+     board: "#b8281f", ink: "#ffffff", accent: "#2a2a2c"}
+  - {id: wendys, osm: Wendy's, wikidata: Q550258, names: [Wendys], parody: Wanda's,
+     board: "#c01e3a", ink: "#fff6e6", accent: "#2a5fa8"}
+  - {id: carls_jr, osm: Carl's Jr., wikidata: Q1043486, names: [Carls Jr, Carl's Junior], parody: Carlitos Jr.,
+     board: "#d4281e", ink: "#ffd23a", accent: "#ffd23a"}
+  - {id: telepizza, osm: Telepizza, wikidata: Q2699863, parody: Tele Pizzeta,
+     board: "#d03a22", ink: "#fff3d6", accent: "#2f8f4a"}
+  - {id: little_caesars, osm: Little Caesars, wikidata: Q1393809, parody: Pizza Cesarito,
+     board: "#e8741c", ink: "#2a1b0d", accent: "#2a2a2c"}
+  - {id: taco_bell, osm: Taco Bell, wikidata: Q752941, parody: Taco Campana,
+     board: "#6a2a8a", ink: "#fbf1ff", accent: "#e0509a"}
+  - {id: under_pizza, osm: Under Pizza, parody: Over Pizza,
+     board: "#c8461c", ink: "#fff3d6", accent: "#2a2a2c"}
+  - {id: doggis, osm: Doggis, parody: Doggo's,
+     board: "#d4501c", ink: "#ffe27a", accent: "#ffe27a"}
+  # --- fuel
+  - {id: copec, osm: Copec, wikidata: Q1130956, names: [Pronto Copec, Punto Copec], parody: Copac,
+     board: "#c4262a", ink: "#ffffff", accent: "#2a5fa8"}
+  - {id: shell, osm: Shell, wikidata: Q110716465, names: [Shell Select], parody: Concha,
+     board: "#f0c020", ink: "#b3202e", accent: "#b3202e"}
+  - {id: aramco, osm: Aramco, parody: Aramaz,
+     board: "#1d7f86", ink: "#f2fbfb", accent: "#7fb83a"}
+  - {id: lipigas, osm: Lipigas, parody: Lipigaz,
+     board: "#e8641c", ink: "#14305f", accent: "#14305f"}
+  - {id: gasco, osm: Gasco, parody: Gaska,
+     board: "#1d4f9a", ink: "#ffffff", accent: "#e8532a"}
+  # --- banks
+  - {id: banco_estado, osm: Banco Estado, wikidata: Q5718188, names: [BancoEstado, Banco Estado Express], parody: Banco Estatal,
+     board: "#f08a1c", ink: "#2a1b0d", accent: "#2a2a2c"}
+  - {id: santander, osm: Banco Santander, wikidata: Q6496310, names: [Santander], parody: Banco Santelmo,
+     board: "#c8202a", ink: "#ffffff", accent: "#f4f4f2"}
+  - {id: banco_chile, osm: Banco de Chile, wikidata: Q2882085, names: [Casa Matriz Banco de Chile], parody: Banco de Chillán,
+     board: "#1a3f8f", ink: "#ffffff", accent: "#d63a3a"}
+  - {id: bci, osm: BCI, wikidata: Q2882083, names: [Banco BCI], parody: BCX,
+     board: "#e0701c", ink: "#ffffff", accent: "#1d5a8a"}
+  - {id: scotiabank, osm: Scotiabank, wikidata: Q451476, parody: Escociabanco,
+     board: "#d8222e", ink: "#ffffff", accent: "#f4f4f2"}
+  - {id: itau, osm: Itaú Corpbanca, wikidata: Q2423252, names: [Itaú, Itau, Corpbanca], parody: Banco Ítaca,
+     board: "#ec6a14", ink: "#14305f", accent: "#14305f"}
+  - {id: banco_falabella, osm: Banco Falabella, wikidata: Q4854088, parody: Banco Falabeña,
+     board: "#4a9a2c", ink: "#fbfff4", accent: "#2a2a2c"}
+  - {id: banco_security, osm: Banco Security, parody: Banco Segurín,
+     board: "#1c2f5a", ink: "#f2f4fb", accent: "#c8a55a"}
+  - {id: bbva, osm: BBVA, wikidata: Q806189, parody: Banco BVBA,
+     board: "#1d4f9a", ink: "#ffffff", accent: "#4aa3c8"}
+  # --- department stores, home, shops
+  - {id: falabella, osm: Falabella, wikidata: Q5135229, parody: Falabeña,
+     board: "#3f8f2a", ink: "#f8fff2", accent: "#2a2a2c"}
+  - {id: ripley, osm: Ripley, wikidata: Q3433040, parody: Ripsley,
+     board: "#5a2a7a", ink: "#fbf4ff", accent: "#e0509a"}
+  - {id: sodimac, osm: Sodimac, wikidata: Q7553274, parody: Sodimar,
+     board: "#e8641c", ink: "#ffffff", accent: "#ffd23a"}
+  - {id: miniso, osm: Miniso, wikidata: Q20732498, parody: Miniluz,
+     board: "#d4282e", ink: "#ffffff", accent: "#f4f4f2"}
+  - {id: hm, osm: H&M, wikidata: Q188326, parody: H&P,
+     board: "#d01e2a", ink: "#ffffff", accent: "#f4f4f2"}
+  - {id: bata, osm: Bata, wikidata: Q688082, parody: Bota,
+     board: "#c8281e", ink: "#ffffff", accent: "#2a2a2c"}
+  - {id: decathlon, osm: Decathlon, wikidata: Q509349, parody: Decalón,
+     board: "#1f6fc0", ink: "#ffffff", accent: "#9fd34a"}
+  - {id: cinemark, osm: Cinemark, parody: Cinemarte,
+     board: "#a8202a", ink: "#ffe9b0", accent: "#2a2a2c"}
+  - {id: cinepolis, osm: Cinépolis, wikidata: Q5686673, parody: Cinemópolis,
+     board: "#1d4f9a", ink: "#ffffff", accent: "#e8532a"}
+  # --- telecom and post
+  - {id: entel, osm: Entel, wikidata: Q450420, parody: Entrel,
+     board: "#1e63b8", ink: "#ffffff", accent: "#f08a1e"}
+  - {id: movistar, osm: Movistar, wikidata: Q967735, parody: Movistella,
+     board: "#4aa3c8", ink: "#ffffff", accent: "#9fd34a"}
+  - {id: claro, osm: Claro, wikidata: Q1770208, parody: Clara,
+     board: "#d4282e", ink: "#ffffff", accent: "#f4f4f2"}
+  - {id: western_union, osm: Western Union, parody: Oeste Giros,
+     board: "#f2c21c", ink: "#1c1c1e", accent: "#1c1c1e"}
+  - {id: starken, osm: Starken, parody: Starkón,
+     board: "#ea6a1c", ink: "#14305f", accent: "#14305f"}
+  - {id: chilexpress, osm: Chilexpress, parody: Chilenvío,
+     board: "#f2c21c", ink: "#b3202e", accent: "#b3202e"}
+  - {id: correos, osm: Correos de Chile, wikidata: Q5172893, parody: Correos del Cono,
+     board: "#1d4f9a", ink: "#ffd23a", accent: "#ffd23a"}
+  - {id: dhl, osm: DHL, wikidata: Q489815, parody: DXL,
+     board: "#f5c518", ink: "#c8202a", accent: "#c8202a"}

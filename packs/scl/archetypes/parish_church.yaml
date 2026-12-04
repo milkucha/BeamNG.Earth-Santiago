@@ -1,0 +1,62 @@
+# Parish church (not a landmark). Fields and families: README.md in this folder.
+# One storey that is the whole nave wall: ground_h = floor_h = the band's 9.5 m, so a mapped second floor repeats the
+# wall rather than stacking a house on a church (a mapped height of ~14 m still gives one floor). Front walls
+# (facade edges) get the portal band, the other walls the nave band; a gabled roof comes from the footprint when it
+# is box-like. Families by era: colonial / neoclassical render, late-19th-c. neo-Gothic in stucco or in brick,
+# mid-20th-c. concrete (rules.yaml `families` picks by year). No bell tower: the archetype system has one volume.
+
+label: "Parish church: colonial render, neo-Gothic stucco or brick, mid-century concrete"
+floors: [1, 1]
+floor_h: 9.5
+ground_h: 9.5
+families:
+  - name: colonial
+    weight: 0.25
+    ground: [church_col_front]
+    upper: [church_col_side]
+    top: null
+    side: [church_col_side]
+    palette: [[0.95, 0.94, 0.90], [0.93, 0.88, 0.74], [0.95, 0.82, 0.55], [0.90, 0.86, 0.80], [0.82, 0.88, 0.92]]
+    roof: [[gabled, 0.85], [hipped, 0.15]]
+    roof_look: [[bne_urbiq_scl_roof_tile, [[0.72, 0.42, 0.30], [0.63, 0.36, 0.27], [0.58, 0.40, 0.32]]], [bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60]]]]
+    pitch: 24
+  - name: neogothic
+    weight: 0.25
+    ground: [church_neo_front]
+    upper: [church_neo_side]
+    top: null
+    side: [church_neo_side]
+    palette: [[0.95, 0.94, 0.90], [0.90, 0.88, 0.82], [0.93, 0.86, 0.70], [0.84, 0.84, 0.82]]
+    roof: [[gabled, 1.0]]
+    roof_look: [[bne_urbiq_scl_roof_zinc, [[0.42, 0.45, 0.46], [0.55, 0.55, 0.53]]], [bne_urbiq_scl_roof_tile, [[0.50, 0.30, 0.25]]]]
+    pitch: 38
+  - name: brick
+    weight: 0.2
+    ground: [church_brick_front]
+    upper: [church_brick_side]
+    top: null
+    side: [church_brick_side]
+    palette: [[1.0, 0.98, 0.95], [0.96, 0.90, 0.86], [0.92, 0.86, 0.80]]
+    roof: [[gabled, 1.0]]
+    roof_look: [[bne_urbiq_scl_roof_zinc, [[0.42, 0.45, 0.46], [0.36, 0.38, 0.40]]], [bne_urbiq_scl_roof_tile, [[0.46, 0.27, 0.22]]]]
+    pitch: 36
+  - name: modern
+    weight: 0.3
+    ground: [church_mod_front]
+    upper: [church_mod_side]
+    top: null
+    side: [church_mod_side]
+    palette: [[0.92, 0.91, 0.89], [0.86, 0.86, 0.85], [0.96, 0.94, 0.88], [0.80, 0.80, 0.78]]
+    roof: [[gabled, 0.7], [flat, 0.3]]
+    roof_look: [[bne_urbiq_scl_roof_zinc, [[0.55, 0.57, 0.58], [0.40, 0.42, 0.43]]], [bne_urbiq_scl_roof_flat, [[0.50, 0.50, 0.50]]]]
+    pitch: 12
+roof: [[gabled, 1.0]]
+pitch: 30
+roof_look: [[bne_urbiq_scl_roof_zinc, [[0.45, 0.47, 0.48]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.95, 0.94, 0.90]]
+cornice: 0.3
+parapet: 0.5
+balcony: 0.0
+setback_top: 0.0
+continuous: false

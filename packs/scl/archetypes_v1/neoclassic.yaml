@@ -1,0 +1,24 @@
+# Neoclassical / Beaux-Arts block 1900-1930. Layout v1 (before the photo-referenced passes of 2026-11-27), worn with BNE_URBIQ_TEX=v1:
+# packs/scl/archetypes_v1/README.md. Fields and families: packs/scl/archetypes/README.md.
+
+label: "Neoclassical / Beaux-Arts block 1900-1930"
+floors: [3, 5]
+floor_h: 4.0
+ground_h: 4.5
+families:
+  - name: default
+    weight: 1.0
+    ground: [v1_neo_ground]
+    upper: [v1_neo_upper]
+    top: [v1_neo_top]
+    side: null
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.55, 0.55, 0.55]]], [bne_urbiq_scl_roof_zinc, [[0.42, 0.45, 0.46]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.86, 0.83, 0.75], [0.80, 0.78, 0.72], [0.90, 0.87, 0.78], [0.76, 0.74, 0.70], [0.88, 0.82, 0.70]]
+cornice: 0.6
+parapet: 0.9
+balcony: 0.0
+setback_top: 0.0
+continuous: true

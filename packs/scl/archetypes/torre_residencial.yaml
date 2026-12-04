@@ -1,0 +1,31 @@
+# Residential tower outside the core, 8-30 floors (Nunoa, La Florida, Estacion Central). Sheet bne_urbiq_scl_torre.
+# Looks: glass-balcony tower, and the very tall dense 'ghetto vertical' with small punched windows.
+# Fields: README.md in this folder.
+
+label: "Residential tower: glass balconies, or dense small-window 'ghetto vertical'"
+floors: [8, 20]
+floor_h: 2.5
+ground_h: 3.6
+families:
+  - name: glass_balcony
+    weight: 0.55
+    ground: [tw_lobby, tw_podium]
+    upper: [tw_gb_a, tw_gb_b]
+    top: [tw_top]
+    side: [tw_side]
+  - name: ghetto
+    weight: 0.45
+    ground: [tw_podium]
+    upper: [tw_gh_a, tw_gh_b]
+    top: null
+    side: [tw_side]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.52, 0.52, 0.52], [0.45, 0.46, 0.47]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.93, 0.92, 0.88], [0.88, 0.88, 0.86], [0.84, 0.82, 0.76], [0.92, 0.86, 0.78], [0.78, 0.80, 0.82]]
+cornice: 0.0
+parapet: 0.5
+balcony: 0.0
+setback_top: 0.15
+continuous: false

@@ -1,0 +1,15 @@
+# The bne_urbiq_scl_apt_a bands sheet (apartment blocks 1970-2000: the avenue ground floor, tower side walls, the 1970s
+# ribbon, 1980s brick and 1990s bow-window floors): bands in slot order (slot 0 at the top). Drawn by
+# packs/scl/code/bands/apt_*.py; what they are drawn from: out/tex_apt/observations.md. Layout rules: README.md in
+# this folder. Band names are the contract.
+
+kind: bands
+bands:
+  apt_shop:     {h_m: 4.0, w_m: 12.0, bays: 4, draw: "apartment ground floor on an avenue: 3 m shops (glazing or roller shutter, blank sign panel on a fascia 3.00-3.55 m) between clad piers, the building's glazed entrance with a canopy in one bay of four, heavy first-floor slab edge"}
+  apt_side_a:   {h_m: 2.7, w_m: 12.0, bays: 4, draw: "tower side wall: blind render with the stair core's narrow glazing, a downpipe and cables, a bathroom window and vent, a kitchen window with its flue, damp and rain streaks"}
+  apt_side_b:   {h_m: 2.7, w_m: 12.0, bays: 4, draw: "apt_side_a variant: windows open, more AC units, cables"}
+  apt_ribbon_b: {h_m: 2.7, w_m: 12.0, bays: 3, draw: "midrise_balcony variant: the same ribbon-and-parapet floor, more balconies glazed in, blinds down, AC units on the parapet"}
+  apt_brick_a:  {h_m: 2.7, w_m: 12.0, bays: 4, draw: "1980s brick-clad apartment floor: red brick between painted slab edges, a window in one bay of two, a recessed balcony behind a brick parapet in the other"}
+  apt_brick_b:  {h_m: 2.7, w_m: 12.0, bays: 4, draw: "apt_brick_a variant: more balconies glazed in, AC units, blinds"}
+  apt_bow_a:    {h_m: 2.7, w_m: 12.0, bays: 3, draw: "1990s rendered apartment floor: a three-sided bow window and a French door onto a shallow railed balcony in each 4 m bay, grey stripe on the slab line"}
+  apt_bow_b:    {h_m: 2.7, w_m: 12.0, bays: 3, draw: "apt_bow_a variant: blinds down, AC units, a sun blind over a door"}

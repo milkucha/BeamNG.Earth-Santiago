@@ -1,0 +1,30 @@
+name: Antenas del Cerro San Cristobal
+overture_id: null       # no footprint in the map: OSM has the masts as nodes only
+area_m2: 144
+match: [-33.424876, -70.632692]
+bearing: 180            # faces the city
+floors: 1
+simplify: 0.0
+max_verts: 8
+standalone: true
+hill_m: 290             # (renders only: the same summit as the Virgin)
+outline: [[-33.4249299, -70.6327566], [-33.4249299, -70.6326274], [-33.4248221, -70.6326274],
+          [-33.4248221, -70.6327566]]
+colors: {red: [0.80, 0.16, 0.12], white: [0.97, 0.97, 0.95], steel: [0.70, 0.71, 0.72], dish: [0.88, 0.88, 0.87]}
+note: >-
+  The telecom masts beside the Virgin on the sanctuary's summit (OSM nodes: 6810004112 and 12542607448, guyed
+  lattice communication masts; 13139941193 a mast; Overture's "Central de Transmisiones" building is next to them).
+  The outline is a 12 x 12 m square derived round the tallest mast (OSM node 6810004112); the others stand at their
+  OSM positions from it. Heights are estimates from photos (the main mast several times the 22 m statue, ~130 m with
+  its whip; the others ~70 and ~40 m), banded red and white, with drum antennas and platforms. A second group further
+  east (about -33.4244, -70.6307) is not in OSM and is left out.
+parts:
+  - {type: mast, at: centroid, z0: 0, z1: 118.0, r0: 1.5, r1: 1.0, sides: 4, mat: lm_lattice, stripes: [red, white],
+     stripe_h: 16.86, platforms: [[40.0, 2.6], [84.0, 2.0]], platform_color: steel,
+     dishes: [[62.0, 1.3, 200.0], [74.0, 1.0, 140.0], [96.0, 0.9, 230.0]]}
+  - {type: mast, at: centroid, z0: 118.0, z1: 130.0, r0: 0.35, r1: 0.12, sides: 4, mat: metal, color: white}
+  - {type: mast, anchor: box, s: -0.7, d: -12.4, z0: 0, z1: 70.0, r0: 1.2, r1: 0.8, sides: 4, mat: lm_lattice,
+     stripes: [red, white], stripe_h: 10.0, platforms: [[52.0, 1.8]], platform_color: steel,
+     dishes: [[45.0, 1.1, 190.0]]}
+  - {type: mast, anchor: box, s: -15.5, d: -21.9, z0: 0, z1: 40.0, r0: 0.9, r1: 0.45, sides: 4, mat: lm_lattice,
+     stripes: [red, white], stripe_h: 8.0}

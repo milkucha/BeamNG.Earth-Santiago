@@ -1,0 +1,28 @@
+name: Club de la Union
+overture_id: 1f6ec24f-efb8-4451-a3e5-f4e50842b7c1
+area_m2: 2805
+match: [-33.4433823, -70.6514741]
+bearing: 166            # the Alameda: the club is on its north side, facing the Casa Central across it
+floors: 5
+simplify: 0.5
+# Cruz Montt's club (1917-25): beige-grey stone; a rusticated ground storey of round arches with black iron doors
+# (cu_ground) and the Alameda loggia of paired columns under a balustraded balcony; a giant Corinthian order over
+# two storeys (cu_giant), an attic (cu_attic) and a dark mansard; the rounded corner on Nueva York with its domed
+# lantern.
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.67, 0.61, 0.50], roof: [0.30, 0.32, 0.35], copper: [0.40, 0.56, 0.49]}
+parts:
+  - {type: w_walls, storeys: [7.0, 9.5, 3.5], faces: {all: [cu_ground, cu_giant, cu_attic]}, plain: plaster,
+     plain_color: stone, min_edge: 3.0, lid: false}
+  - {type: prism, z0: 20.0, z1: 23.0, top_inset: 1.8, mat: roof_zinc, color: roof, roof_mat: roof_flat, roof_color: roof}
+  # the Alameda loggia: paired columns, an entablature, the balcony's balustrade over it
+  - {type: w_colonnade, w: 17, n: 4, paired: 1.0, r: 0.42, d: -1.6, z0: 0, z1: 6.2, entablature: 0.8,
+     entablature_dep: 2.0, base: 0.5, capital: 0.5, color: stone}
+  - {type: w_balustrade, "on": rect, w: 18.4, d: -1.9, dep: 1.9, z: 7.0, h: 1.1, t: 0.3, band: mo_balustrade,
+     color: stone, edges: [front, left, right], min_edge: 1.0}
+  # the rounded corner's lantern and dome
+  - {type: w_drum, anchor: right, s: -4.5, d: 4.5, r: 3.0, z0: 20.0, z1: 25.6, segments: 12, lite_segments: 6,
+     band: cu_attic, stack: 2.8, color: stone, lid: false}
+  - {type: revolve, anchor: right, s: -4.5, d: 4.5, clamp: false, segments: 12, mat: roof_zinc, color: copper,
+     dome: {r: 3.3, z0: 25.6, rise: 2.8, rings: 4}}
+  - {type: revolve, anchor: right, s: -4.5, d: 4.5, clamp: false, segments: 6, mat: roof_zinc, color: copper,
+     lite: false, profile: [[0.5, 28.3], [0.5, 29.4], [0.0, 30.4]]}

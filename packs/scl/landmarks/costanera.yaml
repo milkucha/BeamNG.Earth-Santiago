@@ -1,0 +1,20 @@
+name: Gran Torre Costanera
+overture_id: fe2c8571-cf97-4759-ae4f-cf9eb52297d7
+area_m2: 2516
+match: [-33.416928, -70.6067908]
+bearing: 200            # towards Av. Providencia / Andres Bello
+floors: 62
+simplify: 0.3
+max_verts: 40
+colors: {wall: [1.0, 1.0, 1.0], notch: [1.0, 1.0, 1.0], crown: [1.0, 1.0, 1.0], roof: [0.42, 0.43, 0.45]}
+note: >-
+  Pelli Clarke Pelli, 2013 (references: data/reference/landmarks/costanera, MAIN/out/lm_east/observations_costanera.md).
+  The footprint is the real plan: a ~49 m square, each side folded outward at its centre line and each corner notched
+  in (3 x 3 m). 62 storeys of 4.1 m to the top floor at 261 m; the walls are near straight to about mid height and
+  curve in above it (the obelisk), about 0.75 of the base at 261 m and 0.64 at the crown's top, 300 m. The crown: the
+  four faces go on as open glass blades with the corners open between them and steel ring beams inside.
+parts:
+  - {type: ptower, z0: 0, z1: 261.0, top: 300.0, k_top: 0.62, power: 3.2, segments: 16, lite_segments: 5,
+     mat: lm_costanera_glass, short_mat: lm_costanera_notch, short_m: 6.0, color: wall, short_color: notch,
+     crown: {top: 300.0, t: 0.9, mat: lm_crown, color: crown, min_edge: 6.0, segments: 2,
+             beams: [276.0, 291.0], beam_in: 2.0}}

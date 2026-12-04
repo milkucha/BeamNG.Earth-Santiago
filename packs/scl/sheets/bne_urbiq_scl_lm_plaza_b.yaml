@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_plaza_b bands sheet: the Edificio Comercial Edwards and the Portal Bulnes on Plaza de Armas
+# (packs/scl/landmarks/edificio_edwards.yaml, portal_bulnes.yaml, portal_bulnes_norte.yaml), drawn by
+# packs/scl/code/bands/lm_plaza.py. Stone near-white (the landmark's tint gives it); the Edwards' cast iron, tiles,
+# glass and timber in their own colours. Layout rules: README.md here.
+
+kind: bands
+bands:
+  ed_ground:  {h_m: 4.4, w_m: 9.6, bays: 3, draw: "Edificio Comercial Edwards ground storey: painted cast-iron frame, slender columns with capitals, shop glazing under a transom of X-braced panes, a tile frieze"}
+  ed_mid:     {h_m: 4.4, w_m: 9.6, bays: 3, draw: "Edificio Comercial Edwards principal storey: a tall round-headed iron window per bay over a scrolled iron balconette, columns on the bay lines"}
+  ed_top:     {h_m: 3.8, w_m: 9.6, bays: 3, draw: "Edificio Comercial Edwards top storey: a barred window on an iron balconette per bay between cream tile panels with a blue border, a pedimented hood, the cornice"}
+  bu_arcade:  {h_m: 5.8, w_m: 14.0, bays: 4, draw: "Portal Bulnes arcade storey: coursed pale stone, a round arch per bay over the shop fronts, keystones, the heavy string course"}
+  bu_upper:   {h_m: 3.2, w_m: 14.0, bays: 4, draw: "Portal Bulnes upper storey: a tall window in a plain surround per bay, an iron balconette every second bay, flat pilaster strips"}
+  bu_top:     {h_m: 3.6, w_m: 14.0, bays: 4, draw: "Portal Bulnes top storey: a smaller window per bay, a deep bracketed cornice and the parapet"}

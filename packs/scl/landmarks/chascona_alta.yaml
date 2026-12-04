@@ -1,0 +1,16 @@
+name: La Chascona, upper house
+overture_id: ff929142-3644-4a65-84a0-4b38b04c1dfb
+area_m2: 176
+match: [-33.431102, -70.6344295]
+bearing: 202            # down the hill to the street
+floors: 2
+simplify: 0.3
+max_verts: 9
+# The house up the slope behind the street house (see chascona.yaml; the 2024 Commons photo): blue boarded walls,
+# white railings round a terrace like a ship's bridge, big windows, a flat roof; ~6.5 m on its own ground. Its
+# L-shaped outline's vertex mean lies outside it: the match point is a point inside, nearest that mean. Less sure than
+# the street house which mapped outline this is.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.53, 0.50], rail: [0.95, 0.95, 0.93]}
+parts:
+  - {type: shell, skins: {all: {band: ld_chas_house, bay: 1, fit: each}}, z1: 6.5}
+  - {type: c_canopy, side: front, out: 1.6, z0: 6.3, z1: 6.5, mat: plaster, color: rail}

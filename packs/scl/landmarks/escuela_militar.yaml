@@ -1,0 +1,24 @@
+name: Escuela Militar del Libertador Bernardo O'Higgins
+overture_id: 85c74eb0-36d5-43e1-8168-75dc87e179cb
+area_m2: 26236
+match: [-33.4110983, -70.5830486]
+bearing: 157            # Av. Apoquindo
+floors: 3
+simplify: 2.0
+max_verts: 56
+colors: {wall: [0.86, 0.79, 0.66], trim: [0.90, 0.84, 0.72], roof: [0.70, 0.40, 0.30]}
+note: >-
+  The "Alcazar de Las Condes" (Juan Martinez Gutierrez, 1943-58): not white but sand-coloured concrete with an
+  exposed-aggregate plinth, steel windows with red-brown frames, and terracotta tile hip roofs over every wing (Esri
+  aerial). The map's outline (its outer ring: 38,175 m2, the live map's ~38,000; 26,236 m2 net of the courtyards
+  offline) holds the barracks, the classroom wings and the central halls: 3 storeys under hip roofs, the central hall
+  block higher. The colonnaded main front with the inscription is the separate Hall de Honor footprint
+  (escuela_militar_frente), facing Av. Americo Vespucio; the references show no tower.
+parts:
+  - {type: body, floors: 3, ground_h: 4.5, floor_h: 4.0, facades: all, cornice: 0.3, parapet: 0.0,
+     bands: {ground: em_ground, upper: em_upper, top: em_top}, roof_color: roof}
+  - {type: prism, z0: 12.5, z1: 16.0, top_inset: 6.0, mat: roof_tile, color: roof, roof_mat: roof_tile,
+     roof_color: roof}
+  - {type: box, anchor: box, s: 0, d: "30%", w: 34.0, dep: 56.0, z0: 0, z1: 19.0, floors: 4, cornice: 0.4,
+     bands: {ground: em_ground, upper: em_upper, top: em_top}, roof: hip, rise: 4.0, overhang: 0.6,
+     roof_mat: roof_tile, roof_color: roof}

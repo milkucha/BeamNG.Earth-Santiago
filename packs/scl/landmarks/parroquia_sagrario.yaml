@@ -1,0 +1,19 @@
+name: Parroquia del Sagrario (Catedral de Santiago)
+overture_id: 57709a8b-0139-4b8a-b4c4-bda4570cd7f7     # Overture 2026-10-21.0 (OSM way 421291100, ODbL): the live map's outline
+area_m2: 439
+match: [-33.4379431, -70.6513655]     # the mean of its outer ring's vertices
+bearing: 83             # its 33 m front on Plaza de Armas (east), south of the Catedral's towers
+floors: 2
+simplify: 0.4
+max_verts: 8
+# The Sagrario beside the Catedral (Toesca's project, Cremonesi's remodel 1897-1905; OSM height 11.2 m): grey-beige
+# sillar stone, a dark granite socle, four pilaster strips dividing three bays, an arched recess with an oculus over a
+# window in each side bay, the centre door in a columned frame under a lintel and an oculus, an entablature and a
+# balustrade with a small pediment over the door (sg_front, 11.2 m). Heights: OSM; the rest from the 2013 front
+# photo (refs 50_plaza_de_armas), +-1 m. The statues on the front are left out.
+colors: {wall: [0.84, 0.78, 0.68], trim: [0.88, 0.83, 0.75], roof: [0.45, 0.45, 0.45]}
+parts:
+  - {type: w_walls, storeys: [11.2], faces: {front: [sg_front], sides: ["@plaster"], back: ["@plaster"]},
+     plain: plaster, min_edge: 4.0, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_pediment, w: 8.0, d: -0.1, t: 1.0, z: 10.0, h: 1.8, mat: plaster, color: trim, roof_mat: roof_zinc,
+     roof_color: roof}

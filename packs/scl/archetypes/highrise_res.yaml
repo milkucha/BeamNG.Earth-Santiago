@@ -1,0 +1,32 @@
+# Apartment tower after 2000. Fields and families: README.md in this folder. Families drawn from street photos:
+# out/tex_apt/observations.md (Estacion Central, Santa Isabel / San Francisco, Las Condes).
+
+label: "Apartment tower after 2000"
+floors: [15, 30]
+floor_h: 2.7
+ground_h: 4.0
+families:
+  # Las Condes / Providencia: floor-to-ceiling glazing behind glass balustrades
+  - name: glassbal
+    weight: 0.45
+    ground: [lobby, apt_shop, apt_garden]
+    upper: [midrise_glassbal, apt_glassbal_b]
+    top: null
+    side: [apt_side_a, apt_side_b]
+  # Estacion Central / Santa Isabel: flat render, small windows and balcony slots, a darker painted stripe
+  - name: nano
+    weight: 0.55
+    ground: [apt_shop, lobby]
+    upper: [apt_nano_a, apt_nano_b]
+    top: null
+    side: [apt_side_a, apt_side_b]
+roof: [[flat, 1.0]]
+pitch: 0
+roof_look: [[bne_urbiq_scl_roof_flat, [[0.55, 0.55, 0.55]]]]
+wall: bne_urbiq_scl_plaster
+palette: [[0.94, 0.94, 0.92], [0.86, 0.86, 0.84], [0.90, 0.86, 0.78], [0.76, 0.78, 0.80], [0.90, 0.80, 0.70], [0.84, 0.68, 0.56]]
+cornice: 0.0
+parapet: 1.2
+balcony: 1.4
+setback_top: 0.5
+continuous: false

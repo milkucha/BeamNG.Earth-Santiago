@@ -1,0 +1,12 @@
+# The bne_urbiq_scl_casa50 bands sheet: 1950s-70s middle-income houses (Nunoa, La Reina, Macul, Providencia south). Layout
+# rules: README.md in this folder. Drawn by packs/scl/code/bands/nw_casas.py; references: data/reference/casa_50s/.
+# Two 5 m bays alternate (porch side / living-room or garage side).
+
+kind: bands
+bands:
+  c50_ground_a: {h_m: 2.8, w_m: 10.0, bays: 2, draw: "stucco ground floor: a laja stone panel and a panelled door under a flat canopy, a wide picture window with a plain reja, a clipped hedge at the foot"}
+  c50_ground_b: {h_m: 2.8, w_m: 10.0, bays: 2, draw: "c50_ground_a with overhead cables"}
+  c50_garage:   {h_m: 2.8, w_m: 10.0, bays: 2, draw: "stucco ground floor with a sheet-steel garage door (paired houses), a lattice-reja'd window beside it"}
+  c50_up_a:     {h_m: 2.8, w_m: 10.0, bays: 2, draw: "stucco upper floor: two windows, and over the garage a balcony with an iron rail and a glazed door"}
+  c50_up_b:     {h_m: 2.8, w_m: 10.0, bays: 2, draw: "c50_up_a with louvred wooden shutters and a diagonal rail"}
+  c50_side:     {h_m: 2.8, w_m: 10.0, bays: 2, draw: "stucco flank: one window, a soot streak from the chimney, a gas meter, rain streaks"}

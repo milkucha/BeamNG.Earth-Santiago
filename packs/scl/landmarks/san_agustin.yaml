@@ -1,0 +1,54 @@
+name: Iglesia de San Agustin
+overture_id: f0f2257b-5fd5-4741-8524-f2ba21994cce     # Overture 2026-10-21.0 (OSM, ODbL): the live map's outline
+area_m2: 2156
+match: [-33.4408223, -70.648986]
+bearing: 84             # its front on Estado (east); its north tower on the Agustinas corner
+floors: 2
+simplify: 0.6
+max_verts: 16
+# San Agustin (17th c.; front of 1850-63 by Fermin Vivaceta, rebuilt after earthquakes): sand-coloured render on a
+# dark red stone socle; between two square towers (plain shafts to 14 m, bell stages with arched openings and corner
+# columns, sa_tower, small cupolas and crosses, top about 28 m) a portico of four fluted columns carrying a frieze of
+# roundels and a balustrade with urns; the wall behind it with the arched door (sa_portico); the nave 30 m wide and
+# 64 m deep, its flanks with tall round-headed windows high up (sag_side), a gable roof; the low convent block beside.
+# Heights scaled on passers-by in the 2026 photo (refs n12): towers +-2 m, the rest +-15 %.
+colors: {wall: [0.90, 0.80, 0.64], trim: [0.96, 0.93, 0.84], roof: [0.45, 0.43, 0.42]}
+parts:
+  # the nave, its roof, the convent block beside the front
+  - {type: w_walls, "on": rect, s: 7.25, w: 30, d: 3.0, dep: 64, storeys: [14.0], faces: {all: [sag_side]},
+     plain: plaster, roof_mat: roof_flat, roof_color: roof}
+  - {type: roof, shape: gable, s: 7.25, w: 26, d: 10.0, dep: 57, z: 14.0, rise: 4.5, ridge: depth, overhang: 0.3,
+     roof_mat: roof_zinc, roof_color: roof}
+  - {type: w_walls, "on": rect, s: -14.5, w: 13.6, d: 0.0, dep: 9.6, storeys: [7.5], faces: {all: [ra_ground]},
+     plain: plaster, roof_mat: roof_tile, roof_color: roof}
+  # the portico
+  - {type: w_walls, "on": rect, s: 6.8, w: 15, d: 2.8, dep: 1.0, storeys: [12.0], faces: {front: [sa_portico],
+     sides: ["@plaster"], back: ["@plaster"]}, plain: plaster, lid: false}
+  - {type: box, s: 6.8, w: 15, d: -1.4, dep: 4.2, z0: 0.0, z1: 0.6, mat: plaster, color: trim, lite: false}
+  - {type: w_colonnade, s: 6.8, w: 13.6, n: 4, r: 0.55, d: -1.0, z0: 0.6, z1: 10.4, base: 0.6, capital: 0.6,
+     color: trim, entablature: 1.6, entablature_dep: 4.2}
+  - {type: w_balustrade, "on": rect, s: 6.8, w: 15, d: -1.2, dep: 4.0, z: 12.0, h: 1.2, t: 0.35, band: mo_balustrade,
+     color: trim, edges: [front], finials: {every: 3.6, h: 1.1, w: 0.5, edges: [front]}}
+  # the towers: shafts, bell stages, cupolas, crosses
+  - {type: w_walls, "on": rect, s: 17.8, w: 7, d: 0.0, dep: 7, storeys: [14.0], faces: {all: ["@plaster"]},
+     plain: plaster, cornice: {h: 0.6, o: 0.35, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, "on": rect, s: -4.2, w: 7, d: 0.0, dep: 7, storeys: [14.0], faces: {all: ["@plaster"]},
+     plain: plaster, cornice: {h: 0.6, o: 0.35, mat: trim, color: trim}, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_walls, "on": rect, s: 17.8, w: 6.2, d: 0.4, dep: 6.2, z0: 14.0, storeys: [8.0], faces: {all: [sag_tower]},
+     plain: plaster, color: trim, cornice: {h: 0.5, o: 0.3, mat: trim, color: trim}, roof_mat: roof_flat,
+     roof_color: roof}
+  - {type: w_walls, "on": rect, s: -4.2, w: 6.2, d: 0.4, dep: 6.2, z0: 14.0, storeys: [8.0], faces: {all: [sag_tower]},
+     plain: plaster, color: trim, cornice: {h: 0.5, o: 0.3, mat: trim, color: trim}, roof_mat: roof_flat,
+     roof_color: roof}
+  - {type: w_drum, s: 17.8, d: 3.5, r: 2.2, z0: 22.0, z1: 24.2, segments: 8, mat: plaster, color: trim, lid: false,
+     collide_solid: false}
+  - {type: w_drum, s: -4.2, d: 3.5, r: 2.2, z0: 22.0, z1: 24.2, segments: 8, mat: plaster, color: trim, lid: false,
+     collide_solid: false}
+  - {type: revolve, s: 17.8, d: 3.5, clamp: false, segments: 8, mat: lm_slate, color: roof,
+     profile: [[2.6, 24.2], [2.0, 25.2], [0.9, 25.8], [0.0, 26.0]]}
+  - {type: revolve, s: -4.2, d: 3.5, clamp: false, segments: 8, mat: lm_slate, color: roof,
+     profile: [[2.6, 24.2], [2.0, 25.2], [0.9, 25.8], [0.0, 26.0]]}
+  - {type: revolve, s: 17.8, d: 3.5, clamp: false, segments: 4, mat: metal, color: roof, lite: false,
+     profile: [[0.12, 25.9], [0.12, 28.3], [0.0, 28.5]]}
+  - {type: revolve, s: -4.2, d: 3.5, clamp: false, segments: 4, mat: metal, color: roof, lite: false,
+     profile: [[0.12, 25.9], [0.12, 28.3], [0.0, 28.5]]}

@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_west_b bands sheet: Palacio de La Moneda (packs/scl/code/bands/lm_west_moneda.py) and the
+# Palacio de los Tribunales (lm_west_tribunales.py), in their own colours. Bays-1 bands are single faces (a central
+# block's front over both storeys). Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  mo_ground:     {h_m: 9.5, w_m: 10.0, bays: 2, draw: "La Moneda's ground storey: stone plinth, a grilled window, a cornice ledge, the mezzanine French window with an iron balconette, stepped pilaster strips, the string course; white render"}
+  mo_upper:      {h_m: 6.0, w_m: 10.0, bays: 2, draw: "its upper storey: a French window with balconette under a cornice hood per bay, pilaster strips, the dentilled main entablature"}
+  mo_balustrade: {h_m: 1.6, w_m: 5.0, bays: 1, draw: "the roof balustrade: a pedestal per bay, nine balusters, base and rail"}
+  mo_portal_n:   {h_m: 15.5, w_m: 28.0, bays: 1, draw: "the north (Plaza de la Constitucion) central block over both storeys: an arched timber portal between paired Tuscan columns, the presidential balcony, pilasters, the entablature"}
+  mo_portal_s:   {h_m: 15.5, w_m: 28.0, bays: 1, draw: "the south (Plaza de la Ciudadania) central block: three arched doors between column pairs, a balcony under a triangular pediment, pilasters"}
+  mo_attic:      {h_m: 4.0, w_m: 28.0, bays: 1, draw: "the central blocks' attic: two square windows, a plain oval cartouche, pilasters, a cornice"}
+  tr_ground:     {h_m: 7.0, w_m: 10.0, bays: 2, draw: "the Palacio de los Tribunales' ground storey: banded rustication, tall windows with keystones behind iron grilles, granite plinth, string course; grey-beige stone"}
+  tr_top:        {h_m: 7.5, w_m: 10.0, bays: 2, draw: "its top storey: windows with garland panels, the giant pilasters' Corinthian capitals, the dentilled cornice"}

@@ -1,0 +1,76 @@
+# Detached or semi-detached house. Fields and families: README.md in this folder.
+# Families by district, from street photos (out/tex_low/observations.md):
+#   west_fachada  Lo Prado / Estacion Central old one-storey continuous fronts on the walk, additions above
+#   west_villa    the same districts' 1970-90s villas of paired two-storey houses, each unit its own colour
+#   providencia   1930-50s two-storey houses off Av. Providencia: Spanish revival, streamline, converted offices
+#   las_condes    Las Condes / El Golf: corridor houses, 1970-90s brick-and-render houses, 'georgian' uppers
+# The palette and roofs are archetype-wide (the schema has no per-family palette or roof): the west's strong
+# owner-painted colours sit next to the whites and creams of the east, so the district reads mainly through the
+# bands. The per-family palettes and roofs wanted are in the task report.
+
+label: "Detached or semi-detached house"
+floors: [1, 2]
+floor_h: 2.8
+ground_h: 2.8
+families:
+  - name: west_fachada
+    weight: 0.22
+    ground: [hw_fachada, hw_corner_shop]
+    upper: [hw_addition, hw_block, house_brick]
+    top: null
+    side: [hw_side]
+    palette: [[0.96, 0.84, 0.46], [0.90, 0.70, 0.44], [0.72, 0.38, 0.33], [0.66, 0.76, 0.88], [0.96, 0.79, 0.66],
+              [0.93, 0.74, 0.76], [0.80, 0.88, 0.74], [0.74, 0.67, 0.59], [0.93, 0.88, 0.76], [0.90, 0.84, 0.70]]
+    roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.48, 0.50, 0.52], [0.55, 0.34, 0.28], [0.72, 0.71, 0.68]]],
+                [bne_urbiq_scl_roof_zinc, [[0.60, 0.60, 0.58], [0.52, 0.36, 0.30]]], [bne_urbiq_scl_roof_tile, [[0.62, 0.36, 0.27]]]]
+    roof: [[gabled, 0.55], [flat, 0.45]]
+    continuous: true
+  - name: west_villa
+    weight: 0.28
+    ground: [house_door, hw_corner_shop]
+    upper: [house_window, hw_addition, house_brick, hw_block]
+    top: null
+    side: [hw_side, house_window]
+    palette: [[0.96, 0.84, 0.46], [0.90, 0.70, 0.44], [0.72, 0.38, 0.33], [0.66, 0.76, 0.88], [0.96, 0.79, 0.66],
+              [0.93, 0.74, 0.76], [0.80, 0.88, 0.74], [0.74, 0.67, 0.59], [0.93, 0.88, 0.76], [0.90, 0.84, 0.70]]
+    roof_look: [[bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.48, 0.50, 0.52], [0.55, 0.34, 0.28], [0.72, 0.71, 0.68]]],
+                [bne_urbiq_scl_roof_zinc, [[0.60, 0.60, 0.58], [0.52, 0.36, 0.30]]], [bne_urbiq_scl_roof_tile, [[0.62, 0.36, 0.27]]]]
+    roof: [[gabled, 0.7], [hipped, 0.2], [flat, 0.1]]
+  - name: providencia
+    weight: 0.20
+    ground: [hp_ground_revival, hp_ground_streamline, hp_ground_office]
+    upper: [hp_upper_a, hp_upper_b]
+    top: null
+    side: [hx_side]
+    palette: [[0.95, 0.94, 0.90], [0.94, 0.92, 0.86], [0.93, 0.88, 0.76], [0.90, 0.84, 0.70], [0.88, 0.80, 0.66],
+              [0.92, 0.90, 0.84]]
+    roof_look: [[bne_urbiq_scl_roof_tile, [[0.66, 0.38, 0.27], [0.58, 0.33, 0.25], [0.70, 0.45, 0.33]]],
+                [bne_urbiq_scl_roof_tile, [[0.62, 0.36, 0.26], [0.54, 0.34, 0.28]]], [bne_urbiq_scl_roof_zinc, [[0.48, 0.50, 0.52]]]]
+    roof: [[hipped, 0.55], [gabled, 0.35], [flat, 0.10]]
+    pitch: 24
+  - name: las_condes
+    weight: 0.30
+    ground: [hl_ground_corridor, hl_ground_modern, hp_ground_revival]
+    upper: [hl_upper_a, hp_upper_b, hp_upper_a]
+    top: null
+    side: [hx_side]
+    palette: [[0.95, 0.94, 0.90], [0.94, 0.92, 0.86], [0.93, 0.88, 0.76], [0.90, 0.84, 0.70], [0.88, 0.80, 0.66],
+              [0.92, 0.90, 0.84]]
+    roof_look: [[bne_urbiq_scl_roof_tile, [[0.66, 0.38, 0.27], [0.58, 0.33, 0.25], [0.70, 0.45, 0.33]]],
+                [bne_urbiq_scl_roof_tile, [[0.62, 0.36, 0.26], [0.54, 0.34, 0.28]]], [bne_urbiq_scl_roof_zinc, [[0.48, 0.50, 0.52]]]]
+    roof: [[hipped, 0.65], [gabled, 0.30], [flat, 0.05]]
+    pitch: 20
+roof: [[hipped, 0.40], [gabled, 0.40], [flat, 0.20]]
+pitch: 18
+roof_look: [[bne_urbiq_scl_roof_tile, [[0.66, 0.38, 0.27], [0.58, 0.33, 0.25], [0.70, 0.45, 0.33]]], [bne_urbiq_scl_roof_zinc, [[0.62, 0.62, 0.60], [0.48, 0.50, 0.52], [0.55, 0.34, 0.28], [0.72, 0.71, 0.68]]]]
+wall: bne_urbiq_scl_plaster
+# whites and creams (east and Providencia), then the west's painted colours: yellow, ochre, dark red, sky blue,
+# peach, pink, pale green, grey-brown
+palette: [[0.95, 0.94, 0.90], [0.94, 0.92, 0.86], [0.93, 0.88, 0.76], [0.90, 0.84, 0.70], [0.88, 0.80, 0.66],
+          [0.96, 0.84, 0.46], [0.90, 0.70, 0.44], [0.72, 0.38, 0.33], [0.66, 0.76, 0.88], [0.96, 0.79, 0.66],
+          [0.93, 0.74, 0.76], [0.80, 0.88, 0.74], [0.74, 0.67, 0.59]]
+cornice: 0.0
+parapet: 0.0
+balcony: 0.0
+setback_top: 0.0
+continuous: false

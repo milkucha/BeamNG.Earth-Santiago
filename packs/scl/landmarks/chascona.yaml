@@ -1,0 +1,18 @@
+name: La Chascona (Casa Museo Pablo Neruda), street house
+overture_id: db54c961-89b1-4c45-b7a7-1144d831d788
+area_m2: 93
+match: [-33.4312264, -70.6343289]
+bearing: 200            # Fernando Marquez de la Plata (the museum's entrance, no. 0192)
+floors: 2
+simplify: 0.2
+max_verts: 8
+# Neruda's house on the slope of Cerro San Cristobal (Rodriguez Arias with Neruda, 1953-55; data/landmark_refs/
+# d33_chascona: Commons photos of the street front): the long low house on the street, cobalt-blue render over a
+# base of river boulders, white lattice doors and grilles, a tiled roof; the other houses climb the hill behind it
+# (chascona_alta). ~5.5 m to the eaves, ridge ~7 m (two storeys against the doors). Which of the museum's mapped
+# outlines is which is read off the OSM map and the photos: fairly sure for this one.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.62, 0.36, 0.28]}
+parts:
+  - {type: shell, skins: {all: {band: ld_chas_house, bay: 0, fit: each}}, z1: 5.5, lid: false}
+  - {type: gable, anchor: box, s: 0, w: box, d: 0, dep: box, z: 5.5, rise: 1.4, ridge: width, overhang: 0.5,
+     roof_mat: roof_tile}

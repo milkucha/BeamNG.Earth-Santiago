@@ -1,0 +1,14 @@
+name: Estadio Monumental David Arellano, stand Rapa Nui (upper tier)
+overture_id: 0c09b83e-ce20-44f2-a407-4438fd6e33a3
+area_m2: 1137
+match: [-33.5064734, -70.6069449]
+bearing: 95            # the pitch
+floors: 4
+simplify: 0.6
+max_verts: 8
+# The only piece built of the Monumental's planned second tier: Rapa Nui, behind and over the west stand
+# (Oceano), with the press and boxes; a light roof over its back. Tiers ~9.5-16 m, roof ~18 m: estimates.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.55, 0.54], conc: [0.74, 0.73, 0.70], grass: [0.46, 0.52, 0.34]}
+parts:
+  - {type: d_rake, z0: 9.5, z1: 16.0, mat: ld_steps_bw, side_mat: concrete, color: conc,
+     skins: {all: {band: ld_monu_back, fit: repeat}}, roof: {z: 18.0, t: 0.6, from: 0.2, out: 1.5}}

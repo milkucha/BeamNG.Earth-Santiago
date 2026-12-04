@@ -1,0 +1,13 @@
+# Tile materials of the lm_mid landmarks (San Francisco, Biblioteca Nacional, Castillo Hidalgo, Casa Central UC,
+# GAM, Torre Telefonica, Divina Providencia): 1024 x 1024 px, repeating both ways over `m` metres (u, v). Drawn
+# by packs/scl/code/bands/lm_mid_tiles.py in their own colours (tint white) unless the line says near-white.
+
+tiles:
+  bne_urbiq_scl_lm_rubble:  {kind: tile, m: [4.0, 4.0], draw: "fieldstone (rounded river boulders, beige and grey) in thick lime mortar"}
+  bne_urbiq_scl_lm_patina:  {kind: tile, m: [2.0, 2.0], draw: "weathered metal sheet roofing, standing seams, ochre-green patina with dark streaks; near-white so a tint sets the hue"}
+  bne_urbiq_scl_lm_slate:   {kind: tile, m: [2.0, 2.0], draw: "fish-scale slates in courses, grey-green, lichen; near-white so a tint sets the hue"}
+  bne_urbiq_scl_lm_ashlar:  {kind: tile, m: [3.6, 3.6], draw: "squared stone blocks in running bond, fine joints; near-white so a tint sets the stone colour"}
+  bne_urbiq_scl_lm_corten:  {kind: tile, m: [7.2, 7.2], draw: "GAM's weathering-steel panels, 1.2 x 2.4 m, some perforated in a dot grid, rust patina with run-off streaks"}
+  bne_urbiq_scl_lm_mirror:  {kind: tile, m: [3.6, 3.75], draw: "silver-blue reflective glass in 1.8 m panes, one floor high, thin white mullions"}
+  bne_urbiq_scl_lm_alu:     {kind: tile, m: [3.0, 3.75], draw: "silver aluminium cladding panels with recessed joints, one floor high"}
+  bne_urbiq_scl_lm_brickstone: {kind: tile, m: [3.0, 3.0], draw: "Castillo Hidalgo's walls: rough stone with brick courses and quoins, whitewash worn"}

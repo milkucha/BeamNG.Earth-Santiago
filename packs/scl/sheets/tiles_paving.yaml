@@ -1,0 +1,9 @@
+# Ground paving of Santiago's public spaces (plazas, Paseos, park paths): 1024 x 1024 px, repeating both ways over
+# `m` metres (u, v). Drawn by packs/scl/code/bands/paving.py in their own colours (tint white).
+
+tiles:
+  bne_urbiq_scl_paving_paseo:    {kind: tile, m: [4.8, 4.8], draw: "Paseo Ahumada / Huerfanos: 1.2 x 0.6 m light-grey and pinkish stone slabs in running bond, worn, two cement-patched slabs, a cast-iron inspection cover, cracks"}
+  bne_urbiq_scl_paving_baldosa:  {kind: tile, m: [3.2, 3.2], draw: "baldosa microvibrada: 40 x 40 cm grey tiles with raised dots or grooves, cracked and newer replacement tiles, gum spots"}
+  bne_urbiq_scl_paving_adoquin:  {kind: tile, m: [3.2, 3.2], draw: "plaza pavers: 20 x 10 cm granite / concrete setts in running bond, grey to pink, sand joints"}
+  bne_urbiq_scl_paving_maicillo: {kind: tile, m: [4.0, 4.0], draw: "maicillo: compacted yellow-ochre gravel with dust, packed patches, pebbles, dry leaves, weeds"}
+  bne_urbiq_scl_paving_tactil:   {kind: tile, m: [0.4, 0.4], draw: "yellow podotactil tile 40 x 40 cm, truncated domes on a 5 cm pitch; for a 40 cm wide strip"}

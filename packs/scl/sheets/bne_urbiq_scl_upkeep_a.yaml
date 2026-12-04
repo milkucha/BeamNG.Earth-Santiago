@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_upkeep_a bands sheet: clean twins of weathered bands, for buildings that are kept up (urbiq/upkeep.py,
+# rules.yaml `upkeep:`). Each is its original drawn again with no graffiti, no painted-over patches, no flaking and a
+# third of the grime (packs/scl/code/bands/upkeep.py), same size and same window places. Layout rules: README.md here.
+
+kind: bands
+bands:
+  hw_fachada_clean: {h_m: 2.8, w_m: 12, bays: 4, draw: "hw_fachada (bne_urbiq_scl_low_a) without graffiti or patches, little grime"}
+  hw_side_clean: {h_m: 2.8, w_m: 12, bays: 3, draw: "hw_side (bne_urbiq_scl_low_a) without graffiti or patches, little grime"}
+  house_door_clean: {h_m: 2.8, w_m: 12, bays: 3, draw: "house_door (bne_urbiq_scl_facade_low) without graffiti or patches, little grime"}
+  shop_low_clean: {h_m: 4, w_m: 12, bays: 3, draw: "shop_low (bne_urbiq_scl_facade_low) without graffiti or patches, little grime"}
+  cm_ground_b_clean: {h_m: 4, w_m: 12, bays: 3, draw: "cm_ground_b (bne_urbiq_scl_low_c) without graffiti or patches, little grime"}
+  tw_podium_clean: {h_m: 3.6, w_m: 12, bays: 4, draw: "tw_podium (bne_urbiq_scl_torre) without graffiti or patches, little grime"}
+  galpon_clean: {h_m: 6, w_m: 12, bays: 2, draw: "galpon (bne_urbiq_scl_facade_low) without graffiti or patches, little grime"}

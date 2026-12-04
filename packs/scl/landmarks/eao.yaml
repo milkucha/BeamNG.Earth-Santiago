@@ -1,0 +1,21 @@
+name: Escuela de Artes y Oficios (Universidad de Santiago de Chile)
+overture_id: 875dd671-c614-4adc-ad4f-91bb2e1aec24
+area_m2: 4907
+match: [-33.4501816, -70.6863502]
+bearing: 2              # its main front to the north (towards the Alameda)
+floors: 2
+simplify: 0.8
+max_verts: 14
+# The former Escuela de Artes y Oficios (1886, now USACH's oldest building; data/landmark_refs/d38_eao: Commons
+# photos of its courtyards): two storeys of cream-painted brick over a red plinth behind timber galleries on wooden
+# posts with iron railings and red-painted ceilings, round-arched ground-floor doors, grey hipped zinc roofs, a small
+# lantern over the middle of the front. Eaves ~9.5 m, ridges ~12.5 m, lantern ~15 m: from the photos' doors and
+# storeys. The live outline is the old school's whole block (125 x 57 m, several wings): drawn as one ring of wings.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.58, 0.58, 0.57], cream: [0.90, 0.85, 0.70]}
+parts:
+  - {type: shell, skins: {all: {band: ld_eao_gallery, fit: repeat}}, z1: 9.5, lid: false}
+  - {type: prism, z0: 9.5, z1: 12.5, top_inset: 5.0, mat: roof_zinc, color: roof, roof_mat: roof_zinc}
+  - {type: stage, anchor: facade, s: 0.0, d: 4.0, w: 3.2, z0: 9.5, z1: 14.0, skins: {all: "@plaster"},
+     color: cream, cap: {h: 0.4, o: 0.3, mat: plaster, color: cream}}
+  - {type: revolve, anchor: facade, s: 0.0, d: 4.0, segments: 4, rot: 45, clamp: false, mat: roof_zinc, color: roof,
+     profile: [[2.6, 14.4], [0.0, 15.6]], lite: false}

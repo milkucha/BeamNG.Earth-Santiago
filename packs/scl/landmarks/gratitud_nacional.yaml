@@ -1,0 +1,41 @@
+name: Iglesia de la Gratitud Nacional
+overture_id: b62eaae7-3154-4b96-8dc4-1ee6f00280e7     # Overture 2026-10-21.0 (the live map's release), ODbL
+area_m2: 1321
+match: [-33.4475529, -70.6680561]     # the mean of its outer ring's vertices (inside the footprint)
+bearing: 75             # its front on Ricardo Cumming (east), the long north side on the Alameda
+floors: 3
+simplify: 0.5
+# A landmark, so it takes precedence over the parish-church archetype it got from rules.yaml (the adapter asks
+# landmarks first). References: MAIN data/landmark_refs/19_gratitud_nacional (refs.md: Commons photos 2022-24,
+# Cremonesi's 1883 project elevations, CC0). Rebuilt by Belloni after the 1906 / 1927 damage: neo-Gothic in ivory
+# render with olive-green piers and frames, the front a square tower base never carried up to Cremonesi's spire,
+# a low hipped cap with a cross. Heights read off the photos against the mapped 12 m tower base: its cornice at
+# 26 m (cap and cross to ~31.5 m), the aisles 10 m, the clerestory 17 m under a green gable roof (~21 m).
+# Unsure: the transept's roof, the apse.
+colors: {wall: [1.0, 1.0, 1.0], ivory: [0.92, 0.89, 0.79], olive: [0.55, 0.57, 0.42], roof: [0.38, 0.52, 0.42],
+         iron: [0.12, 0.12, 0.12]}
+parts:
+  - {type: shell, z1: 10.0, roof_mat: roof_flat, skins: {all: {band: gn_side, fit: repeat}}}
+  # the nave's clerestory and green roof, the transept's
+  - {type: shell, "on": rect, s: 0, w: 10, d: 8, dep: 53, z0: 10.0, z1: 17.0, skins: {all: {band: gn_clere, fit: repeat}},
+     lid: false}
+  - {type: gable, s: 0, w: 10.6, d: 8, dep: 53, z: 17.0, rise: 4.0, ridge: depth, overhang: 0.4, roof_mat: roof_zinc,
+     ends: {lo: "@plaster", hi: "@plaster"}, color: ivory}
+  - {type: gable, s: 0, w: 26, d: 30.5, dep: 12, z: 12.0, rise: 5.0, ridge: width, overhang: 0.3, roof_mat: roof_zinc,
+     ends: {lo: "@plaster", hi: "@plaster"}, color: ivory}
+  # the tower base over the entrance, its cap and cross
+  - {type: stage, s: 0, d: 4.8, w: 12.0, dep: 10.0, z1: 26.0, skins: {front: gn_front, all: gn_tower},
+     cap: {h: 0.5, o: 0.3, mat: plaster, color: olive}}
+  - {type: roof, shape: hip, s: 0, w: 12.6, d: -0.3, dep: 10.6, z: 26.5, rise: 2.4, overhang: 0.0, roof_mat: roof_zinc}
+  - {type: stage, s: 0, d: 5.0, w: 0.3, z0: 28.5, z1: 32.0, skin: "@plaster", color: ivory, lite: false}
+  - {type: stage, s: 0, d: 5.0, w: 1.9, dep: 0.3, z0: 30.6, z1: 31.0, skin: "@plaster", color: ivory, lite: false,
+     collide: false}
+  # pinnacles on the aisles' corners and the transept's
+  - {type: revolve, s: -9.3, d: 7.5, segments: 4, rot: 45, clamp: false, mat: plaster, color: ivory, lite: false,
+     profile: [[0.4, 10.0], [0.4, 11.0], [0.0, 12.8]]}
+  - {type: revolve, s: 9.3, d: 7.5, segments: 4, rot: 45, clamp: false, mat: plaster, color: ivory, lite: false,
+     profile: [[0.4, 10.0], [0.4, 11.0], [0.0, 12.8]]}
+  - {type: revolve, s: -12.6, d: 30.5, segments: 4, rot: 45, clamp: false, mat: plaster, color: ivory, lite: false,
+     profile: [[0.4, 10.0], [0.4, 11.0], [0.0, 12.8]]}
+  - {type: revolve, s: 12.6, d: 30.5, segments: 4, rot: 45, clamp: false, mat: plaster, color: ivory, lite: false,
+     profile: [[0.4, 10.0], [0.4, 11.0], [0.0, 12.8]]}

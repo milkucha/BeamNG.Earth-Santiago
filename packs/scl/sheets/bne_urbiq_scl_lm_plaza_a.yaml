@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_lm_plaza_a bands sheet: the Palacio Arzobispal, the Parroquia del Sagrario and the Portal Fernandez
+# Concha on Plaza de Armas (packs/scl/landmarks/palacio_arzobispal.yaml, parroquia_sagrario.yaml,
+# portal_fernandez_concha.yaml), drawn by packs/scl/code/bands/lm_plaza.py. Walls and stone near-white (the landmark's
+# tint gives the stone); granite bases, glass, timber, iron in their own colours. Layout rules: README.md here.
+
+kind: bands
+bands:
+  ar_ground:  {h_m: 7.0, w_m: 8.4, bays: 2, draw: "Palacio Arzobispal ground storey: dark rusticated granite, a round-headed shop opening behind a cream archivolt per bay, the cream balustraded gallery"}
+  ar_upper:   {h_m: 9.6, w_m: 8.4, bays: 2, draw: "Palacio Arzobispal upper storey: a tall round-headed honey-coloured window per bay between pairs of fluted columns, oculi, the entablature"}
+  sg_front:   {h_m: 11.2, w_m: 32.0, bays: 1, draw: "Parroquia del Sagrario's front on the plaza: granite socle, coursed stone, four pilaster strips, arched recesses with an oculus over a window, the columned central door, entablature and balustrade"}
+  fc_arcade:  {h_m: 5.2, w_m: 13.2, bays: 4, draw: "Portal Fernandez Concha arcade: grey granite piers, a round arch per bay over the shop fronts, keystones, the string course"}
+  fc_upper:   {h_m: 3.3, w_m: 13.2, bays: 4, draw: "Portal Fernandez Concha upper storey: a window with green shutters on a moulded surround per bay, an iron balconette every second bay"}
+  fc_top:     {h_m: 3.8, w_m: 13.2, bays: 4, draw: "Portal Fernandez Concha top storey: a smaller window per bay, bracketed deep cornice, a balustrade along the roof edge"}

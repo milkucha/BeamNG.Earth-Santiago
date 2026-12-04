@@ -1,0 +1,32 @@
+name: Palacio de los Tribunales de Justicia
+overture_id: 0543a40e-b480-4f24-8e03-95bc66c24a76
+area_m2: 4436
+match: [-33.4392126, -70.6530522]
+bearing: 352            # Compania (Plaza Montt-Varas)
+floors: 3
+simplify: 0.8
+# Doyere's palace (1905-30): grey-beige stone; a rusticated ground storey (tr_ground), a giant Corinthian order
+# over the two upper storeys (tr_upper's balconies and alternating pediments, tr_top's garland panels and dentilled
+# cornice), a balustrade with urns; the central portico on Compania: columns on the ground storey carrying a
+# balcony, four giant columns over it, a pediment; pedimented end pavilions.
+colors: {wall: [1.0, 1.0, 1.0], stone: [0.67, 0.63, 0.53], roof: [0.50, 0.50, 0.50], trim: [0.71, 0.67, 0.57]}
+parts:
+  - {type: w_walls, storeys: [7.0, 6.5, 7.5], faces: {all: [tr_ground, tr_upper, tr_top]}, plain: plaster,
+     plain_color: stone, min_edge: 3.0, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_balustrade, z: 21.0, h: 1.5, t: 0.4, band: mo_balustrade, color: stone, min_edge: 5.0,
+     edges: [front, left, right], finials: {every: 10.0, h: 1.5, w: 0.5, edges: [front]}}
+  # the central portico: a forward block, ground-storey columns under a balcony, giant columns, the pediment
+  - {type: w_walls, "on": rect, w: 30, d: -1.2, dep: 12, storeys: [7.0, 6.5, 7.5], plain: plaster,
+     plain_color: stone, faces: {front: [tr_ground, tr_upper, tr_top], sides: ["@plaster"], back: ["@plaster"]},
+     lid: true, roof_mat: roof_flat, roof_color: roof}
+  - {type: w_colonnade, w: 22, n: 4, r: 0.6, d: -4.4, z0: 0, z1: 6.4, base: 0.5, capital: 0.5, color: trim}
+  - {type: box, w: 24, d: -4.6, dep: 3.5, z0: 6.4, z1: 7.1, mat: plaster, color: trim}
+  - {type: w_colonnade, w: 22, n: 4, r: 0.75, d: -4.4, z0: 7.1, z1: 19.6, base: 0.6, capital: 1.0, color: trim,
+     entablature: 1.4, entablature_dep: 4.6}
+  - {type: w_pediment, w: 25, d: -4.8, t: 4.4, z: 21.0, h: 4.6, mat: plaster, color: trim, roof_mat: roof_zinc,
+     roof_color: roof}
+  # the end pavilions' pediments
+  - {type: w_pediment, anchor: left, s: 7.5, w: 13, d: -0.5, t: 1.4, z: 21.0, h: 3.0, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: roof, lite: false}
+  - {type: w_pediment, anchor: right, s: -7.5, w: 13, d: -0.5, t: 1.4, z: 21.0, h: 3.0, mat: plaster, color: trim,
+     roof_mat: roof_zinc, roof_color: roof, lite: false}

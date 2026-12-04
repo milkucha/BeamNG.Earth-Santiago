@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_b_a bands sheet: Basílica de la Merced and the Mercado Central, each band one face (or a few bays)
+# of the real building, drawn in its own colours (tint white). Drawn by packs/scl/code/bands/lm_b_merced.py and
+# lm_b_mercado.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  me_front:  {h_m: 19.0, w_m: 16.0, bays: 1, draw: "La Merced's front between the towers: red render, two orders of paired cream columns, the arched portal, niches, the rose window, cornices"}
+  me_tower:  {h_m: 19.0, w_m: 8.0, bays: 1, draw: "a Merced tower's shaft: red with cream quoins, string course, arched window, oculus, cornice"}
+  me_belfry: {h_m: 7.5, w_m: 7.0, bays: 1, draw: "a Merced belfry face: paired cream columns round two arched louvred openings, entablature"}
+  me_side:   {h_m: 13.0, w_m: 10.0, bays: 2, draw: "La Merced's flanks: red render, cream pilaster strips, high arched windows, a blind side arch, cornice"}
+  mc_arcade:  {h_m: 8.0, w_m: 12.0, bays: 2, draw: "the Mercado Central's perimeter: salmon-ochre render, white pilasters, round-arched shop openings (awning / roll shutter), cornice, parapet"}
+  mc_portal:  {h_m: 11.0, w_m: 10.0, bays: 1, draw: "a Mercado portal: white pilasters, the round arch with its iron fan grille, iron spandrel scrolls, entablature (no lettering)"}
+  mc_clere:   {h_m: 3.0, w_m: 8.0, bays: 2, draw: "the iron hall's clerestory: green-grey iron posts and fascia, glazing in bay 0, louvres in bay 1"}
+  mc_lantern: {h_m: 5.0, w_m: 10.0, bays: 1, draw: "a face of the central lantern under the dome: white pilasters, three arched windows of small panes, cornice"}

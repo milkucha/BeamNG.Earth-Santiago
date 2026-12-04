@@ -1,0 +1,12 @@
+name: Cementerio General, Plaza La Paz east hemicycle
+overture_id: cd708706-6a0c-41c7-84a5-4b4bf8a8222b
+area_m2: 1092
+match: [-33.4184181, -70.6496553]
+bearing: 295            # the plaza (its concave side)
+floors: 1
+simplify: 0.5
+max_verts: 18
+# The east twin of cementerio_hemiciclo_o (see there): the same brick arcade, ~7 m.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.50, 0.47, 0.43]}
+parts:
+  - {type: shell, skins: {all: {band: ld_cem_arcade, fit: repeat}}, z1: 7.0}

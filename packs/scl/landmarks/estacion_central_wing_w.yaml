@@ -1,0 +1,21 @@
+name: Estacion Central (west wing)
+overture_id: 9070a15a-c2c3-47ea-9580-c2b5d2849774
+area_m2: 2230
+match: [-33.4518034, -70.6793797]
+bearing: 4              # its pavilion on the Alameda; the long sides run south along the platforms
+floors: 2
+simplify: 0.5
+# A cream two-storey pavilion with an attic on the Alameda (ec_pav_*), then the long ochre wing along the shed:
+# arcades on the platform side (left, seen from the Alameda), barred windows on the street side (right).
+colors: {wall: [1.0, 1.0, 1.0], trim: [0.94, 0.93, 0.88], roof: [0.52, 0.52, 0.53], cream: [0.93, 0.89, 0.76]}
+parts:
+  - {type: w_walls, "on": rect, clip: true, anchor: box, w: box, d: 0, dep: 20, storeys: [6.5, 6.0, 2.4],
+     faces: {front: [ec_pav_ground, ec_pav_upper, ec_pav_attic], sides: [ec_wing_outer, ec_wing_upper, "@plaster"],
+             back: ["@plaster"]},
+     plain: plaster, color: wall, roof_mat: roof_flat, roof_color: roof}
+  - {type: box, w: 7.2, d: 0.2, dep: 3.0, z0: 14.9, z1: 16.0, mat: plaster, color: cream, lite: false}
+  - {type: w_walls, "on": rect, clip: true, anchor: box, w: box, d: 20, storeys: [6.0, 5.0],
+     faces: {left: [ec_wing_ground, ec_wing_upper], right: [ec_wing_outer, ec_wing_upper],
+             back: [ec_wing_outer, ec_wing_upper]},
+     plain: plaster, color: wall, lid: false}
+  - {type: roof, shape: hip, anchor: box, w: box, d: 20, z: 11.0, rise: 2.4, overhang: 0.6, roof_mat: roof_zinc}

@@ -1,0 +1,21 @@
+name: Edificio Consorcio Santiago
+overture_id: 1ff2013e-6ffe-4107-b82f-0416ac52b76c
+area_m2: 1104
+match: [-33.4191062, -70.5991662]
+bearing: 250            # Av. El Bosque Sur and Apoquindo, the curved front
+floors: 15
+simplify: 0.5
+max_verts: 12
+# Edificio Consorcio (Enrique Browne and Borja Huidobro, 1990-93; data/landmark_refs/26_consorcio): its curved
+# west front is a green facade, a steel mesh screen a metre out from the glass grown over with creepers (green,
+# red in autumn), in bands of three storeys between white floor edges with a strip of windows; the straight back
+# is white panels and glass. 15 storeys (OSM) of ~3.6 m over a 5 m lobby set back behind round pilotis standing in
+# a pool; a curved aluminium visor of sun blades floats over the roof and leans out over the front. Total ~61 m.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.56, 0.57], alu: [0.85, 0.86, 0.87], col: [0.80, 0.80, 0.80]}
+parts:
+  - {type: shell, inset: 2.5, z1: 5.0, skins: {all: "@glass"}, color: [0.80, 0.82, 0.84], lid: false}
+  - {type: shell, z0: 5.0, z1: 59.0, under: true, under_color: [0.85, 0.85, 0.85],
+     skins: {front: {band: co_green, fit: repeat, vrep: true}, left: {band: co_green, fit: repeat, vrep: true},
+             right: {band: co_green, fit: repeat, vrep: true}, back: {band: co_side, fit: repeat, vrep: true}}}
+  - {type: shell, inset: 2.0, z0: 59.0, z1: 60.4, skins: {all: "@metal"}, color: alu}
+  - {type: c_canopy, side: front, min_dot: 0.3, z0: 60.4, z1: 61.2, out: 3.5, mat: metal, color: alu}

@@ -1,0 +1,42 @@
+name: Iglesia San Vicente Ferrer de Los Dominicos (with its convent and the Pueblito)
+overture_id: 5954b39b-0b12-47a6-aa99-db428f710963
+area_m2: 4385
+match: [-33.4077456, -70.5415033]
+bearing: 254            # its west front, on the plaza by Av. Apoquindo
+floors: 1
+simplify: 0.8
+max_verts: 24
+colors: {wall: [0.97, 0.96, 0.93], trim: [0.99, 0.98, 0.95], roof: [0.68, 0.40, 0.30], copper: [1.0, 1.0, 1.0],
+         iron: [0.20, 0.22, 0.21]}
+note: >-
+  The map's outline (OSM way 1286862595, "Iglesia de Los Dominicos": 5,281 m2 outer ring, the live map's ~5,300;
+  4,385 m2 net of the cloister offline) holds church, convent and the Pueblito's west part. Placed from the Esri
+  aerial and OSM: the two towers are mapped (OSM nodes 12147127145 / 146) at the north end of the west side, 13.5 m
+  apart; the nave runs east from them along the north side (~46 x 12 m, tile gable roof); the convent wings ring the
+  cloister south of it; the east third is Pueblito Los Dominicos' adobe workshops. Towers (references: Iglesia de Los
+  Dominicos 2023): white square shafts, a windowed upper stage with a deep cornice, copper-green onion domes with an
+  iron cross; between them a low tiled gable over the timber door.
+parts:
+  # the convent round the cloister, and the Pueblito in the east third: white walls under tile hip roofs
+  - {type: body, on: rect, clip: true, anchor: box, w: box, d: 0, dep: "62%", floors: 1, ground_h: 5.0,
+     facades: all, cornice: 0.0, parapet: 0.0, bands: {ground: dom_convent}}
+  - {type: prism, on: rect, clip: true, anchor: box, w: box, d: 0, dep: "62%", z0: 5.0, z1: 7.4, top_inset: 4.5,
+     mat: roof_tile, color: roof, roof_mat: roof_tile, roof_color: roof}
+  - {type: body, on: rect, clip: true, anchor: box, w: box, d: "62%", dep: "38%", floors: 1, ground_h: 3.8,
+     facades: all, cornice: 0.0, parapet: 0.0, bands: {ground: dom_pueblito}}
+  - {type: prism, on: rect, clip: true, anchor: box, w: box, d: "62%", dep: "38%", z0: 3.8, z1: 5.6, top_inset: 3.5,
+     mat: roof_tile, color: roof, roof_mat: roof_tile, roof_color: roof}
+  # the nave and the front between the towers
+  - {type: box, anchor: left, s: 12.25, w: 12.0, d: 1.5, dep: 44.0, z1: 9.5, floors: 1, bands: {ground: dom_wall},
+     roof: gable, ridge: depth, rise: 3.6, overhang: 0.6, roof_mat: roof_tile, roof_color: roof}
+  - {type: box, anchor: left, s: 12.25, w: 8.4, d: -0.3, dep: 2.2, z1: 10.0, floors: 1, bands: {ground: dom_front},
+     roof: gable, ridge: depth, rise: 3.0, overhang: 0.3, roof_mat: roof_tile, roof_color: roof}
+  # the towers
+  - {type: belltower, anchor: left, s: 5.5, d: -0.4, w: 5.6, z1: 13.0, bands: {ground: dom_tower_low}, floors: 1,
+     stage: {w: 5.2, z1: 19.0, bands: {ground: dom_tower}},
+     drum: {r: 2.2, h: 0.6, sides: 8}, dome: {r: 2.3, rise: 4.4, onion: true, sides: 12, mat: lm_copper, color: copper},
+     cross: {h: 3.0, color: iron}}
+  - {type: belltower, anchor: left, s: 19.0, d: -0.4, w: 5.6, z1: 13.0, bands: {ground: dom_tower_low}, floors: 1,
+     stage: {w: 5.2, z1: 19.0, bands: {ground: dom_tower}},
+     drum: {r: 2.2, h: 0.6, sides: 8}, dome: {r: 2.3, rise: 4.4, onion: true, sides: 12, mat: lm_copper, color: copper},
+     cross: {h: 3.0, color: iron}}

@@ -1,0 +1,27 @@
+{
+ "lawns": 11559,
+ "lawns_inferred": 3884,
+ "lawn_median": 17,
+ "flowerbeds": 123,
+ "plazas": 194,
+ "pedestrian_streets": 324,
+ "street_lines": 324,
+ "paths": 5227,
+ "trees": 44921,
+ "trees_by_class": {
+  "other_broadleaf": 42257,
+  "plane": 285,
+  "palm": 1802,
+  "pine": 553,
+  "cypress": 8,
+  "eucalyptus": 16
+ },
+ "trees_by_source": {
+  "osm_tree": 41882,
+  "tree_row": 3039
+ },
+ "tree_row_ways": 476,
+ "flagged": 14,
+ "kit_points": 4675,
+ "railings": 111
+}

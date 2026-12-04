@@ -1,0 +1,26 @@
+name: Terraza Neptuno (the terrace and its stairs), Cerro Santa Lucia
+overture_id: 48b74af8-9ce8-4d9f-86d8-7a94d520a01c
+area_m2: 244
+match: [-33.4415642, -70.6439581]    # 1.6 m off its vertex mean, which lies outside the bent outline (inside the
+                                     # pavilion's): the adapter matches a ring by a point inside it
+bearing: 200            # the Alameda
+floors: 2
+simplify: 0.5
+max_verts: 24
+# The terrace the Neptune pavilion (santa_lucia_neptuno) stands on, the hill's built front over the Alameda: its
+# outline (live map) is the 54 m long terrace. Its front wall is ochre render banded in cream with arched grottos
+# under a cream balustrade, 5 m (photos: the grotto arches against people); the terrace's top is paved. Two stairs
+# with balustrades curve down in front of it on both sides of the basin, a horseshoe that meets the garden (photos
+# 2017, 2022: the stairs reach the lawn about 12 m in front of the terrace). The hill itself is the 30 m DEM's: this
+# is seated on the ground as the torreon and the Castillo Hidalgo are. The pavilion's front middle is 4.6 m right
+# of this frame's facade anchor (both live outlines).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.80, 0.77, 0.70], cream: [0.86, 0.81, 0.66], trim: [1.0, 1.0, 1.0]}
+parts:
+  - {type: shell, z1: 5.0, skins: {all: {band: nep_grotto, fit: repeat}}, roof_mat: lm_ashlar}
+  - {type: w_balustrade, z: 5.0, h: 1.1, t: 0.3, edges: [front, sides], band: nep_balus, min_edge: 3.0}
+  - {type: c_stair, path: [[-6.0, 1.0, 5.0], [-9.5, -3.0, 3.6], [-9.5, -8.0, 1.8], [-6.0, -12.5, 0.0]], w: 3.0,
+     mat: lm_ashlar, color: [0.85, 0.82, 0.76], side_mat: plaster, side_color: [0.88, 0.70, 0.30],
+     rail: {h: 1.1, skin: nep_balus}}
+  - {type: c_stair, path: [[15.2, 1.0, 5.0], [18.7, -3.0, 3.6], [18.7, -8.0, 1.8], [15.2, -12.5, 0.0]], w: 3.0,
+     mat: lm_ashlar, color: [0.85, 0.82, 0.76], side_mat: plaster, side_color: [0.88, 0.70, 0.30],
+     rail: {h: 1.1, skin: nep_balus}}

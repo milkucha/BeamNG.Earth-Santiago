@@ -1,0 +1,20 @@
+name: Mall Plaza Vespucio (La Florida)
+overture_id: 505587cf-482e-4107-af2c-d2bdca4dc1e1
+area_m2: 68485
+match: [-33.5175681, -70.5980345]
+bearing: 250
+floors: 4
+simplify: 1.0
+max_verts: 28
+# Mall Plaza Vespucio (1990, Vicuña Mackenna / Américo Vespucio): a huge low mall of light panels, a glazed entrance
+# to Vicuña Mackenna, a long skylight, car-park decks on the roof. ~18 m, decks to 24 m (estimates). Comuna inside the
+# area; outline from the live map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.3, 0.31, 0.33], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.9, 0.9, 0.89]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 18.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat, vrep: true}}}
+  - {type: stage, anchor: facade, s: 0.0, d: 8.0, w: 30.0, dep: 18.0, z1: 22.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 0.0, d: -4.0, dep: 3.0, w: 34.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 0.0, w: 20.0, z0: 18.55, z1: 21.05, skin: {band: ml_name_d, bay: 0, n: 1}}
+  - {type: roof, shape: vault, anchor: facade, s: -40.0, d: 80.0, w: 14.0, dep: 250.0, z: 18.0, rise: 2.5, overhang: 0.3, roof_mat: glass, roof_color: glass, ends: {mat: metal, color: trim}, segments: 6, collide: false, ridge: depth}
+  - {type: shell, "on": rect, clip: true, anchor: box, s: 40.0, d: 120.0, w: "35%", dep: 150.0, z0: 18.0, z1: 24.0, roof_mat: concrete, roof_color: deck, skins: {all: {band: ml_parking, fit: repeat, vrep: true}}}

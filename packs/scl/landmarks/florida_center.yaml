@@ -1,0 +1,20 @@
+name: Florida Center (La Florida)
+overture_id: cbb26ed2-d1f7-4209-bdd4-5deee45e5d09
+area_m2: 59789
+match: [-33.5108517, -70.6065966]
+bearing: 270
+floors: 4
+simplify: 1.0
+max_verts: 28
+# Florida Center (2003, Vicuña Mackenna 6100): a long white box with blue trim, a tall glazed entrance, an anchor
+# block, car-park decks on its roof. ~20 m, decks to 26 m (estimates). Comuna inside the area; outline from the live
+# map (OSM / Overture, ODbL).
+colors: {roof: [0.52, 0.52, 0.52], trim: [0.18, 0.32, 0.58], glass: [0.55, 0.65, 0.72], deck: [0.62, 0.62, 0.6], anchor: [0.86, 0.86, 0.85], wall: [0.93, 0.93, 0.92]}
+parts:
+  - {type: shell, z1: 6.0, lid: false, collide: false, band_color: wall, skins: {all: {band: ml_wall_lo, fit: repeat}}}
+  - {type: shell, z0: 6.0, z1: 20.0, band_color: wall, roof_mat: roof_flat, skins: {all: {band: ml_wall_hi, fit: repeat, vrep: true}}}
+  - {type: stage, anchor: facade, s: 15.0, d: 8.0, w: 34.0, dep: 18.0, z1: 24.0, skins: {front: {band: ml_mall_atrium}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.5, o: 0.3, mat: metal, color: trim}}
+  - {type: slab, anchor: facade, s: 15.0, d: -4.0, dep: 3.0, w: 38.0, z0: 4.6, z1: 5.0, mat: metal, color: trim, lite: false}
+  - {type: decal, side: front, at: -1.0, c: 15.0, w: 20.0, z0: 20.35, z1: 22.85, skin: {band: ml_name_c, bay: 1, n: 1}}
+  - {type: stage, anchor: facade, s: 95.0, d: 42.0, w: 40.0, dep: 30.0, z1: 22.0, band_color: anchor, skins: {front: {band: ml_anchor, fit: repeat, color: anchor}, other: {band: ml_wall_hi, fit: repeat, vrep: true, color: wall}}, cap: {h: 0.4, o: 0.2, mat: metal, color: trim}}
+  - {type: shell, "on": rect, clip: true, anchor: box, s: 0.0, d: 70.0, w: "45%", dep: 110.0, z0: 20.0, z1: 26.0, roof_mat: concrete, roof_color: deck, skins: {all: {band: ml_parking, fit: repeat, vrep: true}}}

@@ -1,0 +1,21 @@
+name: Facultad de Derecho, Universidad de Chile (Pio Nono 1)
+overture_id: 7741dc14-1340-47e1-95e7-ea997063998b
+area_m2: 3387
+match: [-33.435195, -70.6350458]
+bearing: 260            # Pio Nono (the entrance front)
+floors: 4
+simplify: 0.8
+max_verts: 32
+# The law faculty by the Mapocho (1938; Commons photos, data/landmark_refs/lx_e: der1-3): a streamlined block of
+# beige render over a dusty-red base with tall round-arched windows, a giant order of square pink-red pillars standing
+# proud of the entrance front up to a deep cornice (the frieze's lettering left out), a square tower on the roof by
+# the corner. Base 5.5 m, three storeys of 4 m (17.5 m), tower to 24 m: estimates from the photos. Which edge is the
+# entrance front is read off the photos and the map: fairly sure. Outline from the live map (OSM / Overture, ODbL).
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.55, 0.54, 0.52], pink: [0.78, 0.52, 0.50], render: [0.90, 0.87, 0.78]}
+parts:
+  - {type: shell, z1: 5.5, lid: false, skins: {all: {band: lx_der_lo, fit: repeat}}}
+  - {type: shell, z0: 5.5, z1: 17.5, roof_mat: roof_flat, skins: {all: {band: lx_der_hi, fit: repeat, vrep: true}}}
+  - {type: columns, anchor: facade, s: 0.0, d: -2.6, w: 30.0, n: 8, c: 0.9, z0: 0.0, z1: 16.5, mat: plaster, color: pink}
+  - {type: slab, anchor: facade, s: 0.0, d: -3.4, w: 32.0, dep: 3.6, z0: 16.5, z1: 17.7, mat: plaster, color: render, lite: false}
+  - {type: stage, anchor: facade, s: 0.0, d: 9.0, w: 7.0, z0: 17.5, z1: 24.0, skins: {all: "@plaster"}, color: render,
+     cap: {h: 0.4, o: 0.4, mat: plaster, color: render}}

@@ -1,0 +1,22 @@
+name: Edificios Turri, Plaza Italia (west block)
+overture_id: 2e54d345-76b8-4ecd-9195-8bbd69fd2c47
+area_m2: 854
+match: [-33.4380611, -70.6346355]
+bearing: 340            # the plaza (Plaza Baquedano's south forecourt)
+floors: 10
+simplify: 0.8
+max_verts: 24
+# The three cream blocks facing Plaza Italia (the user's aerial, data/landmark_refs/turri/user_aerial_1.webp): ~10
+# storeys (a 4.5 m shop storey, 9 storeys of 3 m: 31.5 m, an estimate from the aerial), each front split by a deep
+# light well rising from the first floor, shopfronts on the ground floor, a large billboard on the roof facing the
+# plaza (an invented blank poster: no brands). The paved forecourt is not part of the model. Outline from the live
+# map (OSM / Overture, ODbL).
+colors: {wall: [0.95, 0.93, 0.88], roof: [0.55, 0.54, 0.52], steel: [0.25, 0.26, 0.27]}
+parts:
+  - {type: shell, z1: 4.5, lid: false, skins: {front: {band: lx_turri_shops, fit: repeat}, other: {band: lx_turri_upper, fit: repeat, vrep: true}}}
+  - {type: shell, "on": rect, clip: true, anchor: box, s: 0.0, w: box, d: 8.5, dep: box, z0: 4.5, z1: 31.5, roof_mat: roof_flat, skins: {all: {band: lx_turri_upper, fit: repeat, vrep: true}}}
+  - {type: shell, "on": rect, clip: true, anchor: facade, s: "-27%", w: "42%", d: 0.0, dep: 8.5, z0: 4.5, z1: 31.5, roof_mat: roof_flat, skins: {all: {band: lx_turri_upper, fit: repeat, vrep: true}}}
+  - {type: shell, "on": rect, clip: true, anchor: facade, s: "27%", w: "42%", d: 0.0, dep: 8.5, z0: 4.5, z1: 31.5, roof_mat: roof_flat, skins: {all: {band: lx_turri_upper, fit: repeat, vrep: true}}}
+  - {type: stage, anchor: facade, s: -5.0, d: 4.0, w: 0.5, z0: 31.5, z1: 33.0, collide: false, lite: false, skins: {all: "@metal"}, color: steel}
+  - {type: stage, anchor: facade, s: 5.0, d: 4.0, w: 0.5, z0: 31.5, z1: 33.0, collide: false, lite: false, skins: {all: "@metal"}, color: steel}
+  - {type: stage, anchor: facade, s: 0.0, d: 4.0, w: 18.0, dep: 0.5, z0: 33.0, z1: 39.0, skins: {front: {band: lx_board, bay: 0}, other: "@metal"}, color: steel}

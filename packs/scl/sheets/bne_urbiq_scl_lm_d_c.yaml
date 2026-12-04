@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_d_c bands sheet (task landmarks_d): the Escuela de Artes y Oficios (USACH), the Estadio Nacional, the
+# Monumental's stands, the Templo Votivo de Maipu, the Santander (ex Movistar) Arena, the Colegio Pedro de Valdivia
+# Penalolen, in their own colours (tint white). Drawn by packs/scl/code/bands/lm_d_c.py.
+
+kind: bands
+bands:
+  ld_eao_gallery:  {h_m: 10.0, w_m: 8.0, bays: 2, draw: "the Escuela de Artes y Oficios: cream-painted brick over a red plinth, two storeys behind timber galleries on wooden posts, iron railings, red ceilings, wooden doors and windows"}
+  ld_nac_wall:     {h_m: 18.0, w_m: 12.0, bays: 2, draw: "the Estadio Nacional's outer wall: white render, a band of maroon-framed windows, entrance openings below, ramp slabs"}
+  ld_monu_back:    {h_m: 10.0, w_m: 10.0, bays: 2, draw: "the Monumental's outer walls and stand backs: grey concrete, stair openings and gates, white and black painted panels"}
+  ld_votivo_tower: {h_m: 52.0, w_m: 22.0, bays: 1, draw: "the Templo Votivo's tower front: cream concrete, a huge round-arched window of vertical glass strips, round corner turrets, the porch's dark doors"}
+  ld_votivo_upper: {h_m: 12.0, w_m: 12.0, bays: 1, draw: "the tower's upper stage: tall vertical slots between cream piers, a row of small windows at its foot (the mirador)"}
+  ld_votivo_wall:  {h_m: 18.0, w_m: 9.0, bays: 3, draw: "the temple's walls: cream concrete in stepped tiers, rows of square windows, vertical ribs"}
+  ld_arena_wall:   {h_m: 12.0, w_m: 12.0, bays: 2, draw: "the Santander Arena's drum: white concrete fins over dark glazed entrance halls, a metal band at the top"}
+  ld_cpdv_wall:    {h_m: 8.0, w_m: 9.0, bays: 3, draw: "the Colegio Pedro de Valdivia: two storeys of white render and brick-red strips, classroom windows in aluminium, a grey plinth"}

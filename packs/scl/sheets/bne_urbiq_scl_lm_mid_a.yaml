@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_mid_a bands sheet: San Francisco and Castillo Hidalgo, each band one face (or a few bays) of
+# the real building, drawn in its own colours (tint white). Drawn by packs/scl/code/bands/lm_mid_sf.py and
+# lm_mid_fort.py; layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  sf_nave:    {h_m: 10.5, w_m: 28.0, bays: 2, draw: "San Francisco's long walls: bay 0 red render, a high arched window; bay 1 the side portal in white stone"}
+  sf_west:    {h_m: 10.5, w_m: 12.0, bays: 1, draw: "the west front: fieldstone, an ashlar portal with a pedimented window"}
+  sf_shaft:   {h_m: 15.8, w_m: 9.5, bays: 1, draw: "the tower's red shaft and its white cornice of rosettes and dentils"}
+  sf_belfry:  {h_m: 11.9, w_m: 8.5, bays: 1, draw: "the cream belfry stage: paired pilasters, arched louvred opening, balustrade, urns"}
+  sf_clock:   {h_m: 6.7, w_m: 6.3, bays: 1, draw: "the clock stage: dial in an octagonal frame between pilasters"}
+  sf_lantern: {h_m: 4.0, w_m: 2.2, bays: 1, draw: "one side of an octagonal lantern: arched window of small panes"}
+  ch_wall:    {h_m: 9.0, w_m: 16.0, bays: 2, draw: "Castillo Hidalgo's brick terrace: bay 0 pilasters, vases, balustrade; bay 1 the double stair and the iron gate"}
+  ch_house:   {h_m: 10.5, w_m: 9.0, bays: 2, draw: "the castle house: ochre arcades below, balustraded loggia above, balustrade / crenels"}

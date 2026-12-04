@@ -1,0 +1,32 @@
+# The "basic" A/B setup (BNE_URBIQ_KIT=generic, urbiq/switches.py; adapter/space.py): the public space keeps every
+# placement of ours (mapped trees and tree rows, paving areas and paths, lawns, benches facing their path, lamps,
+# railings, the carriageway cuts) but wears only models and materials that ship with stock BeamNG.Earth (trees.lua
+# CATALOG, frFenceAssets.lua, its materials) or with the base game. Read from upstream v1.10.1-beta, 2026-12-01.
+
+# Trees. A canopy tree with no mapped tree within trees.yaml match_m keeps the group upstream gave it (no comuna or
+# zone mix); a mapped one takes its taxon's group (trees.yaml taxa), ours replaced here by a stock trees.lua group.
+trees:
+  scl_plane: deciduous          # East Coast oak / beech / aspen, 8.6-21 m (the stock broadleaf street tree)
+  scl_street: deciduous
+  scl_jacaranda: deciduous
+  scl_native: mediterranean     # Italy's olive / holm oak / cork oak (evergreen Mediterranean, as quillay / peumo / litre)
+  scl_cypress: mediterranean    # (its list holds Italy's cypress_tree; the height picks among them)
+
+# Street kit: kit.json's group (before kit_aliases.yaml) -> a stock group, its catalog height (m), the yaw added to
+# kit.json's (degrees: kit.json's yaw is the way a bench faces, the stock bench's front is its local +y,
+# furniture.BENCH_YAW), a line's panel length (m) and whether the shape's origin is the panel's middle (else its
+# start). null: the kind is not drawn (no stock shape of that kind).
+kit:
+  bench: {group: bench, height_m: 0.9, yaw_add: -90}                 # East Coast clutter_city_bench_wood
+  streetlight: {group: streetlight, height_m: 9.0}                   # the stock post (garage eca_lamppost), as upstream's mapped lamps
+  scl_railing_park: {group: fr_fence_iron, height_m: 1.23, length_m: 2.2, centred: true}   # BeamNG.Earth's French iron railing panel
+  scl_fountain: null            # no fountain shape in BeamNG.Earth or the base game
+  scl_monument: null            # the base game's statues are parts of level buildings (Italy's castle, JRI's
+  scl_statue: null              # observatory) whose materials the mod does not load
+
+# Paving mesh: paving.json's material (before kit_aliases.yaml) -> [stock material, m per texture repeat]
+materials:
+  bne_urbiq_scl_paving_granite: [italy_sidewalk_tiles, 3.6]   # plazas: upstream's square paving (plazas.PAVERS)
+  bne_urbiq_scl_paving_baldosa: [bne_eu_walk_slabs, 2.0]       # pedestrian streets: BeamNG.Earth's European slab walk (sidewalks.py)
+  bne_urbiq_scl_paving_maicillo: [bne_eu_walk_gravel, 2.0]     # park paths: its gravel walk
+  bne_urbiq_scl_paving_paseo: [bne_eu_walk_slabs, 2.0]         # ground.json's pavers (space.PAVERS_MAT)

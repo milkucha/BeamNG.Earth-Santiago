@@ -1,0 +1,11 @@
+# The bne_urbiq_scl_v1_facade_apt bands sheet: bne_urbiq_scl_facade_apt as it was drawn before the photo-referenced passes of 2026-11-27
+# (layout v1, drawn by packs/scl/code/bands/v1_facades.py), for the BNE_URBIQ_TEX=v1 A/B setup (urbiq/switches.py).
+# Same slots, sizes and bays as bne_urbiq_scl_facade_apt.yaml; band names prefixed v1_.
+
+kind: bands
+bands:
+  v1_social_block:  {h_m: 2.6, w_m: 12.0, bays: 4, draw: "social housing walk-up floor: painted render, small aluminium sliding window, tiny service window, clothes-line balcony slot every second bay"}
+  v1_midrise_balcony: {h_m: 2.7, w_m: 12.0, bays: 3, draw: "1970-2000 apartment floor: wide sliding glass door behind a continuous balcony with solid white parapet and shadow below the slab above"}
+  v1_midrise_glassbal: {h_m: 2.7, w_m: 12.0, bays: 3, draw: "post-2000 apartment floor: floor-to-ceiling glazing behind a balcony with a glass balustrade and thin metal handrail, white slab edges"}
+  v1_midrise_plain: {h_m: 2.7, w_m: 12.0, bays: 4, draw: "apartment side/rear floor: plain render with one medium aluminium window per bay"}
+  v1_lobby:         {h_m: 4.0, w_m: 12.0, bays: 3, draw: "apartment / office lobby ground floor: full-height dark glazing between stone-clad piers, one bay with a canopied entrance"}

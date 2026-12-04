@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_lm_west_d bands sheet: Torre Entel (packs/scl/code/bands/lm_west_entel.py) and the Catedral
+# Metropolitana (lm_west_catedral.py), in their own colours. Entel's bands wrap round drums (w_m is half the girth).
+# Layout rules: README.md in this folder.
+
+kind: bands
+bands:
+  en_shaft:   {h_m: 10.0, w_m: 15.24, bays: 8, draw: "10 m of Torre Entel's shaft: grey-beige board-marked concrete, shallow vertical flutes, lift joints, rain streaks"}
+  en_head:    {h_m: 12.5, w_m: 19.16, bays: 4, draw: "the head from 85 to 97.5 m: a dark glazed ring, the big screen (blue and white fields, no lettering) in its frame, a deck edge, the blue glazed band"}
+  en_antenna: {h_m: 3.0, w_m: 20.7, bays: 6, draw: "one antenna deck: the grey equipment core crowded with white and grey dishes, radomes and masts, a railing on the slab edge"}
+  ca_front:   {h_m: 22.0, w_m: 35.0, bays: 1, draw: "the Catedral's front on Plaza de Armas: three arched portals between paired pilasters, niches, the upper order with an arched window over the middle portal, dentilled cornices; grey-beige stone"}
+  ca_side:    {h_m: 13.75, w_m: 12.0, bays: 2, draw: "the Catedral's flanks: pilasters, a tall arched window high in each bay over a blind arch, the cornice"}
+  ca_clere:   {h_m: 7.0, w_m: 12.0, bays: 2, draw: "the nave's clerestory: lunette windows between pilaster strips, the cornice"}
+  ca_tower:   {h_m: 9.5, w_m: 9.0, bays: 1, draw: "a tower's bell stage face: a tall arched opening with louvres between paired pilasters, a round clock face, the entablature"}
+  ca_drum:    {h_m: 6.5, w_m: 19.9, bays: 4, draw: "the dome's drum: an arched window between pilasters per face, the cornice"}

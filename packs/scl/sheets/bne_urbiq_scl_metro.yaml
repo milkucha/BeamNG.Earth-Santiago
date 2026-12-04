@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_metro bands sheet (task metro): Santiago Metro's elevated lines (Line 5 on Vicuna Mackenna, Line 4 on
+# Concha y Toro): the precast box-girder viaduct, its piers and the elevated stations. Drawn by
+# packs/scl/code/bands/mt_metro.py in the concrete's own colour (the rail mesh carries no tint), glass and steel in theirs.
+# Used by adapter/metro.py (installed as server/sclmetro.py).
+
+kind: bands
+bands:
+  mt_deck_side: {h_m: 1.7, w_m: 30.0, bays: 10, draw: "the deck's outer face: edge beam and parapet, 3 m segment joints, drip groove, streaks"}
+  mt_soffit: {h_m: 9.5, w_m: 30.0, bays: 10, draw: "the girder's underside across (wing, bottom, wing), segment joints, soot"}
+  mt_track: {h_m: 8.0, w_m: 12.0, bays: 4, draw: "the deck top across: two ballastless tracks (rails on concrete blocks), walkways"}
+  mt_pier: {h_m: 8.0, w_m: 8.0, bays: 4, draw: "a pier's face: board-marked concrete, 2 m faces, formwork lifts, grime"}
+  mt_station_wall: {h_m: 7.5, w_m: 24.0, bays: 4, draw: "a station's side: concrete concourse fascia, then glazing in 6 m modules"}
+  mt_station_roof: {h_m: 24.0, w_m: 12.0, bays: 4, draw: "the curved roof across: standing-seam metal, a skylight strip at the crown"}
+  mt_stair: {h_m: 6.0, w_m: 8.0, bays: 2, draw: "a stair tower's side: concrete frame, glazing, a steel canopy at the foot"}

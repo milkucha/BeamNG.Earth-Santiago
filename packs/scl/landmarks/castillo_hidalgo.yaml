@@ -1,0 +1,26 @@
+name: Castillo Hidalgo (Cerro Santa Lucia)
+overture_id: abac317a-5614-4197-9851-5148f4717383
+area_m2: 1243
+match: [-33.4396163, -70.6432636]
+bearing: 0              # its approach: the north side of the hill
+floors: 2
+simplify: 0.4
+# The 1816 fort, remade in the 1870s (Vicuña Mackenna): to the north a terrace of bare brick (pilasters with iron
+# vases, stone balustrades, bronze statues) climbed by a double stair to the iron gate with its crest; behind it
+# the castle house: ochre-orange, two storeys of arcades and balustraded loggias, a dark roof, crenels on the
+# parapets. The hill's other mapped pieces: the summit turret (santa_lucia_torreon) and the small Ermita; the
+# Neptune terrace and the Alameda entrance have no building footprint. out/lm_mid/observations_castillo_hidalgo.md
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.24, 0.24, 0.26], brick: [0.95, 0.62, 0.50], ochre: [0.86, 0.56, 0.26]}
+parts:
+  # the brick terrace and the gate, on the footprint's narrow north part
+  - {type: shell, on: rect, clip: true, s: 0, w: box, d: 0, dep: 25.0, z1: 9.0,
+     skins: {all: {band: ch_wall, bay: 0, fit: each}}, roof_mat: roof_flat, roof_color: [0.55, 0.53, 0.50]}
+  - {type: decal, side: front, at: 0.0, c: 0.0, w: 8.0, z1: 9.0, skin: {band: ch_wall, bay: 1}}
+  # the house behind it
+  - {type: shell, on: rect, clip: true, s: 0, w: box, d: 25.0, dep: 30.0, z1: 10.5,
+     skins: {all: {band: ch_house, fit: repeat}}}
+  - {type: gable, s: 0, w: 24.0, d: 28.0, dep: 22.0, z: 10.5, rise: 3.2, ridge: width, overhang: 0.4,
+     roof_mat: roof_zinc, color: ochre, ends: {lo: "@plaster", hi: "@plaster"}}
+  # crenels on the house's parapet (red brick, as on the hill's terraces)
+  - {type: crenels, s: 0, w: box, d: 25.0, dep: 30.0, clip: true, z: 10.5, h: 0.9, mw: 1.0, gap: 0.8, t: 0.45,
+     mat: brick, color: brick, lite: false}

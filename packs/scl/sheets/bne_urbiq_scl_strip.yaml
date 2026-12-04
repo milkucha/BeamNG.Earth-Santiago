@@ -1,0 +1,13 @@
+# The bne_urbiq_scl_strip bands sheet: strip commercial and light industry of the ring avenues (Vicuna Mackenna, Americo
+# Vespucio). Layout rules: README.md in this folder. Drawn by packs/scl/code/bands/nw_strip.py; references:
+# data/reference/strip_commercial/ (look only). Four 5 m bays of 20 m; signs are blank, no brands.
+
+kind: bands
+bands:
+  sc_showroom:   {h_m: 5.0, w_m: 20.0, bays: 4, draw: "car dealership: full-height aluminium-framed glass over a kerb wall, a lit white interior with a car in most bays, a tall blank fascia in one corporate colour"}
+  sc_retail:     {h_m: 5.0, w_m: 20.0, bays: 4, draw: "strip of shops: a steel-framed shopfront with door per bay, roller shutter or lattice reja, a blank sign band, sometimes an awning, cables, tags"}
+  sc_tiltup:     {h_m: 5.0, w_m: 20.0, bays: 4, draw: "tilt-up concrete light industry: panels with recessed joints, a dock door with roller shutter or an office window and personnel door per bay, a blank painted company band, block plinth"}
+  sc_upper_a:    {h_m: 4.0, w_m: 20.0, bays: 4, draw: "offices over shops: a ribbon window per bay with blinds, a few AC units, a blank hoarding now and then"}
+  sc_upper_b:    {h_m: 4.0, w_m: 20.0, bays: 4, draw: "sc_upper_a variant: blinds down, more AC units, more hoardings"}
+  sc_side_panel: {h_m: 5.0, w_m: 20.0, bays: 4, draw: "flank wall in profiled sandwich panel on a block plinth, louvres, rust at the foot"}
+  sc_side_block: {h_m: 5.0, w_m: 20.0, bays: 4, draw: "flank wall in painted concrete block: pilaster per bay, a high window, rain streaks and scuffs"}

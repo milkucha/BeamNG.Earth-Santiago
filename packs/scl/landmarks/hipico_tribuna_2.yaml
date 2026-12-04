@@ -1,0 +1,23 @@
+name: Club Hipico de Santiago, tribuna central
+overture_id: c3fb234c-bb69-4c3c-a30e-ee14aa7ff118
+area_m2: 922
+match: [-33.4601780, -70.6707197]
+bearing: 105            # the track
+floors: 3
+simplify: 0.3
+max_verts: 8
+# The Club Hipico's middle stand (data/landmark_refs/29_club_hipico; see hipico_tribuna): 42 x 22 m, terraces of
+# steps under a pitched roof of red tile on columns, a lower cream building behind, two small towers with red
+# pyramid roofs at its ends (the 2017 photo from the track; the aerial's red roofs). ~12 m, towers ~19 m.
+colors: {wall: [1.0, 1.0, 1.0], roof: [0.62, 0.30, 0.22], cream: [0.86, 0.82, 0.72], col: [0.88, 0.88, 0.86]}
+parts:
+  - {type: c_rake, anchor: box, s: 0, w: 96%, d: 0, dep: 10.0, z0: 0.8, z1: 6.0, side_mat: plaster, color: cream}
+  - {type: shell, "on": rect, anchor: box, s: 0, w: box, d: 10.0, dep: 12.1, z1: 10.5,
+     skins: {front: {band: hp_front, fit: repeat}, all: {band: hp_palace, fit: repeat, v: [0.0, 0.66]}}}
+  - {type: columns, anchor: box, s: 0, d: 0.6, w: 92%, n: 8, c: 0.35, z0: 6.0, z1: 10.0, mat: metal, color: col}
+  - {type: box, anchor: box, s: 0, w: 96%, d: 0, dep: 13.0, z0: 10.0, z1: 10.4, mat: concrete, color: cream,
+     roof: gable, ridge: width, rise: 2.4, overhang: 0.6, roof_mat: roof_tile}
+  - {type: box, anchor: box, s: -17.0, d: 16.0, w: 5.0, dep: 5.0, z1: 15.5, bands: {ground: hp_tower}, floors: 1,
+     roof: hip, rise: 3.0, overhang: 0.4, roof_mat: roof_tile}
+  - {type: box, anchor: box, s: 17.0, d: 16.0, w: 5.0, dep: 5.0, z1: 15.5, bands: {ground: hp_tower}, floors: 1,
+     roof: hip, rise: 3.0, overhang: 0.4, roof_mat: roof_tile}

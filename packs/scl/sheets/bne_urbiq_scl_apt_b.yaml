@@ -1,0 +1,14 @@
+# The bne_urbiq_scl_apt_b bands sheet (post-2000 towers, 1960-70s slabs, their ground floors): bands in slot order (slot 0
+# at the top). Drawn by packs/scl/code/bands/apt_*.py; what they are drawn from: out/tex_apt/observations.md. Layout
+# rules: README.md in this folder. Band names are the contract.
+
+kind: bands
+bands:
+  apt_glassbal_b: {h_m: 2.7, w_m: 12.0, bays: 3, draw: "midrise_glassbal variant: the same glass-balustrade floor, washing and a bicycle behind the glass, an AC unit, plants, a balustrade covered with frosted film"}
+  apt_nano_a:     {h_m: 2.7, w_m: 12.0, bays: 4, draw: "2010s cheap tower floor (Estacion Central, Santa Isabel): flat render, a 1.3 m balcony slot with a bar rail and a 1.1 m window in each 3 m bay, one bay in four painted a darker shade up the whole tower"}
+  apt_nano_b:     {h_m: 2.7, w_m: 12.0, bays: 4, draw: "apt_nano_a variant: washing, AC units, curtains, a slot glazed in"}
+  apt_borja_b:    {h_m: 2.9, w_m: 12.0, bays: 4, draw: "brutal_grid variant (San Borja): the same concrete grid and panels, blinds part down, AC units, washing, a dish, a panel replaced by glass, rust runs"}
+  apt_frame_a:    {h_m: 2.9, w_m: 12.0, bays: 3, draw: "1960s exposed-frame slab (Torres de Tajamar, UV Providencia): continuous board-marked concrete balcony band, recessed sliding glazing, full-height concrete fins every 4 m"}
+  apt_frame_b:    {h_m: 2.9, w_m: 12.0, bays: 3, draw: "apt_frame_a variant: more balconies glazed in, AC units, blinds"}
+  apt_pilotis:    {h_m: 4.0, w_m: 12.0, bays: 3, draw: "slab ground floor on pilotis: thick concrete columns, deep shade under the first slab, glazed lobby, a small shop (blank sign 2.95-3.45 m), a passage through to the garden"}
+  apt_garden:     {h_m: 4.0, w_m: 12.0, bays: 4, draw: "apartment ground floor on a side street: iron bar fence on a low wall, front garden, the recessed ground floor behind (barred windows, the lobby), a sheet-steel car gate onto the basement ramp in one bay of four"}

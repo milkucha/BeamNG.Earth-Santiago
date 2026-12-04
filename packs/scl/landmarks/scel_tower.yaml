@@ -1,0 +1,29 @@
+# Torre de Control SCL (DGAC; OSM 60 m, 10 levels, concrete): a tapering shaft, a wide glazed cab, a mast.
+# Footprint: Overture 2026-10-21.0 (ODbL). Massing from the OSM tags and general knowledge; no photo pixels.
+# Boarding bridges: OSM aeroway=jet_bridge (ODbL). Written by tools/scel_landmarks.py.
+name: Torre de Control SCL
+overture_id: e5026474-0e22-4540-a4c3-b3202b6af84e
+area_m2: 208
+match: [-33.39214, -70.7939694]
+bearing: 180
+floors: 10
+simplify: 0.5
+max_verts: 48
+colors:
+  wall: [1.0, 1.0, 1.0]
+  roof: [0.96, 0.96, 0.97]
+  conc: [0.78, 0.78, 0.76]
+  dark: [0.3, 0.34, 0.38]
+parts:
+- {type: prism, z1: 41.0, mat: plaster, color: conc, top_scale: 0.9, segments: 3}
+- {type: prism, z0: 41.0, z1: 47.0, inset: -1.0, mat: lm_mirror, color: dark, lite: true}
+- {type: prism, z0: 47.0, z1: 48.5, inset: -1.5, mat: plaster, color: conc}
+- type: revolve
+  at: centroid
+  clamp: false
+  segments: 6
+  mat: metal
+  color: conc
+  profile:
+  - [0.45, 48.5]
+  - [0.12, 60.0]
