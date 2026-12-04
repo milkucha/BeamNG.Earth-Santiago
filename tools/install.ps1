@@ -160,3 +160,4 @@ Run $Py @("tools\play.py", "--install")
 Write-Host ""
 Write-Host "Done." -ForegroundColor Green
 Write-Host "Double-click play.bat, wait for 'Now start BeamNG.drive', then start the game."
+Write-Host "(Ignore BeamNG.Earth's own 'run_server.bat' note above: play.bat starts that same server, with Santiago on.)"
