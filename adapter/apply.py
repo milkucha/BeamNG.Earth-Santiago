@@ -406,6 +406,7 @@ def export_textures(dest: Path, textures: Path) -> None:
     sys.path.insert(0, str(ROOT))
     from urbiq.textures import export
     export.export(dest, textures=textures, log=print)     # (encodes only the PNGs changed since the last export)
+    stamp.parent.mkdir(parents=True, exist_ok=True)        # (a fresh player install has no out/ yet)
     stamp.write_text(key + "\n")
 
 
