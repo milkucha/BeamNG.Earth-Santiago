@@ -145,7 +145,7 @@ each park is from EOX's Sentinel-2 cloudless 2023 (CC BY-NC-SA 4.0, so those val
 share-alike). The tree shapes were grown with EZ-Tree by Daniel Greenheck (MIT). Photos are only ever references I look
 at, never pixels in a texture. `NOTICE.md` has the full credits and says which file carries what.
 
-Open data only: no restricted source is used (`docs/decisions/028-no-restricted-sources.md`). Big brands and chains have
+Open data only: no restricted source is used. Big brands and chains have
 invented names. Small local shops keep their real ones, as the map has them. This isn't affiliated with BeamNG or the
 BeamNG.Earth authors.
 
@@ -164,21 +164,19 @@ For those curious about the broader project, the point of this repo is to showca
 - `urbiq/`: the engine. Pure Python, no imports from BeamNG.Earth, and it adds nothing without a pack.
 - `packs/scl/`: the Santiago pack, the example to read. Archetypes, rules, zones, landmarks, sheets and public space as
   data, plus a bit of code for landmark pieces and façade bands.
-- `playbook/` (early draft): how to build a pack with AI agents. Fifteen skills (research, pack format and validator,
-  data, zones and rules, archetypes, façades, landmarks, public space, trees, commerce, infrastructure, render review,
-  install and more) and the agent roles that use them, in plain Markdown for any harness. `AGENTS.md` is the entry
-  point. Parts are still wired to Santiago, and `playbook/REVIEW.md` says which.
-- `pipeline/`: scripts that fetch the open data and write the run-time files. `urbiq/textures/`: every texture is drawn
-  by script (numpy and Pillow), deterministic, no photo pixels.
-- `docs/AGENT_BRIEF.md` and `docs/decisions/`: the rules the agents work under, and why each decision was made.
+- `urbiq/textures/`: every texture is drawn by script (numpy and Pillow), deterministic, no photo pixels.
 
-What is tested:
+Not in this repo yet, since it's a showcase for players: the playbook (fifteen skills and the agent roles that use
+them, in plain Markdown for any harness), the scripts that fetch the open data, the tests and the design notes. They
+come with the engine release.
 
-- With the module off, or outside the 15 comunas, the output is byte-identical to stock BeamNG.Earth (`tools/check.py`).
+What is tested (the tests live in the main project):
+
+- With the module off, or outside the 15 comunas, the output is byte-identical to stock BeamNG.Earth.
 - Every random choice is a hash of the building's seed, so a building looks the same each time.
-- Every rule and data key has to change the output, or a test fails (`tests/test_dead_config.py`).
-- The release zip carries no restricted-source files (`tests/test_release.py`).
-- Over 2,300 tests pass, the engine's `tests/` and the pack's `packs/scl/tests/`.
+- Every rule and data key has to change the output, or a test fails.
+- The release zip carries no restricted-source files.
+- Over 2,300 tests pass, for the engine and for the pack.
 
 The run-time engine is Python today. Upstream is moving its new server logic to Rust, so I plan to move the engine to
 Rust to match, starting with the building classifier and the mesh and façade builder. The playbook itself (pipeline,
