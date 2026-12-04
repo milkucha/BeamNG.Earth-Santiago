@@ -67,6 +67,8 @@ Say "2/5  BeamNG.Earth (the mod this builds on)"
 $cfg = Get-Content (Join-Path $Root "config.yaml") -Raw
 if ($cfg -notmatch '(?ms)^upstream:.*?^\s+tag:\s*(\S+)') { Fail "can't find upstream.tag in config.yaml." }
 $Tag = $Matches[1]
+if ($cfg -notmatch '(?ms)^upstream:.*?^\s+commit:\s*(\S+)') { Fail "can't find upstream.commit in config.yaml." }
+$Commit = $Matches[1]
 $Up = Join-Path $Root "upstream"
 $Marker = Join-Path $Up ".scl-tag"            # (written below, so the version can be told without git)
 
@@ -92,7 +94,7 @@ if (Test-Path $Up) {
     }
 }
 if (-not (Test-Path $Up)) {
-    $url = "https://github.com/TecnaGamer/BeamNG.Earth/archive/refs/tags/$Tag.zip"
+    $url = "https://github.com/TecnaGamer/BeamNG.Earth/archive/$Commit.zip"   # (by commit: upstream deletes old dev tags)
     $zip = Join-Path $Root "data\download\BeamNG.Earth-$Tag.zip"
     $tmp = Join-Path $Root "data\download\upstream-unpacked"
     Write-Host "Downloading BeamNG.Earth $Tag from GitHub..."

@@ -41,7 +41,8 @@ The same steps by hand, if you'd rather see what happens. This route needs [git]
 
    ```powershell
    cd BeamNG.Earth-Santiago
-   git clone --branch v1.10.1-beta.dev.670 https://github.com/TecnaGamer/BeamNG.Earth.git upstream
+   git clone https://github.com/TecnaGamer/BeamNG.Earth.git upstream
+   git -C upstream checkout bb9014a9295be29237c4ca5fcbed9096624b2269
    ```
 
 2. Make a Python 3.12 environment in that folder and install what the patch needs. BeamNG.Earth's own packages go into

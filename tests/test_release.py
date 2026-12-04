@@ -125,7 +125,7 @@ def test_install_script_parses_and_names_the_pinned_tag_source():
     ps = ROOT / "tools" / "install.ps1"
     assert "tools" + chr(92) + "install.ps1" in (ROOT / "install.bat").read_text(encoding="utf-8")
     text = ps.read_text(encoding="utf-8")
-    assert "$ReleaseBase" in text and ".scl-tag" in text and "BeamNG.Earth/archive/refs/tags/$Tag.zip" in text
+    assert "$ReleaseBase" in text and ".scl-tag" in text and "BeamNG.Earth/archive/$Commit.zip" in text
     assert "upstream:" in (ROOT / "config.yaml").read_text(encoding="utf-8")
     exe = shutil.which("powershell")
     if exe:
