@@ -16,6 +16,15 @@ this repo. Copies on other sites (mod re-upload sites included) are not mine, so
 [screenshot: Costanera Center]
 [screenshot: a Metro viaduct]
 
+Same spot, same camera: BeamNG.Earth on its own on the left, with the Santiago City Pack on the right.
+
+<table>
+<tr><td width="50%"><img src="docs/media/sweep_centro.webp" alt="Centro: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>Centro</sub></td><td width="50%"><img src="docs/media/sweep_providencia.webp" alt="Providencia: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>Providencia</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/sweep_sanhattan.webp" alt="Sanhattan: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>Sanhattan</sub></td><td width="50%"><img src="docs/media/sweep_las_condes.webp" alt="Las Condes: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>Las Condes</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/sweep_nunoa.webp" alt="Ñuñoa: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>Ñuñoa</sub></td><td width="50%"><img src="docs/media/sweep_estacion_central.webp" alt="Estación Central: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>Estación Central</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/sweep_la_florida.webp" alt="La Florida: BeamNG.Earth on its own and with the Santiago City Pack"><br><sub>La Florida</sub></td></tr>
+</table>
+
 ## Install
 
 Windows only for now, and from source: BeamNG.Earth's standalone `.exe` doesn't bundle `shapely` and `pyyaml`, so it
