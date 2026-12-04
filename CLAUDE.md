@@ -3,8 +3,7 @@
 Santiago de Chile in BeamNG.drive, as a city pack on top of the BeamNG.Earth mod
 (https://github.com/TecnaGamer/BeamNG.Earth, MIT, pinned in `upstream/`). It draws Santiago's own archetypes, façades,
 landmarks and public space on the real footprints of 15 comunas; outside them BeamNG.Earth is untouched. It is also
-the showcase for a tool (the Urbiquitous engine plus a playbook) so others can build their own city. Personal project;
-it will be shared. Nothing is sold.
+the showcase for a tool (the Urbiquitous engine plus a playbook) so others can build their own city.
 
 **Read `docs/README.md`, then `docs/STATUS.md`.**
 
