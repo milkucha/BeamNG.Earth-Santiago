@@ -109,7 +109,7 @@ own launcher also reinstalls its copy when you start it.
 </table>
 
 ## Landmarks
-| Place | Paste this | What should be there |
+| Place | Coords | Description |
 |---|---|---|
 | La Moneda | -33.4437, -70.6537 | The palace (landmark), neoclassical and modernist blocks around it |
 | Calle Nueva York / Club de la Unión | -33.4420, -70.6510 | Dense neoclassical and 1930-60 blocks, Club de la Unión, Universidad de Chile |
@@ -123,7 +123,6 @@ own launcher also reinstalls its copy when you start it.
 | El Golf | -33.4165, -70.5980 | Glass office towers, houses behind |
 | Escuela Militar | -33.4135, -70.5830 | The academy building, apartment blocks |
 | Los Dominicos | -33.4083, -70.5445 | Houses with tiled roofs, the church with two towers |
-
 | Torre Entel | -33.4452, -70.6561 | The concrete telecom tower with its antenna platforms (its outline is ours, not the map's) |
 | Plaza de Armas | -33.4381, -70.6510 | The Catedral and the buildings round the square |
 | Cerro San Cristóbal | -33.4262, -70.6335 | The Virgin on her pedestal and the summit masts; also look for them from Baquedano |
@@ -150,9 +149,9 @@ Open data only: no restricted source is used. Big brands and chains have
 invented names. Small local shops keep their real ones, as the map has them. This isn't affiliated with BeamNG or the
 BeamNG.Earth authors.
 
-## The tool: Urbiquituous
+## The tool: Urbiquitous
 
-For those curious about the broader project, the point of this repo is to showcase what Urbiquitious is being designed to do: streamlining the process of creating and correctly placing localized additions and modifications to cities. The tool is composed of three parts: an engine, a playbook and a city pack.
+For those curious about the broader project, the point of this repo is to showcase what Urbiquitous is being designed to do: streamlining the process of creating and correctly placing localized additions and modifications to cities. The tool is composed of three parts: an engine, a playbook and a city pack.
 
 - **The engine** plugs into BeamNG.Earth. It decides what each building on the map should be and draws it, along with
   the landmarks, street furniture and signs.
@@ -179,11 +178,10 @@ What is tested (the tests live in the main project):
 - The release zip carries no restricted-source files.
 - Over 2,300 tests pass, for the engine and for the pack.
 
-The run-time engine is Python today. Upstream is moving its new server logic to Rust, so I plan to move the engine to
-Rust to match, starting with the building classifier and the mesh and façade builder. The playbook itself (pipeline,
-texture scripts, tests) stays Python. Until then, this is why the install is from source.
+The run-time engine is Python today but will be moving to Rust, starting with the building classifier and the mesh and façade builder. The playbook itself (pipeline,
+texture scripts, tests) stays Python.
 
-Currently finishing polish in playbook, when that is done and acceptable, will sure so others can test it.
+Currently finishing polish in playbook, when that is done and acceptable, will share so others can test it.
 
 ## Status
 
