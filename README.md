@@ -101,10 +101,11 @@ To put back the BeamNG.Earth mod copy you had before, close the game and run `.\
 own launcher also reinstalls its copy when you start it.
 
 ## Showcase
+<p align="center"><img src="docs/media/sweep_centro.webp" alt="Centro: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Centro</sub></p>
+
 <table>
-<tr><td width="50%" align="center"><img src="docs/media/sweep_centro.webp" alt="Centro: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Centro</sub></td><td width="50%" align="center"><img src="docs/media/sweep_providencia.webp" alt="Providencia: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Providencia</sub></td></tr>
-<tr><td width="50%" align="center"><img src="docs/media/sweep_nunoa.webp" alt="Ñuñoa: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Ñuñoa</sub></td><td width="50%" align="center"><img src="docs/media/sweep_las_condes.webp" alt="Las Condes: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Las Condes</sub></td></tr>
-<tr><td colspan="2" align="center"><img src="docs/media/sweep_estacion_central.webp" alt="Estación Central: BeamNG.Earth on its own and with the Santiago City Pack" width="50%"><br><sub>Estación Central</sub></td></tr>
+<tr><td width="50%" align="center"><img src="docs/media/sweep_providencia.webp" alt="Providencia: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Providencia</sub></td><td width="50%" align="center"><img src="docs/media/sweep_nunoa.webp" alt="Ñuñoa: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Ñuñoa</sub></td></tr>
+<tr><td width="50%" align="center"><img src="docs/media/sweep_las_condes.webp" alt="Las Condes: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Las Condes</sub></td><td width="50%" align="center"><img src="docs/media/sweep_estacion_central.webp" alt="Estación Central: BeamNG.Earth on its own and with the Santiago City Pack" width="100%"><br><sub>Estación Central</sub></td></tr>
 </table>
 
 ## Landmarks
